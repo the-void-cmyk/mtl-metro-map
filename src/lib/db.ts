@@ -36,6 +36,8 @@ async function ensureInitialized(): Promise<void> {
       last_viewed_at TEXT NOT NULL,
       in_sitemap INTEGER DEFAULT 0,
       promoted_at TEXT,
+      distinct_days INTEGER DEFAULT 0,
+      last_view_date TEXT,
       PRIMARY KEY (from_slug, to_slug)
     );
 
@@ -72,6 +74,19 @@ async function ensureInitialized(): Promise<void> {
     );
   `)
 
+  // Migration for databases created before day-spread tracking existed.
+  // SQLite has no "ADD COLUMN IF NOT EXISTS", so tolerate the duplicate error.
+  for (const column of [
+    'distinct_days INTEGER DEFAULT 0',
+    'last_view_date TEXT',
+  ]) {
+    try {
+      await db.execute(`ALTER TABLE route_views ADD COLUMN ${column}`)
+    } catch {
+      // Column already present.
+    }
+  }
+
   initialized = true
 }
 
@@ -81,13 +96,21 @@ export async function incrementView(fromSlug: string, toSlug: string): Promise<v
   const db = getClient()
   const now = new Date().toISOString()
 
+  const today = now.slice(0, 10)
+
+  // distinct_days only advances the first time a route is seen on a given day,
+  // so a burst of hits from one source cannot look like sustained demand.
   await db.execute({
-    sql: `INSERT INTO route_views (from_slug, to_slug, view_count, first_viewed_at, last_viewed_at)
-          VALUES (?, ?, 1, ?, ?)
+    sql: `INSERT INTO route_views (from_slug, to_slug, view_count, first_viewed_at, last_viewed_at, distinct_days, last_view_date)
+          VALUES (?, ?, 1, ?, ?, 1, ?)
           ON CONFLICT(from_slug, to_slug) DO UPDATE SET
             view_count = view_count + 1,
-            last_viewed_at = ?`,
-    args: [fromSlug, toSlug, now, now, now],
+            last_viewed_at = ?,
+            distinct_days = distinct_days + (
+              CASE WHEN last_view_date IS NULL OR last_view_date <> ? THEN 1 ELSE 0 END
+            ),
+            last_view_date = ?`,
+    args: [fromSlug, toSlug, now, now, today, now, today, today],
   })
 }
 
@@ -116,24 +139,30 @@ export async function getPopularRoutes(stationSlug: string): Promise<Array<{ toS
 }
 
 // Get all sitemap entries
-export async function getSitemapEntries(): Promise<Array<{ url: string; type: string; lastModified: string; priority: number }>> {
+export async function getSitemapEntries(): Promise<Array<{ url: string; type: string; addedAt: string; lastModified: string; priority: number }>> {
   await ensureInitialized()
   const db = getClient()
   const result = await db.execute(
-    'SELECT url, type, last_modified as lastModified, priority FROM sitemap_entries ORDER BY priority DESC'
+    'SELECT url, type, added_at as addedAt, last_modified as lastModified, priority FROM sitemap_entries ORDER BY priority DESC'
   )
-  return result.rows as unknown as Array<{ url: string; type: string; lastModified: string; priority: number }>
+  return result.rows as unknown as Array<{ url: string; type: string; addedAt: string; lastModified: string; priority: number }>
 }
 
-// Promote routes to sitemap (used by daily cron)
-export async function promoteToSitemap(threshold: number): Promise<number> {
+/**
+ * Promote routes into the sitemap (daily cron).
+ *
+ * Requires both a view count and a spread across distinct days. The count alone
+ * was promoting anything a crawler swept, which is what filled the sitemap with
+ * thin pages Google then refused to index.
+ */
+export async function promoteToSitemap(threshold: number, minDistinctDays = 1): Promise<number> {
   await ensureInitialized()
   const db = getClient()
   const now = new Date().toISOString()
 
   const qualifying = await db.execute({
-    sql: 'SELECT from_slug, to_slug FROM route_views WHERE view_count >= ? AND in_sitemap = 0',
-    args: [threshold],
+    sql: 'SELECT from_slug, to_slug FROM route_views WHERE view_count >= ? AND distinct_days >= ? AND in_sitemap = 0',
+    args: [threshold, minDistinctDays],
   })
 
   if (qualifying.rows.length === 0) return 0
@@ -152,6 +181,59 @@ export async function promoteToSitemap(threshold: number): Promise<number> {
 
   await db.batch(transaction)
   return qualifying.rows.length
+}
+
+/**
+ * Remove route pages from the sitemap, keeping only the slugs passed in.
+ *
+ * This does not delete or noindex anything: the pages stay live, linked and
+ * crawlable. It only stops us actively submitting pages Google has already
+ * looked at and declined, so crawl budget goes to the pages that do rank.
+ *
+ * Reversible: route_views keeps every row and its counters, so a demoted route
+ * is re-promoted by the normal cron as soon as it earns the thresholds again.
+ * Pass dryRun to see what would go without touching anything.
+ */
+export async function demoteFromSitemap(
+  keepSlugs: string[],
+  { dryRun = false }: { dryRun?: boolean } = {}
+): Promise<{ kept: number; removed: number; removedUrls: string[] }> {
+  await ensureInitialized()
+  const db = getClient()
+
+  const keep = new Set(keepSlugs.map((s) => (s.startsWith('/route/') ? s : `/route/${s}`)))
+
+  const existing = await db.execute(
+    "SELECT url FROM sitemap_entries WHERE type = 'route'"
+  )
+  const urls = existing.rows.map((r) => r.url as string)
+  const removedUrls = urls.filter((u) => !keep.has(u))
+
+  if (dryRun || removedUrls.length === 0) {
+    return { kept: urls.length - removedUrls.length, removed: removedUrls.length, removedUrls }
+  }
+
+  // Chunked so a large prune stays well inside statement limits.
+  const CHUNK = 200
+  for (let i = 0; i < removedUrls.length; i += CHUNK) {
+    const slice = removedUrls.slice(i, i + CHUNK)
+    const placeholders = slice.map(() => '?').join(',')
+    await db.batch([
+      {
+        sql: `DELETE FROM sitemap_entries WHERE url IN (${placeholders})`,
+        args: slice,
+      },
+      {
+        // Clear the flag so these routes are eligible for promotion again if
+        // real demand shows up later.
+        sql: `UPDATE route_views SET in_sitemap = 0, promoted_at = NULL
+              WHERE '/route/' || from_slug || '-to-' || to_slug IN (${placeholders})`,
+        args: slice,
+      },
+    ])
+  }
+
+  return { kept: urls.length - removedUrls.length, removed: removedUrls.length, removedUrls }
 }
 
 // Service status

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { getSitemapEntries } from "@/lib/db"
+import { isRouteEntryAllowed } from "@/lib/routeSitemap"
 
 const BASE_URL = "https://mtlmetromap.com"
 
@@ -7,6 +8,10 @@ const BASE_URL = "https://mtlmetromap.com"
  * Dynamic sitemap for promoted route pages.
  * These routes earned their place by getting enough views.
  * Consumed by Google Search Console alongside the static sitemap.
+ *
+ * Filtered through lib/routeSitemap so we only submit route pages that have
+ * actually earned Search Console impressions. Submitting the full set is what
+ * got ~700 of them dropped as "crawled, currently not indexed".
  */
 export async function GET() {
   // A sitemap endpoint must never 500: if the DB read fails, fall back to a
@@ -18,9 +23,11 @@ export async function GET() {
     console.error("sitemap-routes: failed to read sitemap entries", err)
   }
 
+  const allowed = entries.filter(isRouteEntryAllowed)
+
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${entries
+${allowed
   .map((entry) => {
     // Stored URLs are locale-agnostic (e.g. /route/a-to-b). Emit the canonical
     // English URL with hreflang alternates so crawlers index the page directly
