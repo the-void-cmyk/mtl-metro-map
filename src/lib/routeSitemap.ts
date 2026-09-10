@@ -18,8 +18,16 @@ import keepList from "../../data/route-sitemap-keep.json"
  * Entries promoted after the cutoff passed the new stricter gate (dwell-gated,
  * bot-filtered views spread over distinct days), so they are trusted without
  * needing to appear in the list.
+ *
+ * The cutoff is the moment the new gate went LIVE, not the day it was written.
+ * This commit sat unshipped for two weeks while the old bot-driven gate kept
+ * running, and it promoted another 111 slugs (833 route URLs live vs the 722 in
+ * the snapshot, none of the 111 in the keep list). Dating the cutoff to the
+ * authoring day would have trusted all of them on an assumption that was not
+ * yet true, waving through exactly the thin pages this filter exists to stop.
+ * If this ever ships late again, move the cutoff to the deploy date.
  */
-const PRUNE_CUTOFF = "2026-08-26T00:00:00.000Z"
+const PRUNE_CUTOFF = "2026-09-10T16:09:41.000Z"
 
 const keep = new Set(keepList as string[])
 
