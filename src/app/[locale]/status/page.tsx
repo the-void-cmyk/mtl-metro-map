@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { locales } from "@/lib/i18n"
 import type { Locale } from "@/lib/i18n"
 import Breadcrumbs from "@/components/Breadcrumbs"
@@ -57,6 +58,13 @@ export default async function StatusPage({ params }: StatusPageProps) {
 
         <div className="max-w-2xl">
           <ServiceStatus locale={locale as Locale} />
+          <p className="text-[14px] text-[var(--text-secondary)] leading-relaxed mt-6">
+            {isFr ? (
+              <>Pour savoir à quelle heure passe le premier ou le dernier train, consultez {"l'"}<Link href={`/${locale}/schedule`} className="text-[var(--accent)] font-medium hover:underline">horaire du métro de Montréal par ligne</Link>.</>
+            ) : (
+              <>To find out when the first or last train runs, see the <Link href={`/${locale}/schedule`} className="text-[var(--accent)] font-medium hover:underline">Montreal metro hours by line</Link>.</>
+            )}
+          </p>
         </div>
       </div>
     </>

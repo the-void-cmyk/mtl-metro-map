@@ -76,6 +76,7 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
                 <p className="font-medium text-[var(--text-muted)] text-[11px] uppercase tracking-wider">{t.navigate}</p>
                 <HoverPrefetchLink href={`/${locale}/map`} className="block text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">{t.networkMap}</HoverPrefetchLink>
                 <HoverPrefetchLink href={`/${locale}/fares`} className="block text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">{t.faresZones}</HoverPrefetchLink>
+                <HoverPrefetchLink href={`/${locale}/schedule`} className="block text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">{locale === 'fr' ? 'Horaire du métro' : 'Metro hours'}</HoverPrefetchLink>
                 <HoverPrefetchLink href={`/${locale}/accessibility`} className="block text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">{t.navAccessibility}</HoverPrefetchLink>
                 <HoverPrefetchLink href={`/${locale}/guide`} className="block text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">{t.transitGuides}</HoverPrefetchLink>
               </div>

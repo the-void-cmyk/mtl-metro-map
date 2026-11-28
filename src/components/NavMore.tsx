@@ -40,6 +40,7 @@ export default function NavMore({ locale }: NavMoreProps) {
   ]
 
   const secondaryItems = [
+    { href: `/${locale}/schedule`, label: locale === "fr" ? "Horaire du métro" : "Metro hours" },
     { href: `/${locale}/compare`, label: t.navCompare },
     { href: `/${locale}/calculator`, label: t.navCalculator },
     { href: `/${locale}/destinations`, label: t.navDestinations },

@@ -229,6 +229,13 @@ export default async function HomePage({ params }: HomeProps) {
         <div className="max-w-2xl mx-auto px-5 text-center">
           <h2 className="font-heading text-xl font-bold tracking-tight mb-3">{t.planTripTitle}</h2>
           <p className="text-[var(--text-secondary)] text-[15px] leading-relaxed">{t.planTripText}</p>
+          <p className="text-[var(--text-secondary)] text-[15px] leading-relaxed mt-4">
+            {locale === 'fr' ? (
+              <>Vous partez tôt ou rentrez tard{'\u00A0'}? {"Consultez l'"}<HoverPrefetchLink href={`/${locale}/schedule`} className="text-[var(--accent)] font-medium hover:underline">horaire du métro de Montréal</HoverPrefetchLink> pour connaître le premier et le dernier métro de chaque ligne.</>
+            ) : (
+              <>Leaving early or heading home late? Check the <HoverPrefetchLink href={`/${locale}/schedule`} className="text-[var(--accent)] font-medium hover:underline">Montreal metro hours</HoverPrefetchLink> for the first and last train on every line.</>
+            )}
+          </p>
         </div>
       </section>
     </>

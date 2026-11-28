@@ -149,6 +149,35 @@ export default async function LinePage({ params }: LinePageProps) {
               </dl>
             </div>
           </div>
+          {(line.network === 'metro' || line.network === 'rem') && (
+            <Link
+              href={`/${locale}/schedule#${line.network === 'rem' ? 'rem' : line.id}`}
+              className="info-card block group hover:border-[var(--accent)] transition-colors"
+            >
+              <div className="info-card-body">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-lg bg-[var(--surface-inset)] flex items-center justify-center flex-shrink-0 group-hover:bg-[var(--accent)]/10 transition-colors">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" className="text-[var(--text-secondary)] group-hover:text-[var(--accent)] transition-colors" aria-hidden="true">
+                      <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
+                      <path d="M12 7v5l3 2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </div>
+                  <div>
+                    <p className="font-heading font-semibold text-[14px] group-hover:text-[var(--accent)] transition-colors">
+                      {line.network === 'rem'
+                        ? (locale === 'fr' ? 'Horaire du REM' : 'REM hours')
+                        : (locale === 'fr' ? `Horaire de la ${line.nameFr.toLowerCase()}` : `${line.name} hours`)}
+                    </p>
+                    <p className="text-[12px] text-[var(--text-muted)] mt-0.5 leading-relaxed">
+                      {locale === 'fr'
+                        ? (line.network === 'rem' ? 'Premier et dernier départ à chaque terminus' : 'Premier et dernier métro, en semaine et la fin de semaine')
+                        : (line.network === 'rem' ? 'First and last departure at each terminus' : 'First and last train on weekdays and weekends')}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </Link>
+          )}
           <div className="info-card">
             <div className="info-card-header">{t.allLines}</div>
             <div className="info-card-body p-2">

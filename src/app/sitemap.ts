@@ -29,6 +29,7 @@ const staticPages = [
   { path: "", changeFrequency: "weekly", priority: 1.0 },
   { path: "/map", changeFrequency: "monthly", priority: 0.7 },
   { path: "/fares", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/schedule", changeFrequency: "monthly", priority: 0.7 },
   { path: "/destinations", changeFrequency: "monthly", priority: 0.7 },
   { path: "/buses", changeFrequency: "monthly", priority: 0.7 },
   { path: "/guide", changeFrequency: "monthly", priority: 0.7 },
