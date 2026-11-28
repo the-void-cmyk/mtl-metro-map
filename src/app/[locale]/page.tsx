@@ -209,9 +209,9 @@ export default async function HomePage({ params }: HomeProps) {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             {[
               { zone: "A", price: "$3.75", area: t.montrealIsland, accent: "var(--blue-line)" },
-              { zone: "AB", price: "$5.25", area: t.montrealLaval, accent: "var(--orange-line)" },
+              { zone: "AB", price: "$5.00", area: t.montrealLaval, accent: "var(--orange-line)" },
               { zone: "ABC", price: "$7.00", area: t.innerSuburbs, accent: "var(--green-line)" },
-              { zone: "ABCD", price: "$9.25", area: t.fullNetwork, accent: "var(--text-primary)" },
+              { zone: "ABCD", price: "$9.50", area: t.fullNetwork, accent: "var(--text-primary)" },
             ].map((f) => (
               <div key={f.zone} className="stat-card">
                 <div className="absolute top-0 left-0 right-0 h-[3px]" style={{ backgroundColor: f.accent }} />

@@ -82,6 +82,21 @@ function generateDescriptionFr(route: RouteResult): string {
 
 // Generate station page metadata
 export function generateStationMetadata(station: Station, lines: Line[], locale: 'en' | 'fr' = 'en') {
+  // A station that has not opened yet has no trains to advertise.
+  if (station.opens) {
+    const name = locale === 'fr' ? (station.nameFr || station.name) : station.name
+    return locale === 'fr'
+      ? {
+          title: `Station ${name} du REM : ouverture prévue en ${station.opens}`,
+          description: `La station ${name} du REM n'est pas encore en service. Son ouverture est prévue en ${station.opens}. Voyez comment faire le trajet d'ici là.`,
+          canonical: `/station/${station.slug}`,
+        }
+      : {
+          title: `${name} REM Station: Opening Expected in ${station.opens}`,
+          description: `${name} REM station is not in service yet. It is expected to open in ${station.opens}. See how to make the trip until then.`,
+          canonical: `/station/${station.slug}`,
+        }
+  }
   if (locale === 'fr') {
     const lineNames = lines.map(l => l.nameFr).join(', ')
     const stationName = station.nameFr || station.name
@@ -194,16 +209,26 @@ export function generateStationSchema(station: Station, lines: Line[], locale: '
         name: 'Zone',
         value: station.zone,
       },
-      {
-        '@type': 'PropertyValue',
-        name: locale === 'fr' ? 'Premier train' : 'First train',
-        value: station.firstTrain,
-      },
-      {
-        '@type': 'PropertyValue',
-        name: locale === 'fr' ? 'Dernier train' : 'Last train',
-        value: station.lastTrain,
-      },
+      ...(station.opens
+        ? [
+            {
+              '@type': 'PropertyValue',
+              name: locale === 'fr' ? 'Ouverture prévue' : 'Expected opening',
+              value: station.opens,
+            },
+          ]
+        : [
+            {
+              '@type': 'PropertyValue',
+              name: locale === 'fr' ? 'Premier train' : 'First train',
+              value: station.firstTrain,
+            },
+            {
+              '@type': 'PropertyValue',
+              name: locale === 'fr' ? 'Dernier train' : 'Last train',
+              value: station.lastTrain,
+            },
+          ]),
     ],
   }
 }

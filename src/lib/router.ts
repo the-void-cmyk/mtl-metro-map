@@ -1,5 +1,5 @@
 import { TransitGraph } from './graph'
-import { getStationById, getLineById, getConnections } from './stations'
+import { getStationById, getLineById, getOpenConnections } from './stations'
 import { calculateFare } from './fares'
 import type { RouteResult, RouteComparison, RouteLabel, Segment, Transfer, Station } from './types'
 
@@ -7,7 +7,7 @@ let graph: TransitGraph | null = null
 
 function getGraph(): TransitGraph {
   if (!graph) {
-    graph = new TransitGraph(getConnections())
+    graph = new TransitGraph(getOpenConnections())
   }
   return graph
 }

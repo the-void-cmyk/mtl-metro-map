@@ -14,6 +14,9 @@ export interface Station {
   firstTrain: string
   lastTrain: string
   exoLine?: string // for Exo commuter trains
+  // Year the station is expected to enter service. Set only while the station
+  // is still closed to riders; remove the field the day it opens.
+  opens?: string
 }
 
 export interface Line {

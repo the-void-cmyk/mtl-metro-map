@@ -9,8 +9,8 @@
       {
         "heading": "Getting an OPUS Card",
         "headingFr": "Obtenir une carte OPUS",
-        "content": "The OPUS card is Montreal's reloadable transit card. You can buy one at any metro station from the ticket machines for $6. Load a single fare ($3.75 for Zone A) or a monthly pass. Contactless payment (credit/debit tap) also works at all turnstiles.",
-        "contentFr": "La carte OPUS est la carte de transport rechargeable de Montreal. Vous pouvez en acheter une dans n'importe quelle station de metro aux distributrices pour 6$. Chargez un passage simple (3,75$ pour la Zone A) ou une passe mensuelle. Le paiement sans contact fonctionne aussi a tous les tourniquets."
+        "content": "The OPUS card is Montreal's reloadable transit card. You can buy one at any metro station from the fare machines for $6. Load a single fare ($3.75 for Zone A) or a pass. If you are only making a trip or two, the same machines sell single fares and day passes on a free L'Occasionnelle card, and they accept credit and debit cards. The turnstiles read transit cards and tickets, so a bank card cannot be tapped there.",
+        "contentFr": "La carte OPUS est la carte de transport rechargeable de Montréal. Vous pouvez en acheter une aux distributrices de n'importe quelle station de métro pour 6 $. Chargez-y un passage simple (3,75 $ pour la zone A) ou une passe. Pour un trajet ou deux, ces mêmes distributrices vendent des passages simples et des titres d'un jour sur une carte L'Occasionnelle gratuite, et elles acceptent les cartes de crédit et de débit. Les tourniquets lisent les cartes de transport et les billets, alors la carte bancaire ne s'y présente pas."
       },
       {
         "heading": "Finding Your Platform",
@@ -54,14 +54,14 @@
       {
         "heading": "Fare Options",
         "headingFr": "Options tarifaires",
-        "content": "Load single trips ($3.75 Zone A), 10-trip packs ($35 Zone A), weekly passes ($29 Zone A), or monthly passes ($94 Zone A). Students, seniors (65+), and children (6-17) get reduced rates.",
-        "contentFr": "Chargez des passages simples (3,75$ Zone A), des carnets de 10 (35$ Zone A), des passes hebdomadaires (29$ Zone A) ou mensuelles (94$ Zone A). Etudiants, aines (65+) et enfants (6-17) beneficient de tarifs reduits."
+        "content": "Load single trips ($3.75 Zone A), 10-trip packs ($35 Zone A), weekly passes ($33.25 Zone A), or monthly passes ($110 Zone A). Students, seniors (65+), and children (6-17) get reduced rates.",
+        "contentFr": "Chargez des passages simples (3,75 $ en zone A), des carnets de 10 passages (35 $ en zone A), des passes hebdomadaires (33,25 $ en zone A) ou mensuelles (110 $ en zone A). Les étudiants, les aînés (65 ans et plus) et les jeunes de 6 à 17 ans profitent de tarifs réduits."
       },
       {
-        "heading": "Contactless Alternative",
-        "headingFr": "Alternative sans contact",
-        "content": "You can also tap your credit or debit card directly at turnstiles. The fare is the same as a single OPUS trip. This is ideal for occasional riders who don't want to buy an OPUS card.",
-        "contentFr": "Vous pouvez aussi utiliser votre carte de credit ou debit directement aux tourniquets. Le tarif est le meme qu'un passage simple OPUS. Ideal pour les usagers occasionnels."
+        "heading": "Riding Without an OPUS Card",
+        "headingFr": "Voyager sans carte OPUS",
+        "content": "You do not need an OPUS card for an occasional trip. Metro fare machines and station agents sell single trips and 1-day or 3-day passes on L'Occasionnelle, a free card that cannot be reloaded. On an Android phone, the Chrono app can also hold virtual fares that you validate at the turnstile. Bank cards are accepted at the fare machine, and they cannot be tapped at the turnstile.",
+        "contentFr": "Vous n'avez pas besoin d'une carte OPUS pour un trajet occasionnel. Les distributrices du métro et les agents de station vendent des passages simples et des titres 1 jour ou 3 jours sur L'Occasionnelle, une carte gratuite qui ne se recharge pas. Sur un téléphone Android, l'application Chrono peut aussi contenir des titres virtuels que vous validez au tourniquet. Les cartes bancaires sont acceptées à la distributrice, et elles ne se présentent pas au tourniquet."
       }
     ]
   },
@@ -87,8 +87,8 @@
       {
         "heading": "Fares and Transfers",
         "headingFr": "Tarifs et correspondances",
-        "content": "REM uses the same ARTM fare system as the metro. Your OPUS card or contactless payment works the same way. Transfers between REM and Metro are included in your 120-minute fare validity.",
-        "contentFr": "Le REM utilise le meme systeme tarifaire ARTM que le metro. Votre carte OPUS ou paiement sans contact fonctionne de la meme facon. Les correspondances entre le REM et le metro sont incluses dans la validite de 120 minutes."
+        "content": "REM uses the same ARTM fare system as the metro, so the same OPUS card and the same fares work on both. Transfers between REM and Metro are included in your 120-minute fare validity.",
+        "contentFr": "Le REM utilise le même système tarifaire de l'ARTM que le métro, alors la même carte OPUS et les mêmes titres fonctionnent sur les deux réseaux. Les correspondances entre le REM et le métro sont incluses dans la validité de 120 minutes."
       }
     ]
   },
@@ -135,8 +135,8 @@
       {
         "heading": "Fares and Payment",
         "headingFr": "Tarifs et paiement",
-        "content": "When the REM airport station opens, it will use the regional ARTM fare system, payable with an OPUS card or a contactless tap. For now, the 747 bus costs $11.25, which doubles as a 24-hour pass on the metro, REM, and exo trains in Zone A.",
-        "contentFr": "Quand la station du REM à l'aéroport ouvrira, elle utilisera le système tarifaire régional ARTM, payable avec une carte OPUS ou sans contact. Pour l'instant, la navette 747 coûte 11,25 $, ce qui sert aussi de titre de 24 heures sur le métro, le REM et les trains exo en zone A."
+        "content": "When the REM airport station opens, it will use the regional ARTM fare system, payable with an OPUS card. For now, the 747 bus costs $11.25, which doubles as a 24-hour pass on the metro, REM, and exo trains in Zone A.",
+        "contentFr": "Quand la station du REM à l'aéroport ouvrira, elle utilisera le système tarifaire régional ARTM, payable avec une carte OPUS. Pour l'instant, la navette 747 coûte 11,25 $, ce qui sert aussi de titre de 24 heures sur le métro, le REM et les trains exo en zone A."
       },
       {
         "heading": "Tips for Travelers",
@@ -162,8 +162,8 @@
       {
         "heading": "The Night Bus Network",
         "headingFr": "Le reseau de bus de nuit",
-        "content": "After the Metro closes, the STM night bus network takes over on major corridors. Night routes are numbered in the 300s and run through the overnight hours. Your OPUS card or contactless payment works the same way as during the day.",
-        "contentFr": "Apres la fermeture du metro, le reseau de bus de nuit de la STM prend le relais sur les grands axes. Les lignes de nuit portent des numeros dans la serie 300 et circulent durant la nuit. Votre carte OPUS ou le paiement sans contact fonctionne comme le jour."
+        "content": "After the Metro closes, the STM night bus network takes over on major corridors. Night routes are numbered in the 300s and run through the overnight hours. Your OPUS card and your fares work the same way as during the day.",
+        "contentFr": "Apres la fermeture du metro, le reseau de bus de nuit de la STM prend le relais sur les grands axes. Les lignes de nuit portent des numeros dans la serie 300 et circulent durant la nuit. Votre carte OPUS et vos titres fonctionnent comme le jour."
       },
       {
         "heading": "Planning Ahead",
@@ -208,10 +208,10 @@
     "excerptFr": "Choisir le bon tarif pour un court sejour a Montreal.",
     "sections": [
       {
-        "heading": "Single Fares and Contactless",
-        "headingFr": "Passages simples et sans contact",
-        "content": "A single Zone A trip costs $3.75 and is valid for 120 minutes, including transfers. For occasional rides, tapping a credit or debit card at the turnstile is the easiest option and costs the same as a single OPUS trip.",
-        "contentFr": "Un passage simple en Zone A coute 3,75$ et est valide 120 minutes, correspondances incluses. Pour des trajets occasionnels, approcher une carte de credit ou debit au tourniquet est le plus simple et coute le meme prix qu'un passage OPUS simple."
+        "heading": "Single Fares",
+        "headingFr": "Passages simples",
+        "content": "A single Zone A trip costs $3.75 and is valid for 120 minutes, including transfers. For occasional rides, buy single trips at a metro fare machine on a free L'Occasionnelle card. The machines take credit and debit cards, while the turnstiles read only transit cards and tickets.",
+        "contentFr": "Un passage simple en zone A coûte 3,75 $ et est valide 120 minutes, correspondances incluses. Pour des trajets occasionnels, achetez vos passages à une distributrice du métro, sur une carte L'Occasionnelle gratuite. Les distributrices acceptent les cartes de crédit et de débit, tandis que les tourniquets lisent seulement les cartes de transport et les billets."
       },
       {
         "heading": "Multi-Trip and Pass Options",
@@ -276,8 +276,8 @@
       {
         "heading": "Paying Your Fare",
         "headingFr": "Payer votre passage",
-        "content": "Use your OPUS card or tap a credit or debit card at the turnstile. A single fare is valid for 120 minutes, which usually covers your trip to the arena, though it will not cover the ride home after a full game.",
-        "contentFr": "Utilisez votre carte OPUS ou approchez une carte de credit ou debit au tourniquet. Un passage simple est valide 120 minutes, ce qui couvre habituellement le trajet vers l'amphitheatre, mais pas le retour apres un match complet."
+        "content": "Use your OPUS card, or buy a single trip at the fare machine before you reach the turnstile. A single fare is valid for 120 minutes, which usually covers your trip to the arena, though it will not cover the ride home after a full game.",
+        "contentFr": "Utilisez votre carte OPUS, ou achetez un passage simple à la distributrice avant le tourniquet. Un passage simple est valide 120 minutes, ce qui couvre habituellement le trajet vers l'amphitheatre, mais pas le retour apres un match complet."
       }
     ]
   },

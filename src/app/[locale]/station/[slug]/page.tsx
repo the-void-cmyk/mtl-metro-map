@@ -132,13 +132,41 @@ export default async function StationPage({ params }: StationPageProps) {
         <div>
           <h1 className="font-heading text-2xl sm:text-[32px] font-bold tracking-tight leading-tight">{station.name}</h1>
           <p className="text-[var(--text-secondary)] text-[15px] mt-1">
-            {t.stationServedBy(networkLabel, lines.map(l => locale === 'fr' ? l.nameFr : l.name).join(locale === 'fr' ? ' et ' : ' and '), station.zone)}
+            {station.opens
+              ? (locale === 'fr'
+                  ? `Future station du ${networkLabel}, ouverture prévue en ${station.opens}. Zone ${station.zone}.`
+                  : `Future ${networkLabel} station, expected to open in ${station.opens}. Zone ${station.zone}.`)
+              : t.stationServedBy(networkLabel, lines.map(l => locale === 'fr' ? l.nameFr : l.name).join(locale === 'fr' ? ' et ' : ' and '), station.zone)}
           </p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
         <div className="space-y-6">
+          {station.opens && (
+            <div className="info-card border-[var(--accent)]">
+              <div className="info-card-header">
+                {locale === 'fr' ? `Station pas encore en service` : `Station not in service yet`}
+              </div>
+              <div className="info-card-body text-[14px] text-[var(--text-secondary)] leading-relaxed space-y-3">
+                <p>
+                  {locale === 'fr'
+                    ? `${station.name} fait partie de l'antenne de l'aéroport du REM, dont la mise en service est prévue en ${station.opens}. Aucun train ne dessert cette station pour le moment.`
+                    : `${station.name} is on the REM airport branch, which is expected to enter service in ${station.opens}. No train serves this station for now.`}
+                </p>
+                {station.id === 'yul-aeroport-de-montreal' && (
+                  <p>
+                    {locale === 'fr'
+                      ? `D'ici là, la navette 747 de la STM relie l'aéroport au centre-ville 24 heures sur 24, avec des arrêts aux stations de métro Lionel-Groulx et Berri-UQAM. `
+                      : `Until then, the STM 747 bus links the airport to downtown 24 hours a day, with stops at Lionel-Groulx and Berri-UQAM metro stations. `}
+                    <Link href={`/${locale}/guide/yul-airport-to-downtown`} className="text-[var(--accent)] hover:underline">
+                      {locale === 'fr' ? `Voir le guide de l'aéroport au centre-ville` : `See the airport to downtown guide`}
+                    </Link>
+                  </p>
+                )}
+              </div>
+            </div>
+          )}
           <div className="info-card">
             <div className="info-card-header">{t.stationInfo}</div>
             <div className="info-card-body">
@@ -151,14 +179,23 @@ export default async function StationPage({ params }: StationPageProps) {
                   <dt className="text-[var(--text-muted)] text-[12px] uppercase tracking-wider font-medium">{t.fareZone}</dt>
                   <dd className="font-medium mt-0.5">Zone {station.zone}</dd>
                 </div>
-                <div>
-                  <dt className="text-[var(--text-muted)] text-[12px] uppercase tracking-wider font-medium">{t.firstTrain}</dt>
-                  <dd className="font-heading font-medium mt-0.5 tabular-nums">{station.firstTrain}</dd>
-                </div>
-                <div>
-                  <dt className="text-[var(--text-muted)] text-[12px] uppercase tracking-wider font-medium">{t.lastTrain}</dt>
-                  <dd className="font-heading font-medium mt-0.5 tabular-nums">{station.lastTrain}</dd>
-                </div>
+                {station.opens ? (
+                  <div className="col-span-2">
+                    <dt className="text-[var(--text-muted)] text-[12px] uppercase tracking-wider font-medium">{locale === 'fr' ? 'Ouverture prévue' : 'Expected opening'}</dt>
+                    <dd className="font-heading font-medium mt-0.5 tabular-nums">{station.opens}</dd>
+                  </div>
+                ) : (
+                  <>
+                    <div>
+                      <dt className="text-[var(--text-muted)] text-[12px] uppercase tracking-wider font-medium">{t.firstTrain}</dt>
+                      <dd className="font-heading font-medium mt-0.5 tabular-nums">{station.firstTrain}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[var(--text-muted)] text-[12px] uppercase tracking-wider font-medium">{t.lastTrain}</dt>
+                      <dd className="font-heading font-medium mt-0.5 tabular-nums">{station.lastTrain}</dd>
+                    </div>
+                  </>
+                )}
                 <div>
                   <dt className="text-[var(--text-muted)] text-[12px] uppercase tracking-wider font-medium">{t.accessible}</dt>
                   <dd className="font-medium mt-0.5 flex items-center gap-1.5">

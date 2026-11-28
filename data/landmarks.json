@@ -86,8 +86,8 @@
     "nameFr": "Aeroport de Montreal (YUL)",
     "nearestStation": "yul-aeroport-de-montreal",
     "category": "transport",
-    "description": "Montreal's international airport, served by REM",
-    "descriptionFr": "Aeroport international de Montreal, desservi par le REM"
+    "description": "Montreal's international airport. The 747 bus links it to downtown around the clock, and its REM station is expected to open in 2027",
+    "descriptionFr": "Aéroport international de Montréal. La navette 747 le relie au centre-ville jour et nuit, et sa station du REM devrait ouvrir en 2027"
   },
   {
     "id": "place-des-arts",

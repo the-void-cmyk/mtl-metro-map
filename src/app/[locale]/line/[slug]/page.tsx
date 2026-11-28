@@ -101,6 +101,11 @@ export default async function LinePage({ params }: LinePageProps) {
                     <Link href={`/${locale}/station/${station.slug}`} className="flex-1 ml-4 py-2 flex items-center justify-between hover:bg-[var(--surface-inset)] -mx-2 px-2 rounded-md transition-colors">
                       <div>
                         <span className={`text-[14px] ${isTerminal ? "font-semibold font-heading" : ""}`}>{station.name}</span>
+                        {station.opens && (
+                          <span className="ml-2 text-[11px] font-medium text-[var(--text-muted)] border border-[var(--border)] rounded px-1.5 py-0.5 align-middle">
+                            {locale === 'fr' ? `Ouverture en ${station.opens}` : `Opens ${station.opens}`}
+                          </span>
+                        )}
                         {station.lineIds.length > 1 && (
                           <div className="flex gap-1 mt-0.5">
                             {station.lineIds.filter((lid) => lid !== line.id).map((lid) => {

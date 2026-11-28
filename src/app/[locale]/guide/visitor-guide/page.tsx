@@ -45,13 +45,14 @@ const COPY = {
     airportLink: "Full airport guide with times, prices, and booking",
     passesHeading: "Choosing the right transit pass",
     passesBody:
-      "Buy an OPUS card ($6, reusable) at any metro station ticket machine and load whichever pass fits your visit. Contactless payment (credit or debit tap) also works at every turnstile if you prefer not to buy a card.",
+      "Buy an OPUS card ($6, reusable) at any metro station fare machine and load whichever pass fits your visit. If you would rather not buy one, the same machines sell single trips and day passes on a free L'Occasionnelle card, and they accept credit and debit cards. The turnstiles themselves read transit cards, tickets and Android phones with the Chrono app, so a bank card has to be used at the machine first.",
     passesTableHead: ["Pass", "Price", "Best for"],
     passesRows: [
       ["Single trip", "$3.75", "One-off journey, Zone A"],
       ["1-day pass", "$11.25", "Airport day or a full day exploring"],
-      ["Weekly pass (Mon–Sun)", "$29", "Stays of 4+ days"],
-      ["Monthly pass", "$94", "Long stays or work trips"],
+      ["3-day pass", "$21.75", "A long weekend"],
+      ["Weekly pass (Mon–Sun)", "$33.25", "Stays of 4+ days"],
+      ["Monthly pass", "$110", "Long stays or work trips"],
     ],
     passesNote:
       "Passes cover the STM metro and buses, the REM, and exo trains in Zone A. Transfers between these networks are included within a 120-minute window.",
@@ -66,7 +67,7 @@ const COPY = {
     faqs: [
       {
         q: "Do I need an OPUS card as a tourist in Montreal?",
-        a: "Not strictly. Contactless credit or debit payment works at every metro turnstile and bus reader. An OPUS card is useful if you want a weekly pass or plan many short trips, since individual taps at $3.75 can add up.",
+        a: "Not strictly. Metro fare machines sell single trips and 1-day or 3-day passes on a free L'Occasionnelle card, and they take credit and debit cards. You cannot tap a bank card at the turnstile itself. An OPUS card is worth the $6 if you want a weekly pass, which is sold only on OPUS, or if you plan many short trips, since single fares at $3.75 add up.",
       },
       {
         q: "How much does a day pass cost for the Montreal metro?",
@@ -104,13 +105,14 @@ const COPY = {
     airportLink: "Guide complet de l'aéroport avec horaires, prix et réservation",
     passesHeading: "Choisir le bon titre de transport",
     passesBody:
-      "Achetez une carte OPUS (6 $, réutilisable) aux distributeurs dans n'importe quelle station et chargez-y le titre qui convient à votre séjour. Le paiement sans contact (carte de crédit ou de débit) fonctionne aussi à tous les tourniquets.",
+      "Achetez une carte OPUS (6 $, réutilisable) aux distributrices dans n'importe quelle station et chargez-y le titre qui convient à votre séjour. Si vous préférez vous en passer, ces mêmes distributrices vendent des passages simples et des titres d'un jour sur une carte L'Occasionnelle gratuite, et elles acceptent les cartes de crédit et de débit. Les tourniquets lisent les cartes de transport, les billets et les téléphones Android avec l'application Chrono, alors la carte bancaire s'utilise à la distributrice.",
     passesTableHead: ["Titre", "Prix", "Idéal pour"],
     passesRows: [
       ["Passage simple", "3,75 $", "Trajet unique, Zone A"],
       ["Passe 1 jour", "11,25 $", "Journée à l'aéroport ou en exploration"],
-      ["Passe hebdomadaire (lun.–dim.)", "29 $", "Séjours de 4 jours ou plus"],
-      ["Passe mensuelle", "94 $", "Longs séjours ou voyages d'affaires"],
+      ["Titre 3 jours", "21,75 $", "Une longue fin de semaine"],
+      ["Passe hebdomadaire (lun.–dim.)", "33,25 $", "Séjours de 4 jours ou plus"],
+      ["Passe mensuelle", "110 $", "Longs séjours ou voyages d'affaires"],
     ],
     passesNote:
       "Les passes couvrent le métro et les bus STM, le REM et les trains exo en Zone A. Les correspondances entre ces réseaux sont incluses dans une fenêtre de 120 minutes.",
@@ -125,7 +127,7 @@ const COPY = {
     faqs: [
       {
         q: "Ai-je besoin d'une carte OPUS comme touriste à Montréal ?",
-        a: "Pas obligatoirement. Le paiement sans contact par carte bancaire fonctionne à tous les tourniquets du métro et lecteurs de bus. La carte OPUS est utile pour une passe hebdomadaire ou de nombreux trajets courts.",
+        a: "Pas obligatoirement. Les distributrices du métro vendent des passages simples et des titres 1 jour ou 3 jours sur une carte L'Occasionnelle gratuite, et elles acceptent les cartes de crédit et de débit. La carte bancaire ne se présente pas directement au tourniquet. La carte OPUS vaut ses 6 $ si vous voulez une passe hebdomadaire, offerte seulement sur OPUS, ou si vous prévoyez beaucoup de trajets courts.",
       },
       {
         q: "Combien coûte une passe journalière pour le métro de Montréal ?",

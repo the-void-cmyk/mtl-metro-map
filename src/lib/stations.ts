@@ -57,6 +57,25 @@ export function getConnections(): Connection[] {
   return connections
 }
 
+/**
+ * A station is open unless the data says it has an opening year still ahead.
+ * The REM airport branch (Marie-Curie and YUL) is built into the data so the
+ * pages exist, but REM lists that branch as entering service in 2027.
+ */
+export function isStationOpen(station: Station | undefined): boolean {
+  return !!station && !station.opens
+}
+
+/**
+ * Connections a rider can actually use today. The route finder builds its graph
+ * from these, so it can never propose a train that does not run yet.
+ */
+export function getOpenConnections(): Connection[] {
+  return connections.filter(
+    (c) => isStationOpen(stationById.get(c.from)) && isStationOpen(stationById.get(c.to))
+  )
+}
+
 export function getLinesForStation(stationId: string): Line[] {
   const station = stationById.get(stationId)
   if (!station) return []

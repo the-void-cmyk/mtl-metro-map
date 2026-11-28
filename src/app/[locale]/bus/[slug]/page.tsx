@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import Link from "next/link"
-import { getAllBuses, getBusByRoute, busColor, busCategory, busIntro } from "@/lib/buses"
+import { getAllBuses, getBusByRoute, busColor, busCategory, busIntro, openConnections } from "@/lib/buses"
 import { getLineById } from "@/lib/stations"
 import { generateBusMetadata, generateBreadcrumbSchema } from "@/lib/seo"
 import { locales } from "@/lib/i18n"
@@ -55,6 +55,7 @@ export default async function BusPage({ params }: BusPageProps) {
   const isFr = locale === "fr"
   const color = busColor(bus)
   const cat = busCategory(bus, locale as Locale)
+  const railConnections = openConnections(bus)
   const from = bus.stops[0]
   const to = bus.stops[bus.stops.length - 1]
 
@@ -168,11 +169,11 @@ export default async function BusPage({ params }: BusPageProps) {
           <div className="info-card">
             <div className="info-card-header">{L.connections}</div>
             <div className="info-card-body p-2">
-              {bus.metroConnections.length === 0 ? (
+              {railConnections.length === 0 ? (
                 <p className="text-[13px] text-[var(--text-muted)] px-3 py-2">{L.noConnections}</p>
               ) : (
                 <div className="space-y-0.5">
-                  {bus.metroConnections.map((c) => (
+                  {railConnections.map((c) => (
                     <Link
                       key={c.slug}
                       href={`/${locale}/station/${c.slug}`}

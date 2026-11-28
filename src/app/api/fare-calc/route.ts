@@ -1,17 +1,6 @@
 import { NextRequest, NextResponse } from "next/server"
 import { findRoute } from "@/lib/router"
-
-const MONTHLY_PASSES: Record<string, number> = {
-  A: 94.0,
-  AB: 132.5,
-  ABC: 176.0,
-  ABCD: 220.5,
-  B: 94.0,
-  BC: 132.5,
-  C: 94.0,
-  CD: 132.5,
-  D: 94.0,
-}
+import { fareForZones } from "@/lib/fares"
 
 export async function GET(request: NextRequest) {
   const from = request.nextUrl.searchParams.get("from")
@@ -33,8 +22,10 @@ export async function GET(request: NextRequest) {
     )
   }
 
-  const zoneKey = route.fare.zones.sort().join("")
-  const monthlyPrice = MONTHLY_PASSES[zoneKey] ?? MONTHLY_PASSES["ABCD"]
+  // The pass a rider needs is the All Modes pass for the outermost zone touched.
+  const fare = fareForZones(route.fare.zones)
+  const zoneKey = fare.id
+  const monthlyPrice = fare.monthly
 
   return NextResponse.json({
     zones: route.fare.zones,

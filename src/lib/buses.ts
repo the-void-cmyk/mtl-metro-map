@@ -1,4 +1,5 @@
 import busesData from '../../data/buses.json'
+import { getStationBySlug, isStationOpen } from './stations'
 
 export interface BusConnection {
   slug: string
@@ -37,6 +38,13 @@ export function busColor(b: BusRoute): string {
 
 // STM route_desc -> bilingual category label + a plain-language frequency line.
 export function busCategory(b: BusRoute, locale: 'en' | 'fr'): { label: string; freq: string } {
+  // The STM feed files the 747 airport shuttle with the daytime routes, but STM
+  // states that it runs around the clock (stm.info, 747 YUL Airport fare page).
+  if (b.route === '747') {
+    return locale === 'fr'
+      ? { label: 'Service 24 heures', freq: 'En service 24 heures sur 24, sept jours sur sept. Le jour, un passage toutes les 10 à 15 minutes dans les deux directions.' }
+      : { label: '24-hour service', freq: 'Runs 24 hours a day, seven days a week. During the day, a bus leaves every 10 to 15 minutes in both directions.' }
+  }
   if (b.category === 'Fréquente') {
     return locale === 'fr'
       ? { label: 'Réseau 10 minutes max', freq: 'Fréquence de 2 à 12 minutes, de 6 h à 20 h, du lundi au vendredi (les deux directions).' }
@@ -52,12 +60,18 @@ export function busCategory(b: BusRoute, locale: 'en' | 'fr'): { label: string; 
     : { label: 'Daytime service', freq: 'Daytime service only.' }
 }
 
+const AIRPORT_GROUP = 'Aéroport'
+const groupOf = (b: BusRoute) => (b.route === '747' ? AIRPORT_GROUP : b.category)
+
 // Group buses for the hub, in a stable display order.
 export function groupBuses(locale: 'en' | 'fr'): Array<{ key: string; title: string; routes: BusRoute[] }> {
-  const order = ['Fréquente', 'Fréquente pointe', 'Jour']
+  // The 747 gets its own group so the hub does not list a 24-hour route under
+  // the daytime heading.
+  const order = ['Fréquente', 'Fréquente pointe', AIRPORT_GROUP, 'Jour']
   const titles: Record<string, { en: string; fr: string }> = {
     'Fréquente': { en: '10-minutes-max network', fr: 'Réseau 10 minutes max' },
     'Fréquente pointe': { en: 'Frequent at peak hours', fr: 'Fréquent aux heures de pointe' },
+    [AIRPORT_GROUP]: { en: 'Airport shuttle, 24 hours', fr: 'Navette aéroport, 24 heures' },
     'Jour': { en: 'Daytime routes', fr: 'Lignes de jour' },
   }
   return order
@@ -65,10 +79,16 @@ export function groupBuses(locale: 'en' | 'fr'): Array<{ key: string; title: str
       key: cat,
       title: locale === 'fr' ? titles[cat].fr : titles[cat].en,
       routes: buses
-        .filter((b) => b.category === cat)
+        .filter((b) => groupOf(b) === cat)
         .sort((a, b) => Number(a.route) - Number(b.route)),
     }))
     .filter((g) => g.routes.length > 0)
+}
+
+// Rail connections a rider can use today. The bus data lists every nearby
+// station, including the REM airport station that has not opened yet.
+export function openConnections(b: BusRoute): BusConnection[] {
+  return b.metroConnections.filter((c) => isStationOpen(getStationBySlug(c.slug)))
 }
 
 // Data-driven intro paragraph (unique per route, bilingual).
@@ -76,7 +96,7 @@ export function busIntro(b: BusRoute, locale: 'en' | 'fr'): string {
   const from = b.stops[0] || ''
   const to = b.stops[b.stops.length - 1] || ''
   const cat = busCategory(b, locale)
-  const conns = b.metroConnections
+  const conns = openConnections(b)
   const connNames = conns.map((c) => c.name)
   const list = (names: string[]) => {
     const shown = names.slice(0, 6)

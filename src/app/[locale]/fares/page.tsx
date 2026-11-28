@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { ZONE_FARES, ZONE_A_PASSES } from "@/lib/fares"
 import Link from "next/link"
 import { locales } from "@/lib/i18n"
 import type { Locale } from "@/lib/i18n"
@@ -24,12 +25,8 @@ export async function generateMetadata({ params }: FaresPageProps): Promise<Meta
   }
 }
 
-const zones = [
-  { id: 'A', price: 3.75, monthly: 94.00 },
-  { id: 'AB', price: 5.25, monthly: 132.50 },
-  { id: 'ABC', price: 7.00, monthly: 176.00 },
-  { id: 'ABCD', price: 9.25, monthly: 220.50 },
-]
+// One source for every price on the site: src/lib/fares.ts.
+const zones = ZONE_FARES.map((z) => ({ id: z.id, price: z.single, monthly: z.monthly }))
 
 export default async function FaresPage({ params }: FaresPageProps) {
   const { locale } = await params
@@ -125,16 +122,16 @@ export default async function FaresPage({ params }: FaresPageProps) {
                     {isFr ? 'Tarif reduit Zone A' : 'Reduced Fare Zone A'}
                   </p>
                   <p className="text-[var(--text-muted)] text-[13px] mt-0.5">
-                    {isFr ? '6-17 ans, 65 ans et plus' : '6-17 years, 65+'}
+                    {isFr ? '6 à 17 ans, 65 ans et plus' : 'Ages 6 to 17, and 65 and over'}
                   </p>
                 </div>
-                <span className="font-heading font-semibold tabular-nums">$2.50</span>
+                <span className="font-heading font-semibold tabular-nums">${ZONE_A_PASSES.reducedSingle.toFixed(2)}</span>
               </div>
               <div className="h-px bg-[var(--border)] my-3" />
               <p className="text-[13px] text-[var(--text-secondary)] leading-relaxed">
                 {isFr
-                  ? 'Les enfants de 5 ans et moins voyagent gratuitement. Un maximum de 2 enfants par adulte payant.'
-                  : 'Children 5 and under ride free. Maximum 2 children per paying adult.'}
+                  ? "Les enfants de 11 ans et moins voyagent gratuitement lorsqu'ils sont accompagnés d'une personne de 14 ans ou plus qui a un titre valide, jusqu'à cinq enfants de 6 à 11 ans par accompagnateur. Les résidents de l'agglomération de Montréal de 65 ans et plus voyagent gratuitement en zone A."
+                  : 'Children aged 11 and under ride free when accompanied by someone aged 14 or older who holds a valid fare, up to five children aged 6 to 11 per person. Residents of the agglomeration of Montreal aged 65 and over ride free in Zone A.'}
               </p>
             </div>
           </div>
@@ -175,7 +172,7 @@ export default async function FaresPage({ params }: FaresPageProps) {
                 </div>
                 <div>
                   <p className="font-medium">{isFr ? 'Carte OPUS' : 'OPUS Card'}</p>
-                  <p className="text-[12px] text-[var(--text-muted)]">{isFr ? 'Carte rechargeable' : 'Rechargeable card'}</p>
+                  <p className="text-[12px] text-[var(--text-muted)]">{isFr ? `Carte rechargeable, ${ZONE_A_PASSES.opusCard} $` : `Rechargeable card, $${ZONE_A_PASSES.opusCard}`}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
@@ -186,8 +183,20 @@ export default async function FaresPage({ params }: FaresPageProps) {
                   </svg>
                 </div>
                 <div>
-                  <p className="font-medium">{isFr ? 'Sans contact' : 'Contactless'}</p>
-                  <p className="text-[12px] text-[var(--text-muted)]">{isFr ? 'Carte de credit/debit' : 'Credit/debit card'}</p>
+                  <p className="font-medium">{isFr ? "L'Occasionnelle" : "L'Occasionnelle card"}</p>
+                  <p className="text-[12px] text-[var(--text-muted)]">{isFr ? 'Carte gratuite non rechargeable, vendue aux distributrices du métro' : 'Free single-use card, sold at metro fare machines'}</p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-lg bg-[var(--surface-inset)] flex items-center justify-center flex-shrink-0">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-[var(--text-secondary)]" aria-hidden="true">
+                    <rect x="7" y="2" width="10" height="20" rx="2" stroke="currentColor" strokeWidth="2"/>
+                    <path d="M11 18h2" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/>
+                  </svg>
+                </div>
+                <div>
+                  <p className="font-medium">{isFr ? 'Application Chrono' : 'Chrono app'}</p>
+                  <p className="text-[12px] text-[var(--text-muted)]">{isFr ? 'Titres virtuels sur téléphone Android' : 'Virtual fares on Android phones'}</p>
                 </div>
               </div>
             </div>

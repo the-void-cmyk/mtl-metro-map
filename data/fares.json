@@ -1,7 +1,7 @@
 {
   "currency": "CAD",
   "validityMinutes": 120,
-  "paymentMethods": ["OPUS Card", "Contactless Payment"],
+  "paymentMethods": ["OPUS Card", "L'Occasionnelle Card", "Chrono App (Android)"],
   "zones": {
     "A": {
       "name": "Zone A",
@@ -11,7 +11,7 @@
     "AB": {
       "name": "Zone AB",
       "description": "Montreal + Laval/Longueuil",
-      "singleTrip": 5.25
+      "singleTrip": 5.00
     },
     "ABC": {
       "name": "Zone ABC",
@@ -21,14 +21,14 @@
     "ABCD": {
       "name": "Zone ABCD",
       "description": "Full Network",
-      "singleTrip": 9.25
+      "singleTrip": 9.50
     }
   },
   "discounts": {
-    "monthly_A": { "price": 94.00, "zone": "A" },
-    "monthly_AB": { "price": 132.50, "zone": "AB" },
-    "monthly_ABC": { "price": 176.00, "zone": "ABC" },
-    "monthly_ABCD": { "price": 220.50, "zone": "ABCD" },
-    "reduced_single_A": { "price": 2.50, "zone": "A", "eligibility": "6-17 years, 65+" }
+    "monthly_A": { "price": 110.00, "zone": "A" },
+    "monthly_AB": { "price": 170.00, "zone": "AB" },
+    "monthly_ABC": { "price": 206.00, "zone": "ABC" },
+    "monthly_ABCD": { "price": 281.00, "zone": "ABCD" },
+    "reduced_single_A": { "price": 2.75, "zone": "A", "eligibility": "6-17 years, 65+" }
   }
 }

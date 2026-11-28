@@ -19,8 +19,11 @@
 ## Key facts
 - Metro: 4 lines (Green, Orange, Yellow, Blue), 68 stations. Service runs from
   about 5:30 AM to about 1:00 AM, slightly later on Friday and Saturday nights.
-- Single fare (zone A): CAD $3.75, valid for 120 minutes. Pay with an OPUS card
-  or a contactless credit/debit card. Monthly zone A pass: CAD $94.
+- Single fare (zone A): CAD $3.75, valid for 120 minutes. Fares go on an OPUS card
+  (CAD $6) or on a free single-use L'Occasionnelle card sold at metro fare machines,
+  which accept credit and debit cards. Bank cards cannot be tapped at the turnstile.
+  Zone A passes: 24-hour CAD $11.25, 3-day CAD $21.75, weekly CAD $33.25,
+  monthly CAD $110 (fare schedule effective July 1, 2026).
 - Fare zones are A, B, C, D (regional ARTM system). Zone A covers the island of Montreal.
 - REM: automated light rail; the airport (YUL) station is expected around 2027.
   Until then, the 747 express bus links YUL and downtown 24/7 for CAD $11.25

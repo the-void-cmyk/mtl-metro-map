@@ -1241,6 +1241,7 @@
     "name": "Marie-Curie",
     "nameFr": "Marie-Curie",
     "slug": "marie-curie",
+    "opens": "2027",
     "lineIds": [
       "rem-a"
     ],
@@ -1257,6 +1258,7 @@
     "name": "YUL Aeroport de Montreal",
     "nameFr": "YUL Aeroport de Montreal",
     "slug": "yul-aeroport-de-montreal",
+    "opens": "2027",
     "lineIds": [
       "rem-a"
     ],
