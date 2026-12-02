@@ -154,8 +154,8 @@
   },
   {
     "id": "exo1",
-    "name": "Exo 1 - Vaudreuil-Hudson",
-    "nameFr": "Exo 1 - Vaudreuil-Hudson",
+    "name": "exo 11 Vaudreuil/Hudson",
+    "nameFr": "exo 11 Vaudreuil/Hudson",
     "color": "#965F26",
     "textColor": "#FFFFFF",
     "network": "exo",
@@ -182,8 +182,8 @@
   },
   {
     "id": "exo2",
-    "name": "Exo 2 - Saint-Jerome",
-    "nameFr": "Exo 2 - Saint-Jerome",
+    "name": "exo 12 Saint-Jérôme",
+    "nameFr": "exo 12 Saint-Jérôme",
     "color": "#965F26",
     "textColor": "#FFFFFF",
     "network": "exo",
@@ -206,15 +206,15 @@
   },
   {
     "id": "exo3",
-    "name": "Exo 3 - Mont-Saint-Hilaire",
-    "nameFr": "Exo 3 - Mont-Saint-Hilaire",
+    "name": "exo 13 Mont-Saint-Hilaire",
+    "nameFr": "exo 13 Mont-Saint-Hilaire",
     "color": "#965F26",
     "textColor": "#FFFFFF",
     "network": "exo",
     "stations": [
       "gare-centrale-exo",
       "saint-lambert",
-      "saint-hubert",
+      "longueuil-saint-hubert",
       "saint-bruno",
       "saint-basile-le-grand",
       "mcmasterville",
@@ -223,8 +223,8 @@
   },
   {
     "id": "exo4",
-    "name": "Exo 4 - Candiac",
-    "nameFr": "Exo 4 - Candiac",
+    "name": "exo 14 Candiac",
+    "nameFr": "exo 14 Candiac",
     "color": "#965F26",
     "textColor": "#FFFFFF",
     "network": "exo",
@@ -242,21 +242,22 @@
   },
   {
     "id": "exo5",
-    "name": "Exo 5 - Mascouche",
-    "nameFr": "Exo 5 - Mascouche",
+    "name": "exo 15 Mascouche",
+    "nameFr": "exo 15 Mascouche",
     "color": "#965F26",
     "textColor": "#FFFFFF",
     "network": "exo",
     "stations": [
       "cote-de-liesse-exo",
+      "ahuntsic",
       "sauve-exo",
       "saint-michel-mtl-nord",
       "saint-leonard-mtl-nord",
       "anjou",
       "riviere-des-prairies",
       "pointe-aux-trembles",
-      "terrebonne",
       "repentigny",
+      "terrebonne",
       "mascouche"
     ]
   }

@@ -12,12 +12,16 @@ import type { NextConfig } from "next"
 // "Cedar Park" and "Du Canal" were never REM stations. The only stations with
 // those names are on the exo network, and the old "cedar-park" entry had the
 // same coordinates as the repo's exo Cedar Park station.
+//
+// "saint-hubert" was renamed on 2026-12-02 to exo's name for the station,
+// Longueuil-Saint-Hubert (exo's station page, line 13 page and train feed).
 const RETIRED_STATIONS: Record<string, string> = {
   "a-40": "cote-de-liesse-rem",
   "pointe-claire": "fairview-pointe-claire",
   "sainte-anne-de-bellevue": "anse-a-l-orme",
   "cedar-park": "cedar-park-exo",
   "du-canal": "du-canal-exo",
+  "saint-hubert": "longueuil-saint-hubert",
 }
 
 type Redirect = { source: string; destination: string; permanent: boolean }

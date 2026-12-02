@@ -1181,7 +1181,7 @@
     "network": "exo",
     "zone": "A",
     "lat": 45.4948,
-    "lng": -73.571,
+    "lng": -73.5708,
     "accessible": true
   },
   {
@@ -1196,8 +1196,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.4735,
-    "lng": -73.6038,
+    "lat": 45.4738,
+    "lng": -73.6031,
     "accessible": true
   },
   {
@@ -1212,8 +1212,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.4533,
-    "lng": -73.6491,
+    "lat": 45.4537,
+    "lng": -73.6417,
     "accessible": true
   },
   {
@@ -1226,8 +1226,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.4379,
-    "lng": -73.6843,
+    "lat": 45.4487,
+    "lng": -73.7113,
     "accessible": true
   },
   {
@@ -1240,8 +1240,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.4444,
-    "lng": -73.741,
+    "lat": 45.4492,
+    "lng": -73.7431,
     "accessible": true
   },
   {
@@ -1254,8 +1254,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.436,
-    "lng": -73.764,
+    "lat": 45.4496,
+    "lng": -73.7643,
     "accessible": false
   },
   {
@@ -1268,8 +1268,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.441,
-    "lng": -73.785,
+    "lat": 45.4498,
+    "lng": -73.7909,
     "accessible": false
   },
   {
@@ -1282,8 +1282,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.4499,
-    "lng": -73.815,
+    "lat": 45.4473,
+    "lng": -73.8034,
     "accessible": true
   },
   {
@@ -1296,8 +1296,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.4475,
-    "lng": -73.854,
+    "lat": 45.4424,
+    "lng": -73.8199,
     "accessible": false
   },
   {
@@ -1310,8 +1310,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.4413,
-    "lng": -73.87,
+    "lat": 45.435,
+    "lng": -73.8474,
     "accessible": true
   },
   {
@@ -1324,8 +1324,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.437,
-    "lng": -73.8984,
+    "lat": 45.4274,
+    "lng": -73.8873,
     "accessible": false
   },
   {
@@ -1338,8 +1338,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.4126,
-    "lng": -73.9198,
+    "lat": 45.4199,
+    "lng": -73.9156,
     "accessible": false
   },
   {
@@ -1352,8 +1352,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.406,
-    "lng": -73.953,
+    "lat": 45.4076,
+    "lng": -73.9512,
     "accessible": true
   },
   {
@@ -1366,8 +1366,8 @@
     ],
     "network": "exo",
     "zone": "C",
-    "lat": 45.3886,
-    "lng": -73.9541,
+    "lat": 45.3959,
+    "lng": -73.9654,
     "accessible": true
   },
   {
@@ -1380,8 +1380,8 @@
     ],
     "network": "exo",
     "zone": "C",
-    "lat": 45.3964,
-    "lng": -74.0334,
+    "lat": 45.3872,
+    "lng": -73.9923,
     "accessible": false
   },
   {
@@ -1394,8 +1394,8 @@
     ],
     "network": "exo",
     "zone": "C",
-    "lat": 45.4466,
-    "lng": -74.0551,
+    "lat": 45.3864,
+    "lng": -74.0083,
     "accessible": false
   },
   {
@@ -1408,8 +1408,8 @@
     ],
     "network": "exo",
     "zone": "C",
-    "lat": 45.4016,
-    "lng": -74.0312,
+    "lat": 45.399,
+    "lng": -74.0506,
     "accessible": true
   },
   {
@@ -1421,9 +1421,9 @@
       "exo1"
     ],
     "network": "exo",
-    "zone": "D",
-    "lat": 45.4485,
-    "lng": -74.144,
+    "zone": "C",
+    "lat": 45.4597,
+    "lng": -74.1409,
     "accessible": false
   },
   {
@@ -1436,8 +1436,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.4985,
-    "lng": -73.5668,
+    "lat": 45.5,
+    "lng": -73.5667,
     "accessible": true
   },
   {
@@ -1450,8 +1450,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.531,
-    "lng": -73.625,
+    "lat": 45.5315,
+    "lng": -73.6238,
     "accessible": true
   },
   {
@@ -1464,8 +1464,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.538,
-    "lng": -73.65,
+    "lat": 45.5371,
+    "lng": -73.658,
     "accessible": true
   },
   {
@@ -1478,8 +1478,8 @@
     ],
     "network": "exo",
     "zone": "B",
-    "lat": 45.5998,
-    "lng": -73.782,
+    "lat": 45.6254,
+    "lng": -73.7647,
     "accessible": true
   },
   {
@@ -1492,8 +1492,8 @@
     ],
     "network": "exo",
     "zone": "C",
-    "lat": 45.6227,
-    "lng": -73.7835,
+    "lat": 45.6345,
+    "lng": -73.7957,
     "accessible": true
   },
   {
@@ -1506,8 +1506,8 @@
     ],
     "network": "exo",
     "zone": "C",
-    "lat": 45.6384,
-    "lng": -73.8374,
+    "lat": 45.636,
+    "lng": -73.8335,
     "accessible": true
   },
   {
@@ -1520,8 +1520,8 @@
     ],
     "network": "exo",
     "zone": "C",
-    "lat": 45.6636,
-    "lng": -73.8835,
+    "lat": 45.6724,
+    "lng": -73.8662,
     "accessible": true
   },
   {
@@ -1533,9 +1533,9 @@
       "exo2"
     ],
     "network": "exo",
-    "zone": "D",
-    "lat": 45.7803,
-    "lng": -74.0046,
+    "zone": "C",
+    "lat": 45.7732,
+    "lng": -73.9991,
     "accessible": true
   },
   {
@@ -1548,22 +1548,22 @@
     ],
     "network": "exo",
     "zone": "B",
-    "lat": 45.4997,
-    "lng": -73.5039,
+    "lat": 45.4996,
+    "lng": -73.5058,
     "accessible": true
   },
   {
-    "id": "saint-hubert",
-    "name": "Saint-Hubert",
-    "nameFr": "Saint-Hubert",
-    "slug": "saint-hubert",
+    "id": "longueuil-saint-hubert",
+    "name": "Longueuil-Saint-Hubert",
+    "nameFr": "Longueuil-Saint-Hubert",
+    "slug": "longueuil-saint-hubert",
     "lineIds": [
       "exo3"
     ],
     "network": "exo",
     "zone": "B",
-    "lat": 45.5155,
-    "lng": -73.4363,
+    "lat": 45.5081,
+    "lng": -73.4338,
     "accessible": true
   },
   {
@@ -1576,8 +1576,8 @@
     ],
     "network": "exo",
     "zone": "B",
-    "lat": 45.5357,
-    "lng": -73.3622,
+    "lat": 45.512,
+    "lng": -73.3744,
     "accessible": true
   },
   {
@@ -1590,8 +1590,8 @@
     ],
     "network": "exo",
     "zone": "C",
-    "lat": 45.5366,
-    "lng": -73.3114,
+    "lat": 45.5233,
+    "lng": -73.3059,
     "accessible": true
   },
   {
@@ -1604,8 +1604,8 @@
     ],
     "network": "exo",
     "zone": "C",
-    "lat": 45.5505,
-    "lng": -73.2394,
+    "lat": 45.5461,
+    "lng": -73.2298,
     "accessible": false
   },
   {
@@ -1618,8 +1618,8 @@
     ],
     "network": "exo",
     "zone": "C",
-    "lat": 45.5588,
-    "lng": -73.1843,
+    "lat": 45.5772,
+    "lng": -73.1785,
     "accessible": true
   },
   {
@@ -1632,8 +1632,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.428,
-    "lng": -73.6262,
+    "lat": 45.4253,
+    "lng": -73.6569,
     "accessible": true
   },
   {
@@ -1645,9 +1645,9 @@
       "exo4"
     ],
     "network": "exo",
-    "zone": "B",
-    "lat": 45.3712,
-    "lng": -73.5662,
+    "zone": "C",
+    "lat": 45.374,
+    "lng": -73.5704,
     "accessible": true
   },
   {
@@ -1659,9 +1659,9 @@
       "exo4"
     ],
     "network": "exo",
-    "zone": "B",
-    "lat": 45.3912,
-    "lng": -73.5805,
+    "zone": "C",
+    "lat": 45.382,
+    "lng": -73.6001,
     "accessible": true
   },
   {
@@ -1673,9 +1673,9 @@
       "exo4"
     ],
     "network": "exo",
-    "zone": "B",
-    "lat": 45.382,
-    "lng": -73.5228,
+    "zone": "C",
+    "lat": 45.3606,
+    "lng": -73.5148,
     "accessible": true
   },
   {
@@ -1688,8 +1688,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.5998,
-    "lng": -73.5584,
+    "lat": 45.6179,
+    "lng": -73.5967,
     "accessible": true
   },
   {
@@ -1702,8 +1702,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.6434,
-    "lng": -73.5062,
+    "lat": 45.6749,
+    "lng": -73.5054,
     "accessible": true
   },
   {
@@ -1716,8 +1716,8 @@
     ],
     "network": "exo",
     "zone": "C",
-    "lat": 45.7456,
-    "lng": -73.4601,
+    "lat": 45.7346,
+    "lng": -73.4862,
     "accessible": true
   },
   {
@@ -1730,8 +1730,8 @@
     ],
     "network": "exo",
     "zone": "C",
-    "lat": 45.7417,
-    "lng": -73.6013,
+    "lat": 45.7297,
+    "lng": -73.5984,
     "accessible": true
   },
   {
@@ -1744,8 +1744,8 @@
     ],
     "network": "exo",
     "zone": "B",
-    "lat": 45.5789,
-    "lng": -73.735,
+    "lat": 45.6038,
+    "lng": -73.7426,
     "accessible": true
   },
   {
@@ -1758,8 +1758,8 @@
     ],
     "network": "exo",
     "zone": "C",
-    "lat": 45.6983,
-    "lng": -73.9167,
+    "lat": 45.7117,
+    "lng": -73.9186,
     "accessible": true
   },
   {
@@ -1772,8 +1772,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.4379,
-    "lng": -73.67,
+    "lat": 45.4376,
+    "lng": -73.6559,
     "accessible": true
   },
   {
@@ -1786,8 +1786,8 @@
     ],
     "network": "exo",
     "zone": "C",
-    "lat": 45.3675,
-    "lng": -73.551,
+    "lat": 45.3669,
+    "lng": -73.5408,
     "accessible": true
   },
   {
@@ -1800,8 +1800,22 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.5,
-    "lng": -73.685,
+    "lat": 45.5223,
+    "lng": -73.6628,
+    "accessible": true
+  },
+  {
+    "id": "ahuntsic",
+    "name": "Ahuntsic",
+    "nameFr": "Ahuntsic",
+    "slug": "ahuntsic",
+    "lineIds": [
+      "exo5"
+    ],
+    "network": "exo",
+    "zone": "A",
+    "lat": 45.535,
+    "lng": -73.6626,
     "accessible": true
   },
   {
@@ -1814,8 +1828,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.565,
-    "lng": -73.61,
+    "lat": 45.583,
+    "lng": -73.6303,
     "accessible": true
   },
   {
@@ -1828,8 +1842,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.578,
-    "lng": -73.59,
+    "lat": 45.6003,
+    "lng": -73.6158,
     "accessible": true
   },
   {
@@ -1842,8 +1856,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.62,
-    "lng": -73.54,
+    "lat": 45.6607,
+    "lng": -73.5392,
     "accessible": true
   },
   {
@@ -1856,8 +1870,8 @@
     ],
     "network": "exo",
     "zone": "C",
-    "lat": 45.71,
-    "lng": -73.63,
+    "lat": 45.7285,
+    "lng": -73.5212,
     "accessible": true
   },
   {
@@ -2010,8 +2024,8 @@
     ],
     "network": "exo",
     "zone": "B",
-    "lat": 45.5612,
-    "lng": -73.707,
+    "lat": 45.5603,
+    "lng": -73.7099,
     "accessible": true
   },
   {
@@ -2024,8 +2038,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.534,
-    "lng": -73.671,
+    "lat": 45.5403,
+    "lng": -73.6769,
     "accessible": false
   },
   {
@@ -2038,8 +2052,8 @@
     ],
     "network": "exo",
     "zone": "A",
-    "lat": 45.551,
-    "lng": -73.6465,
+    "lat": 45.5494,
+    "lng": -73.6543,
     "accessible": true
   }
 ]

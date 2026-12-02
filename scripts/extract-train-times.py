@@ -149,8 +149,6 @@ ALIASES = {
     # exo calls this station "Gare Pincourt" (stop ids TVA1B / TVA1D, for
     # Terrasse-Vaudreuil); the repo uses the full "Pincourt-Terrasse-Vaudreuil".
     ("exo", "terrasse-vaudreuil"): "Pincourt",
-    # exo calls this station "Gare Longueuil-Saint-Hubert".
-    ("exo", "saint-hubert"): "Longueuil-Saint-Hubert",
 }
 
 
@@ -533,6 +531,11 @@ EXO_PAGES = {
     "sainte-therese": {
         ("exo2", "Lucien-L'Allier"): ("05:38/22:00", "08:16/20:06", "08:16/20:06"),
     },
+    # exo.quebec/fr/horaire-train/arret/9074-gare-ahuntsic, read 2026-12-02:
+    # weekdays only, 06:31 to 21:09 toward Côte-de-Liesse.
+    "ahuntsic": {
+        ("exo5", "Côte-de-Liesse"): ("06:31/21:09", None, None),
+    },
 }
 
 
@@ -596,8 +599,8 @@ def validate(all_rows, feeds_data):
         h, m = (int(x) for x in t.split(":"))
         return h * 60 + m
 
-    def compare(source, station, line, toward, row, ref_first, ref_last):
-        for d in DAY_TYPES:
+    def compare(source, station, line, toward, row, ref_first, ref_last, only=None):
+        for d in (only if only is not None else DAY_TYPES):
             got = row["days"][d] if row else None
             gf = got["first"] if got else "none"
             gl = got["last"] if got else "none"
@@ -632,9 +635,15 @@ def validate(all_rows, feeds_data):
         for rid, ref in pages.items():
             rows = rows_for(feed_key, repo_id=rid)
             for (line, toward), per_day in ref.items():
-                first = {d: v.split("/")[0] for d, v in zip(DAY_TYPES, per_day)}
-                last = {d: v.split("/")[1] for d, v in zip(DAY_TYPES, per_day)}
-                compare(f"{source} {STM_PAGES_CHECKED}", rid, line, toward, find(rows, toward, line), first, last)
+                row = find(rows, toward, line)
+                for d, v in zip(DAY_TYPES, per_day):
+                    if v is None:  # the operator's page shows no train that day
+                        got = row["days"][d] if row else None
+                        lines.append((source, rid, line, toward, d, "none", "none" if not got else got["first"],
+                                      "none", "none" if not got else got["last"], "ok" if not got else "MISMATCH", ""))
+                first = {d: v.split("/")[0] for d, v in zip(DAY_TYPES, per_day) if v}
+                last = {d: v.split("/")[1] for d, v in zip(DAY_TYPES, per_day) if v}
+                compare(source, rid, line, toward, row, first, last, only=list(first))
 
     print("\nvalidation (times in service-day form: 24:35 is 12:35 a.m.)")
     print("| Source | From | Line | Toward | Day | Published first | Feed first | Published last | Feed last | Result | Difference |")

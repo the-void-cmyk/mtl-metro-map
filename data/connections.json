@@ -750,35 +750,35 @@
     "from": "lucien-l-allier-exo",
     "to": "vendome-exo",
     "lineId": "exo1",
-    "travelTime": 5,
+    "travelTime": 7,
     "type": "rail"
   },
   {
     "from": "vendome-exo",
     "to": "montreal-ouest",
     "lineId": "exo1",
-    "travelTime": 7,
+    "travelTime": 6,
     "type": "rail"
   },
   {
     "from": "montreal-ouest",
     "to": "lachine",
     "lineId": "exo1",
-    "travelTime": 5,
+    "travelTime": 7,
     "type": "rail"
   },
   {
     "from": "lachine",
     "to": "dorval",
     "lineId": "exo1",
-    "travelTime": 7,
+    "travelTime": 4,
     "type": "rail"
   },
   {
     "from": "dorval",
     "to": "pine-beach",
     "lineId": "exo1",
-    "travelTime": 4,
+    "travelTime": 3,
     "type": "rail"
   },
   {
@@ -792,14 +792,14 @@
     "from": "valois",
     "to": "pointe-claire-exo",
     "lineId": "exo1",
-    "travelTime": 4,
+    "travelTime": 2,
     "type": "rail"
   },
   {
     "from": "pointe-claire-exo",
     "to": "cedar-park-exo",
     "lineId": "exo1",
-    "travelTime": 5,
+    "travelTime": 3,
     "type": "rail"
   },
   {
@@ -820,35 +820,35 @@
     "from": "beaurepaire",
     "to": "baie-d-urfe",
     "lineId": "exo1",
-    "travelTime": 4,
+    "travelTime": 3,
     "type": "rail"
   },
   {
     "from": "baie-d-urfe",
     "to": "sainte-anne-de-bellevue-exo",
     "lineId": "exo1",
-    "travelTime": 5,
+    "travelTime": 4,
     "type": "rail"
   },
   {
     "from": "sainte-anne-de-bellevue-exo",
     "to": "ile-perrot",
     "lineId": "exo1",
-    "travelTime": 6,
+    "travelTime": 3,
     "type": "rail"
   },
   {
     "from": "ile-perrot",
     "to": "terrasse-vaudreuil",
     "lineId": "exo1",
-    "travelTime": 6,
+    "travelTime": 3,
     "type": "rail"
   },
   {
     "from": "terrasse-vaudreuil",
     "to": "dorion",
     "lineId": "exo1",
-    "travelTime": 5,
+    "travelTime": 2,
     "type": "rail"
   },
   {
@@ -862,28 +862,28 @@
     "from": "vaudreuil",
     "to": "hudson",
     "lineId": "exo1",
-    "travelTime": 12,
+    "travelTime": 15,
     "type": "rail"
   },
   {
     "from": "gare-centrale-exo",
     "to": "saint-lambert",
     "lineId": "exo3",
-    "travelTime": 10,
+    "travelTime": 16,
     "type": "rail"
   },
   {
     "from": "saint-lambert",
-    "to": "saint-hubert",
+    "to": "longueuil-saint-hubert",
     "lineId": "exo3",
-    "travelTime": 8,
+    "travelTime": 7,
     "type": "rail"
   },
   {
-    "from": "saint-hubert",
+    "from": "longueuil-saint-hubert",
     "to": "saint-bruno",
     "lineId": "exo3",
-    "travelTime": 8,
+    "travelTime": 6,
     "type": "rail"
   },
   {
@@ -897,14 +897,14 @@
     "from": "saint-basile-le-grand",
     "to": "mcmasterville",
     "lineId": "exo3",
-    "travelTime": 8,
+    "travelTime": 7,
     "type": "rail"
   },
   {
     "from": "mcmasterville",
     "to": "mont-saint-hilaire",
     "lineId": "exo3",
-    "travelTime": 7,
+    "travelTime": 8,
     "type": "rail"
   },
   {
@@ -959,21 +959,21 @@
     "from": "lucien-l-allier-exo",
     "to": "vendome-exo",
     "lineId": "exo2",
-    "travelTime": 5,
+    "travelTime": 6,
     "type": "rail"
   },
   {
     "from": "vendome-exo",
     "to": "montreal-ouest",
     "lineId": "exo2",
-    "travelTime": 7,
+    "travelTime": 6,
     "type": "rail"
   },
   {
     "from": "montreal-ouest",
     "to": "parc-exo",
     "lineId": "exo2",
-    "travelTime": 8,
+    "travelTime": 14,
     "type": "rail"
   },
   {
@@ -987,7 +987,7 @@
     "from": "chabanel",
     "to": "bois-de-boulogne",
     "lineId": "exo2",
-    "travelTime": 4,
+    "travelTime": 3,
     "type": "rail"
   },
   {
@@ -1001,42 +1001,42 @@
     "from": "de-la-concorde-exo",
     "to": "vimont",
     "lineId": "exo2",
-    "travelTime": 5,
+    "travelTime": 6,
     "type": "rail"
   },
   {
     "from": "vimont",
     "to": "sainte-rose",
     "lineId": "exo2",
-    "travelTime": 6,
+    "travelTime": 5,
     "type": "rail"
   },
   {
     "from": "sainte-rose",
     "to": "rosemere",
     "lineId": "exo2",
-    "travelTime": 5,
+    "travelTime": 4,
     "type": "rail"
   },
   {
     "from": "rosemere",
     "to": "sainte-therese",
     "lineId": "exo2",
-    "travelTime": 6,
+    "travelTime": 5,
     "type": "rail"
   },
   {
     "from": "sainte-therese",
     "to": "blainville",
     "lineId": "exo2",
-    "travelTime": 7,
+    "travelTime": 9,
     "type": "rail"
   },
   {
     "from": "blainville",
     "to": "mirabel",
     "lineId": "exo2",
-    "travelTime": 10,
+    "travelTime": 6,
     "type": "rail"
   },
   {
@@ -1050,42 +1050,42 @@
     "from": "lucien-l-allier-exo",
     "to": "vendome-exo",
     "lineId": "exo4",
-    "travelTime": 5,
+    "travelTime": 6,
     "type": "rail"
   },
   {
     "from": "vendome-exo",
     "to": "montreal-ouest",
     "lineId": "exo4",
-    "travelTime": 7,
+    "travelTime": 5,
     "type": "rail"
   },
   {
     "from": "montreal-ouest",
     "to": "du-canal-exo",
     "lineId": "exo4",
-    "travelTime": 5,
+    "travelTime": 6,
     "type": "rail"
   },
   {
     "from": "du-canal-exo",
     "to": "lasalle-exo",
     "lineId": "exo4",
-    "travelTime": 6,
+    "travelTime": 3,
     "type": "rail"
   },
   {
     "from": "lasalle-exo",
     "to": "sainte-catherine",
     "lineId": "exo4",
-    "travelTime": 8,
+    "travelTime": 9,
     "type": "rail"
   },
   {
     "from": "sainte-catherine",
     "to": "saint-constant",
     "lineId": "exo4",
-    "travelTime": 5,
+    "travelTime": 4,
     "type": "rail"
   },
   {
@@ -1099,70 +1099,77 @@
     "from": "delson",
     "to": "candiac",
     "lineId": "exo4",
-    "travelTime": 5,
+    "travelTime": 4,
     "type": "rail"
   },
   {
     "from": "cote-de-liesse-exo",
+    "to": "ahuntsic",
+    "lineId": "exo5",
+    "travelTime": 6,
+    "type": "rail"
+  },
+  {
+    "from": "ahuntsic",
     "to": "sauve-exo",
     "lineId": "exo5",
-    "travelTime": 8,
+    "travelTime": 3,
     "type": "rail"
   },
   {
     "from": "sauve-exo",
     "to": "saint-michel-mtl-nord",
     "lineId": "exo5",
-    "travelTime": 7,
+    "travelTime": 5,
     "type": "rail"
   },
   {
     "from": "saint-michel-mtl-nord",
     "to": "saint-leonard-mtl-nord",
     "lineId": "exo5",
-    "travelTime": 5,
+    "travelTime": 4,
     "type": "rail"
   },
   {
     "from": "saint-leonard-mtl-nord",
     "to": "anjou",
     "lineId": "exo5",
-    "travelTime": 6,
+    "travelTime": 4,
     "type": "rail"
   },
   {
     "from": "anjou",
     "to": "riviere-des-prairies",
     "lineId": "exo5",
-    "travelTime": 8,
+    "travelTime": 7,
     "type": "rail"
   },
   {
     "from": "riviere-des-prairies",
     "to": "pointe-aux-trembles",
     "lineId": "exo5",
-    "travelTime": 7,
+    "travelTime": 4,
     "type": "rail"
   },
   {
     "from": "pointe-aux-trembles",
-    "to": "terrebonne",
-    "lineId": "exo5",
-    "travelTime": 12,
-    "type": "rail"
-  },
-  {
-    "from": "terrebonne",
     "to": "repentigny",
     "lineId": "exo5",
-    "travelTime": 5,
+    "travelTime": 10,
     "type": "rail"
   },
   {
     "from": "repentigny",
+    "to": "terrebonne",
+    "lineId": "exo5",
+    "travelTime": 6,
+    "type": "rail"
+  },
+  {
+    "from": "terrebonne",
     "to": "mascouche",
     "lineId": "exo5",
-    "travelTime": 15,
+    "travelTime": 9,
     "type": "rail"
   },
   {

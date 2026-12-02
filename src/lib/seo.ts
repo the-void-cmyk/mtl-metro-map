@@ -150,7 +150,8 @@ export function generateLineMetadata(line: Line, stationCount: number, locale: '
     if (line.network === 'exo') {
       return {
         title: `Train de banlieue ${line.nameFr} : les ${stationCount} gares, carte et horaires`,
-        description: `Ligne de train de banlieue Exo ${line.nameFr} à Montréal : les ${stationCount} gares dans l'ordre, carte du trajet, horaires et correspondances avec le métro STM et le REM.`,
+        // nameFr already says "exo" and the line number, as in "exo 11 Vaudreuil/Hudson".
+        description: `Ligne de train de banlieue ${line.nameFr} à Montréal : les ${stationCount} gares dans l'ordre, carte du trajet, horaires et correspondances avec le métro STM et le REM.`,
         canonical: `/line/${line.id}`,
       }
     }
@@ -170,7 +171,8 @@ export function generateLineMetadata(line: Line, stationCount: number, locale: '
   if (line.network === 'exo') {
     return {
       title: `${line.name} Commuter Train: All ${stationCount} Stations, Map & Schedule`,
-      description: `Exo commuter train ${line.name} in Montreal: all ${stationCount} stations in order, route map, schedules, and connections to the STM Metro and the REM.`,
+      // name already says "exo" and the line number, as in "exo 11 Vaudreuil/Hudson".
+      description: `${line.name} commuter train in Montreal: all ${stationCount} stations in order, route map, schedules, and connections to the STM Metro and the REM.`,
       canonical: `/line/${line.id}`,
     }
   }
