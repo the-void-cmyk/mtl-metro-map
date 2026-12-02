@@ -1,0 +1,29 @@
+{
+  "generated": "2026-11-28",
+  "en": {
+    "png": "/maps/montreal-metro-map-2026.png",
+    "pngDisplay": "/maps/montreal-metro-map-2026-1600.png",
+    "pdf": "/maps/montreal-metro-map-2026.pdf",
+    "svg": "/maps/montreal-metro-map-2026.svg",
+    "width": 3161,
+    "height": 2061,
+    "displayWidth": 1600,
+    "displayHeight": 1043,
+    "pngBytes": 585364,
+    "pdfBytes": 101845,
+    "pdfPage": "17 x 11 in"
+  },
+  "fr": {
+    "png": "/maps/carte-metro-montreal-2026.png",
+    "pngDisplay": "/maps/carte-metro-montreal-2026-1600.png",
+    "pdf": "/maps/carte-metro-montreal-2026.pdf",
+    "svg": "/maps/carte-metro-montreal-2026.svg",
+    "width": 3161,
+    "height": 2061,
+    "displayWidth": 1600,
+    "displayHeight": 1043,
+    "pngBytes": 604230,
+    "pdfBytes": 101260,
+    "pdfPage": "17 x 11 in"
+  }
+}

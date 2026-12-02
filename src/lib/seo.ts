@@ -354,6 +354,48 @@ export function generateBreadcrumbSchema(items: Array<{ name: string; url: strin
   }
 }
 
+// ImageObject schema for the static network map on /map. The PNG is the
+// primary image; the PDF and SVG are listed as other encodings of the same map.
+export function generateMapImageSchema(
+  image: {
+    png: string
+    pngDisplay: string
+    pdf: string
+    svg: string
+    width: number
+    height: number
+    name: string
+    caption: string
+    locale: 'en' | 'fr'
+    date: string
+  },
+  baseUrl: string,
+) {
+  const px = (value: number) => ({ '@type': 'QuantitativeValue', value, unitText: 'px' })
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ImageObject',
+    name: image.name,
+    caption: image.caption,
+    description: image.caption,
+    contentUrl: `${baseUrl}${image.png}`,
+    url: `${baseUrl}${image.png}`,
+    thumbnailUrl: `${baseUrl}${image.pngDisplay}`,
+    encodingFormat: 'image/png',
+    width: px(image.width),
+    height: px(image.height),
+    inLanguage: image.locale === 'fr' ? 'fr-CA' : 'en-CA',
+    datePublished: image.date,
+    representativeOfPage: true,
+    creditText: 'MTL Metro',
+    creator: { '@type': 'Organization', name: 'MTL Metro', url: baseUrl },
+    encoding: [
+      { '@type': 'MediaObject', contentUrl: `${baseUrl}${image.pdf}`, encodingFormat: 'application/pdf' },
+      { '@type': 'MediaObject', contentUrl: `${baseUrl}${image.svg}`, encodingFormat: 'image/svg+xml' },
+    ],
+  }
+}
+
 // Website schema (for SERP site name)
 export function generateWebsiteSchema(baseUrl: string) {
   return {

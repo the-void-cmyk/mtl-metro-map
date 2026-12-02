@@ -5,6 +5,7 @@ import lines from "../../data/lines.json"
 import landmarks from "../../data/landmarks.json"
 import guides from "../../data/guides.json"
 import buses from "../../data/buses.json"
+import mapAssets from "@/lib/network-map-assets.json"
 import type { Station, Line, Landmark } from "@/lib/types"
 
 const allStations = stations as Station[]
@@ -51,8 +52,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: page.changeFrequency,
       priority: page.priority,
       alternates: alternates(page.path),
+      // The static network map image, so image search can find it.
+      ...(page.path === "/map" ? { images: [`${BASE_URL}${mapAssets.en.png}`] } : {}),
     })
   }
+
+  // The French map page gets its own entry, because its image is the French
+  // map and an image belongs to the page URL it is listed under.
+  entries.push({
+    url: `${BASE_URL}/fr/map`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.7,
+    alternates: alternates("/map"),
+    images: [`${BASE_URL}${mapAssets.fr.png}`],
+  })
 
   // Station pages
   for (const s of allStations) {

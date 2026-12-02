@@ -1,0 +1,292 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3161" height="2061" viewBox="0 0 3161 2061" lang="en" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">Montreal Metro Map 2026</title>
+<desc id="map-desc">Schematic map of the Montreal metro (STM green, orange, yellow and blue lines) and the REM light rail, with every station, interchanges, exo commuter train connections and fare zone boundaries. The REM airport branch is shown dashed because it opens in 2027.</desc>
+<rect width="100%" height="100%" fill="#FCF8F2"/>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M236.8,1877.6L344.9,1877.6L453.1,1877.6L561.2,1877.6L637.0,1877.6Q669.4,1877.6 692.3,1854.7L726.4,1820.6L783.3,1763.7L817.4,1729.6Q840.3,1706.7 840.3,1674.3L840.2,1488.7Q840.2,1456.3 863.1,1433.3L872.8,1423.6Q895.7,1400.6 928.1,1400.6L1065.1,1400.6L1202.2,1400.5Q1234.6,1400.5 1267.0,1400.5L1405.9,1400.7L1577.2,1400.8L1748.5,1401.0L1886.6,1401.0Q1919.0,1401.0 1942.0,1378.1L1973.4,1346.7L2027.7,1292.5L2082.0,1238.2L2136.4,1183.9L2190.7,1129.7L2222.1,1098.3Q2245.0,1075.4 2277.4,1075.4L2356.2,1075.4L2467.5,1075.4L2578.7,1075.4L2689.9,1075.4L2801.1,1075.4" stroke="#FCF8F2" stroke-width="25.92"/>
+<path d="M236.8,1877.6L344.9,1877.6L453.1,1877.6L561.2,1877.6L637.0,1877.6Q669.4,1877.6 692.3,1854.7L726.4,1820.6L783.3,1763.7L817.4,1729.6Q840.3,1706.7 840.3,1674.3L840.2,1488.7Q840.2,1456.3 863.1,1433.3L872.8,1423.6Q895.7,1400.6 928.1,1400.6L1065.1,1400.6L1202.2,1400.5Q1234.6,1400.5 1267.0,1400.5L1405.9,1400.7L1577.2,1400.8L1748.5,1401.0L1886.6,1401.0Q1919.0,1401.0 1942.0,1378.1L1973.4,1346.7L2027.7,1292.5L2082.0,1238.2L2136.4,1183.9L2190.7,1129.7L2222.1,1098.3Q2245.0,1075.4 2277.4,1075.4L2356.2,1075.4L2467.5,1075.4L2578.7,1075.4L2689.9,1075.4L2801.1,1075.4" stroke="#00A651" stroke-width="14.40"/>
+<path d="M672.6,791.3L672.6,898.6L672.6,1005.9L672.6,1113.2L672.6,1220.6L672.6,1327.9L672.6,1435.3L672.6,1542.9L672.6,1618.1Q672.6,1650.5 695.5,1673.5L705.7,1683.7Q728.6,1706.7 761.0,1706.7L807.9,1706.7Q840.3,1706.7 863.2,1683.8L921.9,1625.2L980.6,1566.7Q1003.5,1543.8 1035.9,1543.8L1122.6,1543.8Q1155.0,1543.9 1187.4,1543.8L1305.3,1543.8L1455.7,1543.7L1573.6,1543.6Q1606.0,1543.6 1628.9,1520.7L1727.1,1422.4Q1748.5,1401.0 1748.5,1370.7L1748.6,1334.3L1748.6,1267.7L1748.7,1201.1L1748.7,1134.5L1748.8,1067.9L1748.8,1001.2L1748.8,934.6L1748.8,868.0L1748.8,801.4L1748.8,765.1Q1748.8,734.8 1727.4,713.4L1676.6,662.6L1604.5,590.4L1532.3,518.2" stroke="#FCF8F2" stroke-width="25.92"/>
+<path d="M672.6,791.3L672.6,898.6L672.6,1005.9L672.6,1113.2L672.6,1220.6L672.6,1327.9L672.6,1435.3L672.6,1542.9L672.6,1618.1Q672.6,1650.5 695.5,1673.5L705.7,1683.7Q728.6,1706.7 761.0,1706.7L807.9,1706.7Q840.3,1706.7 863.2,1683.8L921.9,1625.2L980.6,1566.7Q1003.5,1543.8 1035.9,1543.8L1122.6,1543.8Q1155.0,1543.9 1187.4,1543.8L1305.3,1543.8L1455.7,1543.7L1573.6,1543.6Q1606.0,1543.6 1628.9,1520.7L1727.1,1422.4Q1748.5,1401.0 1748.5,1370.7L1748.6,1334.3L1748.6,1267.7L1748.7,1201.1L1748.7,1134.5L1748.8,1067.9L1748.8,1001.2L1748.8,934.6L1748.8,868.0L1748.8,801.4L1748.8,765.1Q1748.8,734.8 1727.4,713.4L1676.6,662.6L1604.5,590.4L1532.3,518.2" stroke="#F58220" stroke-width="14.40"/>
+<path d="M672.6,1435.3L782.3,1325.6Q805.2,1302.7 837.6,1302.7L1019.9,1302.6L1202.1,1302.6Q1234.5,1302.6 1257.4,1279.7L1334.8,1202.2L1435.1,1101.8L1512.5,1024.3Q1535.4,1001.4 1567.8,1001.3L1642.1,1001.3L1748.8,1001.2L1856.0,1001.2L1963.3,1001.1L2070.5,1001.1" stroke="#FCF8F2" stroke-width="25.92"/>
+<path d="M672.6,1435.3L782.3,1325.6Q805.2,1302.7 837.6,1302.7L1019.9,1302.6L1202.1,1302.6Q1234.5,1302.6 1257.4,1279.7L1334.8,1202.2L1435.1,1101.8L1512.5,1024.3Q1535.4,1001.4 1567.8,1001.3L1642.1,1001.3L1748.8,1001.2L1856.0,1001.2L1963.3,1001.1L2070.5,1001.1" stroke="#0072BC" stroke-width="14.40"/>
+<path d="M1748.5,1401.0L1798.5,1450.9Q1821.4,1473.9 1853.8,1473.9L1961.8,1473.9" stroke="#FCF8F2" stroke-width="25.92"/>
+<path d="M1748.5,1401.0L1798.5,1450.9Q1821.4,1473.9 1853.8,1473.9L1961.8,1473.9" stroke="#FFD200" stroke-width="14.40"/>
+<path d="M1053.9,731.2L953.5,831.5L853.2,931.9" stroke="#FCF8F2" stroke-width="25.92"/>
+<path d="M1053.9,731.2L953.5,831.5L853.2,931.9" stroke="#00B2A9" stroke-width="14.40" stroke-dasharray="23.04 14.40" stroke-linecap="butt"/>
+<path d="M1053.9,731.2L825.5,731.1L597.0,731.1L368.7,731.1L140.3,731.1" stroke="#FCF8F2" stroke-width="25.92"/>
+<path d="M1053.9,731.2L825.5,731.1L597.0,731.1L368.7,731.1L140.3,731.1" stroke="#00B2A9" stroke-width="14.40"/>
+<path d="M1053.9,731.2L951.4,628.7L871.8,549.1Q848.9,526.2 848.9,493.8L848.9,437.9L848.9,349.6L848.9,293.7Q848.9,261.3 826.0,238.4L760.4,172.8" stroke="#FCF8F2" stroke-width="25.92"/>
+<path d="M1053.9,731.2L951.4,628.7L871.8,549.1Q848.9,526.2 848.9,493.8L848.9,437.9L848.9,349.6L848.9,293.7Q848.9,261.3 826.0,238.4L760.4,172.8" stroke="#00B2A9" stroke-width="14.40"/>
+<path d="M1234.5,1887.9L1234.5,1790.4L1234.5,1692.8L1234.5,1595.3L1234.5,1528.8Q1234.5,1496.4 1234.5,1464.0L1234.6,1432.9Q1234.6,1400.5 1234.6,1368.1L1234.5,1302.6L1234.5,1237.4Q1234.5,1205.0 1211.6,1182.1L1144.2,1114.7L1076.8,1047.3Q1053.9,1024.4 1053.9,992.0L1053.9,926.6L1053.9,828.9L1053.9,731.2" stroke="#FCF8F2" stroke-width="25.92"/>
+<path d="M1234.5,1887.9L1234.5,1790.4L1234.5,1692.8L1234.5,1595.3L1234.5,1528.8Q1234.5,1496.4 1234.5,1464.0L1234.6,1432.9Q1234.6,1400.5 1234.6,1368.1L1234.5,1302.6L1234.5,1237.4Q1234.5,1205.0 1211.6,1182.1L1144.2,1114.7L1076.8,1047.3Q1053.9,1024.4 1053.9,992.0L1053.9,926.6L1053.9,828.9L1053.9,731.2" stroke="#00B2A9" stroke-width="14.40"/>
+</g>
+<g>
+<line x1="1691.4" y1="720.1" x2="1734.1" y2="677.3" stroke="#141413" stroke-width="4.32" stroke-dasharray="6.48 5.04"/>
+<circle cx="1761.6" cy="674.2" r="12.24" fill="#FCF8F2" stroke="#6E6C66" stroke-width="2.52"/>
+<text x="1761.6" y="679.6" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.12" font-weight="700" fill="#6E6C66" text-anchor="middle">A</text>
+<circle cx="1737.2" cy="649.8" r="12.24" fill="#FCF8F2" stroke="#6E6C66" stroke-width="2.52"/>
+<text x="1737.2" y="655.2" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.12" font-weight="700" fill="#6E6C66" text-anchor="middle">B</text>
+<line x1="1891.6" y1="1443.6" x2="1891.6" y2="1504.1" stroke="#141413" stroke-width="4.32" stroke-dasharray="6.48 5.04"/>
+<circle cx="1874.3" cy="1525.7" r="12.24" fill="#FCF8F2" stroke="#6E6C66" stroke-width="2.52"/>
+<text x="1874.3" y="1531.1" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.12" font-weight="700" fill="#6E6C66" text-anchor="middle">A</text>
+<circle cx="1908.9" cy="1525.7" r="12.24" fill="#FCF8F2" stroke="#6E6C66" stroke-width="2.52"/>
+<text x="1908.9" y="1531.1" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.12" font-weight="700" fill="#6E6C66" text-anchor="middle">B</text>
+<line x1="1204.2" y1="1644.0" x2="1264.7" y2="1644.0" stroke="#141413" stroke-width="4.32" stroke-dasharray="6.48 5.04"/>
+<circle cx="1182.6" cy="1661.3" r="12.24" fill="#FCF8F2" stroke="#6E6C66" stroke-width="2.52"/>
+<text x="1182.6" y="1666.7" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.12" font-weight="700" fill="#6E6C66" text-anchor="middle">B</text>
+<circle cx="1182.6" cy="1626.8" r="12.24" fill="#FCF8F2" stroke="#6E6C66" stroke-width="2.52"/>
+<text x="1182.6" y="1632.2" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.12" font-weight="700" fill="#6E6C66" text-anchor="middle">A</text>
+<line x1="818.7" y1="482.0" x2="879.2" y2="482.0" stroke="#141413" stroke-width="4.32" stroke-dasharray="6.48 5.04"/>
+<circle cx="900.8" cy="499.3" r="12.24" fill="#FCF8F2" stroke="#6E6C66" stroke-width="2.52"/>
+<text x="900.8" y="504.7" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.12" font-weight="700" fill="#6E6C66" text-anchor="middle">A</text>
+<circle cx="900.8" cy="464.8" r="12.24" fill="#FCF8F2" stroke="#6E6C66" stroke-width="2.52"/>
+<text x="900.8" y="470.2" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.12" font-weight="700" fill="#6E6C66" text-anchor="middle">B</text>
+<line x1="818.7" y1="305.5" x2="879.2" y2="305.5" stroke="#141413" stroke-width="4.32" stroke-dasharray="6.48 5.04"/>
+<circle cx="900.8" cy="322.7" r="12.24" fill="#FCF8F2" stroke="#6E6C66" stroke-width="2.52"/>
+<text x="900.8" y="328.1" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.12" font-weight="700" fill="#6E6C66" text-anchor="middle">B</text>
+<circle cx="900.8" cy="288.2" r="12.24" fill="#FCF8F2" stroke="#6E6C66" stroke-width="2.52"/>
+<text x="900.8" y="293.6" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="15.12" font-weight="700" fill="#6E6C66" text-anchor="middle">C</text>
+</g>
+<line x1="1155.0" y1="1543.9" x2="1234.5" y2="1496.4" stroke="#141413" stroke-width="18.00" stroke-linecap="round"/>
+<line x1="1155.0" y1="1543.9" x2="1234.5" y2="1496.4" stroke="#ffffff" stroke-width="8.64" stroke-linecap="round"/>
+<g>
+<circle cx="236.8" cy="1877.6" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="344.9" cy="1877.6" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="453.1" cy="1877.6" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="561.2" cy="1877.6" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="667.0" cy="1871.9" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="726.4" cy="1820.6" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="783.3" cy="1763.7" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="840.3" cy="1706.7" r="14.40" fill="#ffffff" stroke="#141413" stroke-width="4.68"/>
+<circle cx="845.9" cy="1458.7" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="898.0" cy="1406.4" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="1065.1" cy="1400.6" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="1234.6" cy="1400.5" r="14.40" fill="#ffffff" stroke="#141413" stroke-width="4.68"/>
+<circle cx="1405.9" cy="1400.7" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="1577.2" cy="1400.8" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="1748.5" cy="1401.0" r="14.40" fill="#ffffff" stroke="#141413" stroke-width="4.68"/>
+<circle cx="1916.7" cy="1395.3" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="1973.4" cy="1346.7" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="2027.7" cy="1292.5" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="2082.0" cy="1238.2" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="2136.4" cy="1183.9" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="2190.7" cy="1129.7" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="2247.4" cy="1081.1" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="2356.2" cy="1075.4" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="2467.5" cy="1075.4" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="2578.7" cy="1075.4" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="2689.9" cy="1075.4" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="2801.1" cy="1075.4" r="8.64" fill="#ffffff" stroke="#00A651" stroke-width="4.32"/>
+<circle cx="672.6" cy="791.3" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="672.6" cy="898.6" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="672.6" cy="1005.9" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="672.6" cy="1113.2" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="672.6" cy="1220.6" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="672.6" cy="1327.9" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="672.6" cy="1435.3" r="14.40" fill="#ffffff" stroke="#141413" stroke-width="4.68"/>
+<circle cx="672.6" cy="1542.9" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="678.3" cy="1648.2" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="731.0" cy="1700.9" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="921.9" cy="1625.2" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="1005.9" cy="1549.5" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="1155.0" cy="1543.9" r="14.40" fill="#ffffff" stroke="#141413" stroke-width="4.68"/>
+<circle cx="1305.3" cy="1543.8" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="1455.7" cy="1543.7" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="1603.6" cy="1537.9" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="1748.6" cy="1334.3" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="1748.6" cy="1267.7" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="1748.7" cy="1201.1" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="1748.7" cy="1134.5" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="1748.8" cy="1067.9" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="1748.8" cy="1001.2" r="14.40" fill="#ffffff" stroke="#141413" stroke-width="4.68"/>
+<circle cx="1748.8" cy="934.6" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="1748.8" cy="868.0" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="1748.8" cy="801.4" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="1743.5" cy="737.0" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="1676.6" cy="662.6" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="1604.5" cy="590.4" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="1532.3" cy="518.2" r="8.64" fill="#ffffff" stroke="#F58220" stroke-width="4.32"/>
+<circle cx="807.5" cy="1308.4" r="8.64" fill="#ffffff" stroke="#0072BC" stroke-width="4.32"/>
+<circle cx="1019.9" cy="1302.6" r="8.64" fill="#ffffff" stroke="#0072BC" stroke-width="4.32"/>
+<circle cx="1234.5" cy="1302.6" r="14.40" fill="#ffffff" stroke="#141413" stroke-width="4.68"/>
+<circle cx="1334.8" cy="1202.2" r="8.64" fill="#ffffff" stroke="#0072BC" stroke-width="4.32"/>
+<circle cx="1435.1" cy="1101.8" r="8.64" fill="#ffffff" stroke="#0072BC" stroke-width="4.32"/>
+<circle cx="1537.8" cy="1007.1" r="8.64" fill="#ffffff" stroke="#0072BC" stroke-width="4.32"/>
+<circle cx="1642.1" cy="1001.3" r="8.64" fill="#ffffff" stroke="#0072BC" stroke-width="4.32"/>
+<circle cx="1856.0" cy="1001.2" r="8.64" fill="#ffffff" stroke="#0072BC" stroke-width="4.32"/>
+<circle cx="1963.3" cy="1001.1" r="8.64" fill="#ffffff" stroke="#0072BC" stroke-width="4.32"/>
+<circle cx="2070.5" cy="1001.1" r="8.64" fill="#ffffff" stroke="#0072BC" stroke-width="4.32"/>
+<circle cx="1823.8" cy="1468.1" r="8.64" fill="#ffffff" stroke="#FFD200" stroke-width="4.32"/>
+<circle cx="1961.8" cy="1473.9" r="8.64" fill="#ffffff" stroke="#FFD200" stroke-width="4.32"/>
+<circle cx="1234.5" cy="1887.9" r="8.64" fill="#ffffff" stroke="#00B2A9" stroke-width="4.32"/>
+<circle cx="1234.5" cy="1790.4" r="8.64" fill="#ffffff" stroke="#00B2A9" stroke-width="4.32"/>
+<circle cx="1234.5" cy="1692.8" r="8.64" fill="#ffffff" stroke="#00B2A9" stroke-width="4.32"/>
+<circle cx="1234.5" cy="1595.3" r="8.64" fill="#ffffff" stroke="#00B2A9" stroke-width="4.32"/>
+<circle cx="1234.5" cy="1496.4" r="14.40" fill="#ffffff" stroke="#141413" stroke-width="4.68"/>
+<circle cx="1228.8" cy="1207.4" r="8.64" fill="#ffffff" stroke="#00B2A9" stroke-width="4.32"/>
+<circle cx="1144.2" cy="1114.7" r="8.64" fill="#ffffff" stroke="#00B2A9" stroke-width="4.32"/>
+<circle cx="1059.6" cy="1022.0" r="8.64" fill="#ffffff" stroke="#00B2A9" stroke-width="4.32"/>
+<circle cx="1053.9" cy="926.6" r="8.64" fill="#ffffff" stroke="#00B2A9" stroke-width="4.32"/>
+<circle cx="1053.9" cy="828.9" r="8.64" fill="#ffffff" stroke="#00B2A9" stroke-width="4.32"/>
+<circle cx="1053.9" cy="731.2" r="14.40" fill="#ffffff" stroke="#141413" stroke-width="4.68"/>
+<circle cx="951.4" cy="628.7" r="8.64" fill="#ffffff" stroke="#00B2A9" stroke-width="4.32"/>
+<circle cx="854.7" cy="523.8" r="8.64" fill="#ffffff" stroke="#00B2A9" stroke-width="4.32"/>
+<circle cx="848.9" cy="437.9" r="8.64" fill="#ffffff" stroke="#00B2A9" stroke-width="4.32"/>
+<circle cx="848.9" cy="349.6" r="8.64" fill="#ffffff" stroke="#00B2A9" stroke-width="4.32"/>
+<circle cx="843.2" cy="263.7" r="8.64" fill="#ffffff" stroke="#00B2A9" stroke-width="4.32"/>
+<circle cx="760.4" cy="172.8" r="8.64" fill="#ffffff" stroke="#00B2A9" stroke-width="4.32"/>
+<circle cx="825.5" cy="731.1" r="8.64" fill="#ffffff" stroke="#00B2A9" stroke-width="4.32"/>
+<circle cx="597.0" cy="731.1" r="8.64" fill="#ffffff" stroke="#00B2A9" stroke-width="4.32"/>
+<circle cx="368.7" cy="731.1" r="8.64" fill="#ffffff" stroke="#00B2A9" stroke-width="4.32"/>
+<circle cx="140.3" cy="731.1" r="8.64" fill="#ffffff" stroke="#00B2A9" stroke-width="4.32"/>
+<circle cx="953.5" cy="831.5" r="8.64" fill="#ffffff" stroke="#00B2A9" stroke-width="4.32"/>
+<circle cx="853.2" cy="931.9" r="8.64" fill="#ffffff" stroke="#00B2A9" stroke-width="4.32"/>
+</g>
+<g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#141413">
+<circle cx="113.1" cy="1906.3" r="11.50" fill="#00A651"/><text x="113.1" y="1913.3" font-size="19.48" font-weight="700" fill="#ffffff" text-anchor="middle">1</text><text x="132.2" y="1914.8" font-size="23.76" font-weight="700">Angrignon</text>
+<text x="314.1" y="1914.8" font-size="23.76" font-weight="500">Monk</text>
+<text x="402.7" y="1914.8" font-size="23.76" font-weight="500">Jolicoeur</text>
+<text x="522.3" y="1914.8" font-size="23.76" font-weight="500">Verdun</text>
+<text x="680.5" y="1903.9" font-size="23.76" font-weight="500">De l’Église</text>
+<text x="739.8" y="1852.6" font-size="23.76" font-weight="500">LaSalle</text>
+<text x="796.8" y="1795.7" font-size="23.76" font-weight="500">Charlevoix</text>
+<text x="858.0" y="1743.0" font-size="23.76" font-weight="700">Lionel-Groulx</text>
+<text x="747.5" y="1439.5" font-size="23.76" font-weight="500">Atwater</text>
+<text x="814.4" y="1381.9" font-size="23.76" font-weight="500">Guy-Concordia</text>
+<text x="1041.1" y="1376.2" font-size="23.76" font-weight="500">Peel</text>
+<text x="1145.2" y="1377.1" font-size="23.76" font-weight="700">McGill</text>
+<text x="1254.7" y="1437.9" font-size="23.76" font-weight="500">Place-des-Arts</text>
+<text x="1441.4" y="1376.4" font-size="23.76" font-weight="500">Saint-Laurent</text>
+<circle cx="1647.0" cy="1341.9" r="11.50" fill="#FFD200"/><text x="1647.0" y="1348.9" font-size="19.48" font-weight="700" fill="#141413" text-anchor="middle">4</text><text x="1666.1" y="1350.4" font-size="23.76" font-weight="700">Berri-</text>
+<text x="1656.8" y="1377.5" font-size="23.76" font-weight="700">UQAM</text>
+<text x="1930.2" y="1427.3" font-size="23.76" font-weight="500">Beaudry</text>
+<text x="1856.9" y="1327.6" font-size="23.76" font-weight="500">Papineau</text>
+<text x="1902.9" y="1273.3" font-size="23.76" font-weight="500">Frontenac</text>
+<text x="1942.2" y="1219.0" font-size="23.76" font-weight="500">Préfontaine</text>
+<text x="2042.3" y="1164.8" font-size="23.76" font-weight="500">Joliette</text>
+<text x="2111.2" y="1110.5" font-size="23.76" font-weight="500">Pie-IX</text>
+<text x="2186.8" y="1061.9" font-size="23.76" font-weight="500">Viau</text>
+<text x="2290.7" y="1112.7" font-size="23.76" font-weight="500">Assomption</text>
+<text x="2391.9" y="1051.0" font-size="23.76" font-weight="500">Cadillac</text>
+<text x="2528.3" y="1051.0" font-size="23.76" font-weight="500">Langelier</text>
+<text x="2676.9" y="1051.0" font-size="23.76" font-weight="500">Radisson</text>
+<circle cx="2831.3" cy="1075.4" r="11.50" fill="#00A651"/><text x="2831.3" y="1082.4" font-size="19.48" font-weight="700" fill="#ffffff" text-anchor="middle">1</text><text x="2850.4" y="1084.0" font-size="23.76" font-weight="700">Honoré-Beaugrand</text>
+<circle cx="510.7" cy="791.3" r="11.50" fill="#F58220"/><text x="510.7" y="798.3" font-size="19.48" font-weight="700" fill="#ffffff" text-anchor="middle">2</text><text x="529.8" y="799.9" font-size="23.76" font-weight="700">Côte-Vertu</text>
+<text x="533.3" y="907.1" font-size="23.76" font-weight="500">Du Collège</text>
+<text x="510.4" y="1014.4" font-size="23.76" font-weight="500">De la Savane</text>
+<text x="580.8" y="1121.8" font-size="23.76" font-weight="500">Namur</text>
+<text x="528.4" y="1229.1" font-size="23.76" font-weight="500">Plamondon</text>
+<text x="407.9" y="1336.5" font-size="23.76" font-weight="500">Côte-Sainte-Catherine</text>
+<circle cx="522.4" cy="1435.3" r="11.50" fill="#0072BC"/><text x="522.4" y="1442.3" font-size="19.48" font-weight="700" fill="#ffffff" text-anchor="middle">5</text><text x="541.4" y="1443.8" font-size="23.76" font-weight="700">Snowdon</text>
+<text x="538.1" y="1551.4" font-size="23.76" font-weight="500">Villa-Maria</text>
+<text x="442.7" y="1680.2" font-size="23.76" font-weight="500">Vendôme</text><rect x="551.9" y="1659.1" width="112.96" height="24.95" rx="12.47" fill="#7B5B3A"/><text x="608.3" y="1677.6" font-size="16.63" font-weight="700" fill="#ffffff" text-anchor="middle">exo 11·12·14</text>
+<text x="523.9" y="1732.9" font-size="23.76" font-weight="500">Place-Saint-Henri</text>
+<text x="935.4" y="1657.2" font-size="23.76" font-weight="500">Georges-Vanier</text>
+<text x="861.7" y="1507.8" font-size="23.76" font-weight="500">Lucien-L’Allier</text>
+<rect x="905.9" y="1508.3" width="112.96" height="24.95" rx="12.47" fill="#7B5B3A"/><text x="962.4" y="1526.8" font-size="16.63" font-weight="700" fill="#ffffff" text-anchor="middle">exo 11·12·14</text>
+<text x="1023.6" y="1587.0" font-size="23.76" font-weight="700">Bonaventure</text>
+<text x="1292.4" y="1519.4" font-size="23.76" font-weight="500">Square-Victoria–OACI</text>
+<text x="1306.6" y="1580.9" font-size="23.76" font-weight="500">Place-d’Armes</text>
+<text x="1513.4" y="1575.1" font-size="23.76" font-weight="500">Champ-de-Mars</text>
+<text x="1607.5" y="1315.2" font-size="23.76" font-weight="500">Sherbrooke</text>
+<text x="1601.8" y="1276.3" font-size="23.76" font-weight="500">Mont-Royal</text>
+<text x="1653.8" y="1209.7" font-size="23.76" font-weight="500">Laurier</text>
+<text x="1617.3" y="1143.0" font-size="23.76" font-weight="500">Rosemont</text>
+<text x="1767.5" y="1076.4" font-size="23.76" font-weight="500">Beaubien</text>
+<text x="1766.6" y="1037.5" font-size="23.76" font-weight="700">Jean-Talon</text>
+<text x="1767.6" y="943.2" font-size="23.76" font-weight="500">Jarry</text>
+<text x="1767.6" y="876.6" font-size="23.76" font-weight="500">Crémazie</text>
+<text x="1767.6" y="809.9" font-size="23.76" font-weight="500">Sauvé</text><rect x="1840.7" y="788.9" width="66.73" height="24.95" rx="12.47" fill="#7B5B3A"/><text x="1874.0" y="807.4" font-size="16.63" font-weight="700" fill="#ffffff" text-anchor="middle">exo 15</text>
+<text x="1757.0" y="717.8" font-size="23.76" font-weight="500">Henri-Bourassa</text>
+<text x="1589.2" y="694.6" font-size="23.76" font-weight="500">Cartier</text>
+<text x="1348.1" y="622.4" font-size="23.76" font-weight="500">De la Concorde</text><rect x="1524.2" y="601.4" width="66.73" height="24.95" rx="12.47" fill="#7B5B3A"/><text x="1557.6" y="619.8" font-size="16.63" font-weight="700" fill="#ffffff" text-anchor="middle">exo 12</text>
+<circle cx="1342.2" cy="541.7" r="11.50" fill="#F58220"/><text x="1342.2" y="548.7" font-size="19.48" font-weight="700" fill="#ffffff" text-anchor="middle">2</text><text x="1361.3" y="550.2" font-size="23.76" font-weight="700">Montmorency</text>
+<text x="758.9" y="1256.9" font-size="23.76" font-weight="500">Côte-</text>
+<text x="695.5" y="1284.0" font-size="23.76" font-weight="500">des-Neiges</text>
+<text x="893.3" y="1278.2" font-size="23.76" font-weight="500">Université-de-Montréal</text>
+<text x="1001.7" y="1338.9" font-size="23.76" font-weight="700">Édouard-Montpetit</text>
+<text x="1348.3" y="1234.2" font-size="23.76" font-weight="500">Outremont</text>
+<text x="1448.6" y="1133.8" font-size="23.76" font-weight="500">Acadie</text>
+<text x="1476.5" y="982.7" font-size="23.76" font-weight="500">Parc</text><rect x="1532.4" y="961.6" width="66.73" height="24.95" rx="12.47" fill="#7B5B3A"/><text x="1565.8" y="980.1" font-size="16.63" font-weight="700" fill="#ffffff" text-anchor="middle">exo 12</text>
+<text x="1568.6" y="1038.6" font-size="23.76" font-weight="500">De Castelnau</text>
+<text x="1824.4" y="976.8" font-size="23.76" font-weight="500">Fabre</text>
+<text x="1908.7" y="976.7" font-size="23.76" font-weight="500">D’Iberville</text>
+<circle cx="2069.0" cy="968.1" r="11.50" fill="#0072BC"/><text x="2069.0" y="975.1" font-size="19.48" font-weight="700" fill="#ffffff" text-anchor="middle">5</text><text x="2088.1" y="976.6" font-size="23.76" font-weight="700">Saint-Michel</text>
+<text x="1748.3" y="1500.1" font-size="23.76" font-weight="500">Jean-</text>
+<text x="1717.0" y="1527.2" font-size="23.76" font-weight="500">Drapeau</text>
+<circle cx="1986.8" cy="1497.3" r="11.50" fill="#FFD200"/><text x="1986.8" y="1504.3" font-size="19.48" font-weight="700" fill="#141413" text-anchor="middle">4</text><text x="2005.9" y="1505.9" font-size="23.76" font-weight="700">Longueuil–</text>
+<text x="1975.3" y="1533.0" font-size="23.76" font-weight="700">Université-</text>
+<text x="1975.3" y="1560.0" font-size="23.76" font-weight="700">de-Sherbrooke</text>
+<text x="1253.2" y="1896.5" font-size="23.76" font-weight="700">Brossard</text>
+<text x="1253.2" y="1798.9" font-size="23.76" font-weight="500">Du Quartier</text>
+<text x="1253.2" y="1701.4" font-size="23.76" font-weight="500">Panama</text>
+<text x="1248.0" y="1627.3" font-size="23.76" font-weight="500">Île-des-Sœurs</text>
+<text x="1252.2" y="1473.0" font-size="23.76" font-weight="700">Gare Centrale</text><rect x="1415.1" y="1451.9" width="66.73" height="24.95" rx="12.47" fill="#7B5B3A"/><text x="1448.4" y="1470.4" font-size="16.63" font-weight="700" fill="#ffffff" text-anchor="middle">exo 13</text>
+<text x="1135.7" y="1239.4" font-size="23.76" font-weight="500">Canora</text>
+<text x="911.5" y="1146.7" font-size="23.76" font-weight="500">Ville-de-Mont-Royal</text>
+<text x="805.1" y="1054.0" font-size="23.76" font-weight="500">Côte-de-Liesse</text><rect x="979.4" y="1033.0" width="66.73" height="24.95" rx="12.47" fill="#7B5B3A"/><text x="1012.8" y="1051.4" font-size="16.63" font-weight="700" fill="#ffffff" text-anchor="middle">exo 15</text>
+<text x="911.9" y="935.2" font-size="23.76" font-weight="500">Montpellier</text>
+<text x="1072.6" y="837.4" font-size="23.76" font-weight="500">Du Ruisseau</text>
+<text x="1078.5" y="739.7" font-size="23.76" font-weight="700">Bois-Franc</text>
+<text x="792.3" y="660.7" font-size="23.76" font-weight="500">Sunnybrooke</text>
+<text x="605.3" y="532.4" font-size="23.76" font-weight="500">Pierrefonds-Roxboro</text>
+<text x="725.0" y="446.5" font-size="23.76" font-weight="500">Île-Bigras</text>
+<text x="650.2" y="358.2" font-size="23.76" font-weight="500">Sainte-Dorothée</text>
+<text x="856.7" y="244.5" font-size="23.76" font-weight="500">Grand-Moulin</text>
+<text x="773.9" y="153.6" font-size="23.76" font-weight="700">Deux-Montagnes</text>
+<text x="812.5" y="706.7" font-size="23.76" font-weight="500">Des Sources</text>
+<text x="474.0" y="706.7" font-size="23.76" font-weight="500">Fairview–Pointe-Claire</text>
+<text x="323.6" y="706.7" font-size="23.76" font-weight="500">Kirkland</text>
+<text x="57.6" y="706.7" font-size="23.76" font-weight="700">Anse-à-l’Orme</text>
+<text x="811.1" y="812.3" font-size="23.76" font-weight="500" font-style="italic" fill="#6E6C66">Marie-Curie</text>
+<text x="719.4" y="969.1" font-size="23.76" font-weight="500" font-style="italic" fill="#6E6C66">YUL-Aéroport-Montréal-</text>
+<text x="807.9" y="996.2" font-size="23.76" font-weight="500" font-style="italic" fill="#6E6C66">Trudeau</text>
+<text x="793.4" y="1020.6" font-size="21.38" font-weight="700" font-style="italic" fill="#00B2A9">Opens 2027</text>
+</g>
+<g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#141413">
+<text x="2297.1" y="123.8" font-size="82.80" font-weight="700">Montreal Metro Map</text>
+<text x="2297.1" y="181.8" font-size="33.12" font-weight="500" fill="#6E6C66">STM metro and REM light rail, November 2026</text>
+</g>
+<g font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" fill="#141413">
+<rect x="2222.2" y="1383.2" width="881.33" height="619.92" fill="#ffffff" fill-opacity="0.72" stroke="#B9B5AC" stroke-width="2.16"/>
+<line x1="2254.6" y1="1437.9" x2="2333.8" y2="1437.9" stroke="#00A651" stroke-width="14.40" stroke-linecap="round"/>
+<circle cx="2294.2" cy="1437.9" r="14.40" fill="#00A651" stroke="#FCF8F2" stroke-width="2.88"/>
+<text x="2294.2" y="1444.0" font-size="18.00" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="2362.6" y="1445.8" font-size="21.60" font-weight="500">Green Line</text>
+<line x1="2254.6" y1="1482.6" x2="2333.8" y2="1482.6" stroke="#F58220" stroke-width="14.40" stroke-linecap="round"/>
+<circle cx="2294.2" cy="1482.6" r="14.40" fill="#F58220" stroke="#FCF8F2" stroke-width="2.88"/>
+<text x="2294.2" y="1488.7" font-size="18.00" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="2362.6" y="1490.5" font-size="21.60" font-weight="500">Orange Line</text>
+<line x1="2254.6" y1="1527.2" x2="2333.8" y2="1527.2" stroke="#FFD200" stroke-width="14.40" stroke-linecap="round"/>
+<circle cx="2294.2" cy="1527.2" r="14.40" fill="#FFD200" stroke="#FCF8F2" stroke-width="2.88"/>
+<text x="2294.2" y="1533.3" font-size="18.00" font-weight="700" fill="#141413" text-anchor="middle">4</text>
+<text x="2362.6" y="1535.1" font-size="21.60" font-weight="500">Yellow Line</text>
+<line x1="2254.6" y1="1571.8" x2="2333.8" y2="1571.8" stroke="#0072BC" stroke-width="14.40" stroke-linecap="round"/>
+<circle cx="2294.2" cy="1571.8" r="14.40" fill="#0072BC" stroke="#FCF8F2" stroke-width="2.88"/>
+<text x="2294.2" y="1578.0" font-size="18.00" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="2362.6" y="1579.8" font-size="21.60" font-weight="500">Blue Line</text>
+<line x1="2254.6" y1="1616.5" x2="2333.8" y2="1616.5" stroke="#00B2A9" stroke-width="14.40" stroke-linecap="round"/>
+<text x="2362.6" y="1624.4" font-size="21.60" font-weight="500">REM light rail</text>
+<line x1="2254.6" y1="1661.1" x2="2333.8" y2="1661.1" stroke="#00B2A9" stroke-width="14.40" stroke-dasharray="23.04 14.40" stroke-linecap="butt"/>
+<text x="2362.6" y="1669.0" font-size="21.60" font-weight="500">REM airport branch, opens 2027</text>
+<line x1="2254.6" y1="1705.8" x2="2333.8" y2="1705.8" stroke="#B9B5AC" stroke-width="14.40" stroke-linecap="round"/>
+<circle cx="2294.2" cy="1705.8" r="14.40" fill="#ffffff" stroke="#141413" stroke-width="4.68"/>
+<text x="2362.6" y="1713.7" font-size="21.60" font-weight="500">Interchange station</text>
+<line x1="2269.0" y1="1750.4" x2="2319.4" y2="1750.4" stroke="#141413" stroke-width="18.00" stroke-linecap="round"/>
+<line x1="2269.0" y1="1750.4" x2="2319.4" y2="1750.4" stroke="#ffffff" stroke-width="8.64" stroke-linecap="round"/>
+<circle cx="2269.0" cy="1750.4" r="14.40" fill="#ffffff" stroke="#141413" stroke-width="4.68"/>
+<circle cx="2319.4" cy="1750.4" r="14.40" fill="#ffffff" stroke="#141413" stroke-width="4.68"/>
+<text x="2362.6" y="1758.3" font-size="21.60" font-weight="500">Walking transfer between stations</text>
+<rect x="2273.4" y="1783.2" width="41.53" height="23.76" rx="11.88" fill="#7B5B3A"/><text x="2294.2" y="1800.8" font-size="15.84" font-weight="700" fill="#ffffff" text-anchor="middle">exo</text>
+<text x="2362.6" y="1803.0" font-size="21.60" font-weight="500">Connection to exo commuter trains (line numbers)</text>
+<line x1="2294.2" y1="1818.1" x2="2294.2" y2="1861.3" stroke="#141413" stroke-width="4.32" stroke-dasharray="6.48 5.04"/>
+<circle cx="2274.7" cy="1839.7" r="12.24" fill="#FCF8F2" stroke="#6E6C66" stroke-width="2.52"/>
+<text x="2274.7" y="1845.1" font-size="15.12" font-weight="700" fill="#6E6C66" text-anchor="middle">A</text>
+<circle cx="2313.6" cy="1839.7" r="12.24" fill="#FCF8F2" stroke="#6E6C66" stroke-width="2.52"/>
+<text x="2313.6" y="1845.1" font-size="15.12" font-weight="700" fill="#6E6C66" text-anchor="middle">B</text>
+<text x="2362.6" y="1847.6" font-size="21.60" font-weight="500">Fare zone boundary</text>
+<text x="2254.6" y="1887.9" font-size="18.72" font-weight="400" fill="#6E6C66">Zone A is Montréal, zone B is Laval and the Longueuil area, and zone C covers the outer suburbs.</text>
+<text x="2254.6" y="1918.2" font-size="18.72" font-weight="400" fill="#6E6C66">This schematic map is not drawn to scale and was updated in November 2026.</text>
+<text x="2254.6" y="1948.4" font-size="20.16" font-weight="700" fill="#141413">MTL Metro · mtlmetromap.com</text>
+</g>
+</svg>

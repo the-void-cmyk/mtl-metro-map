@@ -4,6 +4,7 @@ import { locales } from "@/lib/i18n"
 import type { Locale } from "@/lib/i18n"
 import { getAllLines, getAllStations } from "@/lib/stations"
 import Breadcrumbs from "@/components/Breadcrumbs"
+import NetworkMapFigure from "@/components/NetworkMapFigure"
 
 interface MapPageProps {
   params: Promise<{ locale: string }>
@@ -23,9 +24,11 @@ export async function generateMetadata({ params }: MapPageProps): Promise<Metada
     title: locale === 'fr'
       ? 'Carte et Plan du Métro de Montréal : Lignes et Stations'
       : 'Montreal Metro Map: Subway Lines, Stations & Zones',
+    // The page now carries a real map image with PNG and PDF downloads, which
+    // is what searchers for "plan métro montréal pdf" want, so say so.
     description: locale === 'fr'
-      ? 'Carte interactive du métro de Montréal : toutes les lignes du métro STM, le REM et les trains de banlieue Exo, avec chaque station, les correspondances et les zones tarifaires.'
-      : 'Interactive Montreal metro and subway map. All STM Metro lines, the REM, and Exo commuter trains with every station, transfers, and fare zones.',
+      ? 'Carte du métro de Montréal avec les lignes de la STM et le REM, toutes les stations, les correspondances et les zones tarifaires. En PNG ou en PDF à imprimer.'
+      : 'Montreal metro map with the four STM lines and the REM on one diagram, every station, transfer and fare zone. Download it as a PNG or a printable PDF.',
     alternates: {
       canonical: `/${locale}/map`,
       languages: {
@@ -138,7 +141,7 @@ export default async function MapPage({ params }: MapPageProps) {
   return (
     <div className="max-w-6xl mx-auto px-5 py-6 sm:py-8">
       <Breadcrumbs
-        items={[{ name: locale === 'fr' ? 'Carte du reseau' : 'Network Map', url: `/${locale}/map` }]}
+        items={[{ name: locale === 'fr' ? 'Carte du métro' : 'Metro Map', url: `/${locale}/map` }]}
         locale={locale as Locale}
       />
 
@@ -150,6 +153,8 @@ export default async function MapPage({ params }: MapPageProps) {
           ? `${allStations.length} stations sur 3 reseaux de transport en commun.`
           : `${allStations.length} stations across 3 transit networks.`}
       </p>
+
+      <NetworkMapFigure locale={locale as Locale} />
 
       {/* Sticky sub-nav */}
       <nav className="sticky top-16 z-40 -mx-5 px-5 py-3 border-b border-[var(--border)] mb-8" style={{ background: "rgba(247,247,245,0.92)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)" }}>

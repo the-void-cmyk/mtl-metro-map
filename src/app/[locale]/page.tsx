@@ -153,6 +153,9 @@ export default async function HomePage({ params }: HomeProps) {
           <div className="text-center mb-10">
             <h2 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight">{t.networkTitle}</h2>
             <p className="text-[var(--text-muted)] text-[15px] mt-2">{t.networkSubtitle}</p>
+            <HoverPrefetchLink href={`/${locale}/map`} className="inline-block mt-4 text-[14px] font-medium underline underline-offset-4 decoration-2 hover:text-[var(--accent)] transition-colors">
+              {locale === 'fr' ? 'Voir la carte du métro de Montréal' : 'See the Montreal metro map'}
+            </HoverPrefetchLink>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             <div className="network-card">

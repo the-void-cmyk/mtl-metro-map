@@ -14,7 +14,7 @@ export function proxy(request: NextRequest) {
     pathname === '/llms.txt' ||
     pathname === '/manifest.webmanifest' ||
     pathname === '/sw.js' ||
-    /\.(jpg|jpeg|png|gif|svg|ico|webp|css|js|woff|woff2|ttf|eot)$/i.test(pathname)
+    /\.(jpg|jpeg|png|gif|svg|ico|webp|css|js|woff|woff2|ttf|eot|pdf)$/i.test(pathname)
   ) {
     return NextResponse.next()
   }

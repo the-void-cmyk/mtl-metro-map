@@ -75,7 +75,10 @@ export default async function LinePage({ params }: LinePageProps) {
     <div className="max-w-6xl mx-auto px-5 py-6 sm:py-8">
       <Breadcrumbs
         items={[
-          { name: t.lines, url: `/${locale}` },
+          // The map page lists every line, so it is the parent of each line
+          // page. This crumb used to say "Lines" and point at the home page,
+          // which told search engines the home page was the map hub.
+          { name: locale === 'fr' ? 'Carte du métro' : 'Metro Map', url: `/${locale}/map` },
           { name: lineName, url: `/${locale}/line/${line.id}` },
         ]}
         locale={locale as Locale}
