@@ -487,161 +487,264 @@
     "to": "du-quartier",
     "lineId": "rem-a",
     "travelTime": 2,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "deux-montagnes",
+      "anse-a-l-orme",
+      "airport"
+    ]
   },
   {
     "from": "du-quartier",
     "to": "panama",
     "lineId": "rem-a",
     "travelTime": 4,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "deux-montagnes",
+      "anse-a-l-orme",
+      "airport"
+    ]
   },
   {
     "from": "panama",
     "to": "ile-des-soeurs",
     "lineId": "rem-a",
     "travelTime": 5,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "deux-montagnes",
+      "anse-a-l-orme",
+      "airport"
+    ]
   },
   {
     "from": "ile-des-soeurs",
     "to": "gare-centrale-rem",
     "lineId": "rem-a",
     "travelTime": 7,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "deux-montagnes",
+      "anse-a-l-orme",
+      "airport"
+    ]
   },
   {
     "from": "gare-centrale-rem",
     "to": "mcgill-rem",
     "lineId": "rem-a",
     "travelTime": 2,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "deux-montagnes",
+      "anse-a-l-orme",
+      "airport"
+    ]
   },
   {
     "from": "mcgill-rem",
     "to": "edouard-montpetit-rem",
     "lineId": "rem-a",
     "travelTime": 4,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "deux-montagnes",
+      "anse-a-l-orme",
+      "airport"
+    ]
   },
   {
     "from": "edouard-montpetit-rem",
     "to": "canora",
     "lineId": "rem-a",
     "travelTime": 2,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "deux-montagnes",
+      "anse-a-l-orme",
+      "airport"
+    ]
   },
   {
     "from": "canora",
     "to": "ville-de-mont-royal",
     "lineId": "rem-a",
     "travelTime": 2,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "deux-montagnes",
+      "anse-a-l-orme",
+      "airport"
+    ]
   },
   {
     "from": "ville-de-mont-royal",
     "to": "cote-de-liesse-rem",
     "lineId": "rem-a",
     "travelTime": 2,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "deux-montagnes",
+      "anse-a-l-orme",
+      "airport"
+    ]
   },
   {
     "from": "cote-de-liesse-rem",
     "to": "montpellier",
     "lineId": "rem-a",
     "travelTime": 2,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "deux-montagnes",
+      "anse-a-l-orme",
+      "airport"
+    ]
   },
   {
     "from": "montpellier",
     "to": "du-ruisseau",
     "lineId": "rem-a",
     "travelTime": 2,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "deux-montagnes",
+      "anse-a-l-orme",
+      "airport"
+    ]
   },
   {
     "from": "du-ruisseau",
     "to": "bois-franc",
     "lineId": "rem-a",
     "travelTime": 2,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "deux-montagnes",
+      "anse-a-l-orme",
+      "airport"
+    ]
   },
   {
     "from": "bois-franc",
     "to": "sunnybrooke",
     "lineId": "rem-a",
     "travelTime": 5,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "deux-montagnes"
+    ]
   },
   {
     "from": "sunnybrooke",
     "to": "pierrefonds-roxboro",
     "lineId": "rem-a",
     "travelTime": 3,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "deux-montagnes"
+    ]
   },
   {
     "from": "pierrefonds-roxboro",
     "to": "ile-bigras-rem",
     "lineId": "rem-a",
     "travelTime": 4,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "deux-montagnes"
+    ]
   },
   {
     "from": "ile-bigras-rem",
     "to": "sainte-dorothee-rem",
     "lineId": "rem-a",
     "travelTime": 2,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "deux-montagnes"
+    ]
   },
   {
     "from": "sainte-dorothee-rem",
     "to": "grand-moulin",
     "lineId": "rem-a",
     "travelTime": 3,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "deux-montagnes"
+    ]
   },
   {
     "from": "grand-moulin",
     "to": "deux-montagnes",
     "lineId": "rem-a",
     "travelTime": 2,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "deux-montagnes"
+    ]
   },
   {
     "from": "bois-franc",
     "to": "des-sources",
     "lineId": "rem-a",
     "travelTime": 9,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "anse-a-l-orme"
+    ]
   },
   {
     "from": "des-sources",
     "to": "fairview-pointe-claire",
     "lineId": "rem-a",
     "travelTime": 4,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "anse-a-l-orme"
+    ]
   },
   {
     "from": "fairview-pointe-claire",
     "to": "kirkland",
     "lineId": "rem-a",
     "travelTime": 4,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "anse-a-l-orme"
+    ]
   },
   {
     "from": "kirkland",
     "to": "anse-a-l-orme",
     "lineId": "rem-a",
     "travelTime": 3,
-    "type": "rail"
+    "type": "rail",
+    "services": [
+      "anse-a-l-orme"
+    ]
+  },
+  {
+    "from": "bois-franc",
+    "to": "marie-curie",
+    "lineId": "rem-a",
+    "travelTime": 5,
+    "type": "rail",
+    "services": [
+      "airport"
+    ]
   },
   {
     "from": "marie-curie",
     "to": "yul-aeroport-de-montreal",
     "lineId": "rem-a",
-    "travelTime": 4,
-    "type": "rail"
+    "travelTime": 2,
+    "type": "rail",
+    "services": [
+      "airport"
+    ]
   },
   {
     "from": "lucien-l-allier-exo",

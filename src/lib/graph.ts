@@ -9,6 +9,11 @@ interface GraphEdge {
   to: string
   weight: number // travel time in minutes
   lineId: string
+  /**
+   * What a rider stays on: the line id, or "line~service" for a line that runs
+   * several services over shared track (the REM). Changing it is a transfer.
+   */
+  routeKey: string
   type: 'rail' | 'walk'
 }
 
@@ -22,7 +27,12 @@ export class TransitGraph {
   private nodes: Map<string, GraphNode> = new Map()
   private static TRANSFER_PENALTY = 3 // minutes added when switching lines at same station
 
-  constructor(connections: Connection[]) {
+  /**
+   * @param serviceChangeMinutes per line id, the penalty for changing between
+   *   two services of that line (REM branches at Bois-Franc). Other changes
+   *   cost TRANSFER_PENALTY.
+   */
+  constructor(connections: Connection[], private serviceChangeMinutes: Record<string, number> = {}) {
     this.buildGraph(connections)
   }
 
@@ -36,20 +46,34 @@ export class TransitGraph {
         this.nodes.set(conn.to, { stationId: conn.to, edges: [] })
       }
 
-      // Add bidirectional edges
-      this.nodes.get(conn.from)!.edges.push({
-        to: conn.to,
-        weight: conn.travelTime,
-        lineId: conn.lineId,
-        type: conn.type,
-      })
-      this.nodes.get(conn.to)!.edges.push({
-        to: conn.from,
-        weight: conn.travelTime,
-        lineId: conn.lineId,
-        type: conn.type,
-      })
+      // Add bidirectional edges, one pair per service that runs over the link.
+      const routeKeys = conn.services?.length ? conn.services.map((s) => `${conn.lineId}~${s}`) : [conn.lineId]
+      for (const routeKey of routeKeys) {
+        this.nodes.get(conn.from)!.edges.push({
+          to: conn.to,
+          weight: conn.travelTime,
+          lineId: conn.lineId,
+          routeKey,
+          type: conn.type,
+        })
+        this.nodes.get(conn.to)!.edges.push({
+          to: conn.from,
+          weight: conn.travelTime,
+          lineId: conn.lineId,
+          routeKey,
+          type: conn.type,
+        })
+      }
     }
+  }
+
+  /** Minutes charged for changing from one route key to another at a station. */
+  private changePenalty(fromKey: string, toKey: string): number {
+    const fromLine = fromKey.split('~')[0]
+    if (fromKey.includes('~') && toKey.includes('~') && fromLine === toKey.split('~')[0]) {
+      return this.serviceChangeMinutes[fromLine] ?? TransitGraph.TRANSFER_PENALTY
+    }
+    return TransitGraph.TRANSFER_PENALTY
   }
 
   /**
@@ -68,7 +92,7 @@ export class TransitGraph {
       return { path: [fromId], totalTime: 0, edges: [] }
     }
 
-    // State: "stationId:lineId" to track which line we're currently on
+    // State: "stationId:routeKey" to track which line (or REM service) we're on
     const dist = new Map<string, number>()
     const prev = new Map<string, { state: string; edge: GraphEdge } | null>()
     const visited = new Set<string>()
@@ -101,16 +125,18 @@ export class TransitGraph {
       const node = this.nodes.get(currentStation)
       if (!node) continue
 
-      const penalty = options?.transferPenalty ?? TransitGraph.TRANSFER_PENALTY
       const edgePenalties = options?.edgePenalties
 
       for (const edge of node.edges) {
-        const nextState = `${edge.to}:${edge.lineId}`
+        const nextState = `${edge.to}:${edge.routeKey}`
 
-        // Calculate cost: travel time + transfer penalty if switching lines
+        // Calculate cost: travel time + transfer penalty if switching lines.
+        // An explicit transferPenalty (the fewest-transfers search) applies to
+        // every change; otherwise a change of REM service costs the line's
+        // serviceChangeMinutes.
         let transferCost = 0
-        if (currentLine !== '_start' && currentLine !== edge.lineId) {
-          transferCost = penalty
+        if (currentLine !== '_start' && currentLine !== edge.routeKey) {
+          transferCost = options?.transferPenalty ?? this.changePenalty(currentLine, edge.routeKey)
         }
 
         // Add edge penalty if this edge is in the penalized set
@@ -157,8 +183,8 @@ export class TransitGraph {
 
         // Add transfer penalty
         const [, prevLine] = prevEntry.state.split(':')
-        if (prevLine !== '_start' && prevLine !== prevEntry.edge.lineId) {
-          totalTime += TransitGraph.TRANSFER_PENALTY
+        if (prevLine !== '_start' && prevLine !== prevEntry.edge.routeKey) {
+          totalTime += this.changePenalty(prevLine, prevEntry.edge.routeKey)
         }
 
         current = prevEntry.state

@@ -148,8 +148,9 @@
     ],
     "branchStarts": {
       "des-sources": "bois-franc",
-      "marie-curie": null
-    }
+      "marie-curie": "bois-franc"
+    },
+    "serviceChangeMinutes": 7
   },
   {
     "id": "exo1",

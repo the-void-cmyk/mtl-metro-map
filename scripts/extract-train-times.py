@@ -53,10 +53,13 @@ Method, in short:
   * exo trains: one row per direction, labelled with every destination served
     from that station in that direction (exo labels its own line pages the
     same way, for example "Lucien-L'Allier / Parc / De la Concorde"). Each
-    first and last departure records where that particular train ends. When a
-    direction has several destinations, the row also carries, for each one,
-    the trains that get at least that far ("reach"), so route pages can keep
-    only the trains that reach the end of a leg.
+    first and last departure records where that particular train ends.
+  * Every row also lists the distinct stop patterns of its trains
+    ("patterns"), and where a station's trains follow more than one pattern
+    (short trips, express trains that skip stops, REM branches), the times are
+    also given per pattern ("groups"). A route page keeps only the patterns
+    that serve both ends of a leg, so it never offers a train that skips the
+    rider's stop or ends before it.
   * REM times carry seconds. They are truncated to the minute, which matches
     REM's own station pages in most cells and is never later than them.
   * A weekday value is accepted only if Monday to Friday of the week all give
@@ -366,49 +369,52 @@ def merge_sequences(seqs):
 
 
 def extract_day(trips, group_of, active, mode):
-    """For one service day: {(group, row_key): {"first": (s, dest), "last": (s, dest), "n": int}}
-    plus the row definitions."""
+    """For one service day: {(group, row_key): cell} for the whole row,
+    {(group, row_key, stop_pattern): cell} split by the trains' stop pattern,
+    and the row definitions. A cell is {"first": (s, dest), "last": (s, dest), "n": int}."""
     running = [t for t in trips.values() if t["service"] in active and len(t["stops"]) > 1]
     by_line_dir = defaultdict(list)
     for t in running:
         t["groups"] = [group_of[s[1]] for s in t["stops"]]
         by_line_dir[(t["line"], t["dir"])].append(t)
 
-    cells = defaultdict(lambda: {"first": None, "last": None, "n": 0})
+    def blank():
+        return {"first": None, "last": None, "n": 0}
+
+    def add(c, dep, dest):
+        if c["first"] is None or dep < c["first"][0]:
+            c["first"] = (dep, dest)
+        if c["last"] is None or dep > c["last"][0]:
+            c["last"] = (dep, dest)
+        c["n"] += 1
+
+    cells = defaultdict(blank)
+    pcells = defaultdict(blank)
     rows = {}
     for (line, d), ts in by_line_dir.items():
         if mode == "terminus":
             passed = {g for t in ts for g in t["groups"][:-1]}
             ends = {t["groups"][-1] for t in ts} - passed
-            targets = [(f"{line}:{d}:{end}", end, False) for end in sorted(ends)]
+            targets = [(f"{line}:{d}:{end}", end) for end in sorted(ends)]
         else:
-            # One row for the whole direction, plus, for each place a train
-            # ends, the trains that get at least that far. Route pages use the
-            # latter so that a train ending at De la Concorde is never given
-            # as a train to Vendome.
-            finals = {t["groups"][-1] for t in ts}
-            targets = [(f"{line}:{d}", None, False)] + [(f"{line}:{d}>{end}", end, True) for end in sorted(finals)]
-        for key, end, reach in targets:
-            seqs = []
+            targets = [(f"{line}:{d}", None)]
+        for key, end in targets:
+            seqs = set()
             for t in ts:
                 if end is not None and end not in t["groups"]:
                     continue
-                seqs.append(t["groups"])
+                pattern = tuple(t["groups"])
+                seqs.add(pattern)
                 for i, (seq, sid, dep, pickup) in enumerate(t["stops"][:-1]):
                     g = t["groups"][i]
                     if not pickup:
                         continue
                     if end is not None and end not in t["groups"][i + 1:]:
                         continue
-                    c = cells[(g, key)]
-                    dest = t["groups"][-1]
-                    if c["first"] is None or dep < c["first"][0]:
-                        c["first"] = (dep, dest)
-                    if c["last"] is None or dep > c["last"][0]:
-                        c["last"] = (dep, dest)
-                    c["n"] += 1
-            rows[key] = {"line": line, "dir": d, "end": end, "reach": reach, "seqs": seqs}
-    return cells, rows
+                    add(cells[(g, key)], dep, t["groups"][-1])
+                    add(pcells[(g, key, pattern)], dep, t["groups"][-1])
+            rows[key] = {"line": line, "dir": d, "end": end, "seqs": seqs}
+    return cells, pcells, rows
 
 
 def week_dates(monday: dt.date):
@@ -430,14 +436,15 @@ def extract_week(feed_data, monday):
             for day in dates:
                 active = services_on(day, fd["weekly"], fd["exceptions"])
                 results.append((day, *extract_day(fd["trips"], fd["group_of"], active, FEEDS[key]["mode"])))
-            day0, cells0, rows0 = results[0]
-            for day, cells, rows in results[1:]:
-                a = {k: (v["first"], v["last"], v["n"]) for k, v in cells0.items()}
-                b = {k: (v["first"], v["last"], v["n"]) for k, v in cells.items()}
-                if a != b:
-                    diff = sorted(set(a) ^ set(b) | {k for k in set(a) & set(b) if a[k] != b[k]})
-                    problems.append(f"{key}: {day0} and {day} differ for {len(diff)} station rows, e.g. {diff[:3]}")
-            per_type[day_type] = (cells0, rows0)
+            day0, cells0, pcells0, rows0 = results[0]
+            for day, cells, pcells, rows in results[1:]:
+                for x0, x in ((cells0, cells), (pcells0, pcells)):
+                    a = {k: (v["first"], v["last"], v["n"]) for k, v in x0.items()}
+                    b = {k: (v["first"], v["last"], v["n"]) for k, v in x.items()}
+                    if a != b:
+                        diff = sorted(set(a) ^ set(b) | {k for k in set(a) & set(b) if a[k] != b[k]}, key=str)
+                        problems.append(f"{key}: {day0} and {day} differ for {len(diff)} station rows, e.g. {diff[:3]}")
+            per_type[day_type] = (cells0, rows0, pcells0)
         out[key] = per_type
     return out, problems
 
@@ -718,8 +725,8 @@ def main():
         raise SystemExit("Monday to Friday do not agree; pick other weeks with --week / --check-week")
 
     def build(result):
-        """Rows for every station in each feed, keyed by (feed, group id),
-        plus the ordered station list of every row."""
+        """Rows for every station in each feed, keyed by (feed, group id), and
+        for every row the distinct stop patterns of its trains."""
         by_group = {}
         patterns = {}
         for key, per_type in result.items():
@@ -730,42 +737,59 @@ def main():
                 row_defs.update(per_type[day_type][1])
 
             def public_key(rd):
-                # "green:0:honore-beaugrand" for a terminus row, "exo1:0" for
-                # an exo direction row, "exo1:1>vaudreuil" for the exo trains
-                # that get at least as far as Vaudreuil. The end uses the repo
-                # id when there is one (Brossard has none: "brossard").
+                # "green:0:honore-beaugrand" for a terminus row, "exo1:0" for an
+                # exo direction row. The end uses the repo id when there is one.
                 if rd["end"] is None:
                     return f"{rd['line']}:{rd['dir']}"
-                end = repo_of.get(rd["end"]) or norm(names[rd["end"]])
-                return f"{rd['line']}:{rd['dir']}{'>' if rd.get('reach') else ':'}{end}"
+                return f"{rd['line']}:{rd['dir']}:{repo_of.get(rd['end']) or norm(names[rd['end']])}"
 
-            def day_cells(gid, rk, with_ends):
-                days = {}
+            def cell_out(c, with_ends):
+                out = {"first": hhmm(c["first"][0]), "last": hhmm(c["last"][0]), "n": c["n"]}
+                if with_ends:
+                    out["firstTo"] = names[c["first"][1]]
+                    out["lastTo"] = names[c["last"][1]]
+                return out
+
+            def merge_cells(cs):
+                m = {"first": None, "last": None, "n": 0}
+                for c in cs:
+                    if m["first"] is None or c["first"][0] < m["first"][0]:
+                        m["first"] = c["first"]
+                    if m["last"] is None or c["last"][0] > m["last"][0]:
+                        m["last"] = c["last"]
+                    m["n"] += c["n"]
+                return m
+
+            for rk, rd in sorted(row_defs.items()):
+                # Stop patterns in repo ids. Two feed patterns that differ only
+                # in stations the repo does not have become one pattern.
+                feed_seqs = set()
                 for day_type in DAY_TYPES:
-                    c = per_type[day_type][0].get((gid, rk))
-                    if not c or c["first"] is None:
-                        days[day_type] = None
-                        continue
-                    days[day_type] = {"first": hhmm(c["first"][0]), "last": hhmm(c["last"][0]), "n": c["n"]}
-                    if with_ends:
-                        days[day_type]["firstTo"] = names[c["first"][1]]
-                        days[day_type]["lastTo"] = names[c["last"][1]]
-                return days
-
-            def seqs_of(rk):
-                return {tuple(s) for dt_ in DAY_TYPES for s in (per_type[dt_][1].get(rk) or {"seqs": []})["seqs"]}
-
-            # Ordered stations for each row, used by route pages to tell
-            # which direction a trip leaves in.
-            for rk, rd in row_defs.items():
-                patterns[public_key(rd)] = [repo_of[g] for g in merge_sequences(seqs_of(rk)) if g in repo_of]
+                    r = per_type[day_type][1].get(rk)
+                    if r:
+                        feed_seqs |= r["seqs"]
+                as_repo = {fs: tuple(repo_of[g] for g in fs if g in repo_of) for fs in feed_seqs}
+                ordered = sorted(set(as_repo.values()))
+                rd["repo_seq_index"] = {fs: ordered.index(rs) for fs, rs in as_repo.items()}
+                rd["all_seqs"] = feed_seqs
+                patterns[public_key(rd)] = [list(x) for x in ordered]
 
             for gid in names:
                 rows = []
                 for rk, rd in sorted(row_defs.items(), key=lambda kv: (kv[1]["line"], kv[1]["dir"], kv[0])):
-                    if rd.get("reach"):
-                        continue
-                    days = day_cells(gid, rk, rd["end"] is None)
+                    with_ends = rd["end"] is None
+                    days = {}
+                    groups = defaultdict(dict)  # pattern index -> day type -> merged cell
+                    for day_type in DAY_TYPES:
+                        cells, rows_, pcells = per_type[day_type]
+                        c = cells.get((gid, rk))
+                        days[day_type] = cell_out(c, with_ends) if c and c["first"] else None
+                        by_index = defaultdict(list)
+                        for (g2, k2, fs), pc in pcells.items():
+                            if g2 == gid and k2 == rk and pc["first"]:
+                                by_index[rd["repo_seq_index"][fs]].append(pc)
+                        for idx, cs in by_index.items():
+                            groups[idx][day_type] = cell_out(merge_cells(cs), with_ends)
                     if all(v is None for v in days.values()):
                         continue
                     if rd["end"] is not None:
@@ -773,9 +797,9 @@ def main():
                     else:
                         # Every destination served from here in this direction,
                         # farthest first, the way exo labels its directions.
-                        seqs = seqs_of(rk)
+                        seqs = rd["all_seqs"]
                         order = merge_sequences(seqs)
-                        served = {s[-1] for s in seqs if gid in s[:-1]}
+                        served = {x[-1] for x in seqs if gid in x[:-1]}
                         toward = sorted(served, key=lambda g: -order.index(g))
                     row = {
                         "key": public_key(rd),
@@ -783,17 +807,15 @@ def main():
                         "toward": [{"name": names[g], "id": repo_of.get(g)} for g in toward],
                         "days": days,
                     }
-                    if rd["end"] is None and len(toward) > 1:
-                        reach = []
-                        for g in toward:
-                            rk2 = f"{rd['line']}:{rd['dir']}>{g}"
-                            rd2 = row_defs.get(rk2)
-                            if not rd2:
-                                continue
-                            days2 = day_cells(gid, rk2, True)
-                            if any(v is not None for v in days2.values()):
-                                reach.append({"key": public_key(rd2), "to": {"name": names[g], "id": repo_of.get(g)}, "days": days2})
-                        row["reach"] = reach
+                    # Only when this station's trains follow more than one stop
+                    # pattern: the same times split by pattern ("p" indexes
+                    # patterns[key]), so a route leg keeps only the trains whose
+                    # pattern serves both of its ends.
+                    if len(groups) > 1:
+                        row["groups"] = [
+                            {"p": idx, "days": {d: groups[idx].get(d) for d in DAY_TYPES}}
+                            for idx in sorted(groups)
+                        ]
                     rows.append(row)
                 by_group[(key, gid)] = rows
         out = {}
@@ -809,8 +831,8 @@ def main():
     # Stability across the two weeks.
     diffs = []
     for rid in sorted(set(published) | set(checked)):
-        a = {r["key"]: (r["days"], r.get("reach")) for r in published.get(rid, [])}
-        b = {r["key"]: (r["days"], r.get("reach")) for r in checked.get(rid, [])}
+        a = {r["key"]: (r["days"], r.get("groups")) for r in published.get(rid, [])}
+        b = {r["key"]: (r["days"], r.get("groups")) for r in checked.get(rid, [])}
         for rk in sorted(set(a) | set(b)):
             if a.get(rk) != b.get(rk):
                 diffs.append((rid, rk, a.get(rk), b.get(rk)))

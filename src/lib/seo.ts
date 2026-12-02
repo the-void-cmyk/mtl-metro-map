@@ -74,7 +74,8 @@ function generateDescription(route: RouteResult, variant: string): string {
   const fare = formatPrice(route.fare.price)
   const transfers = route.transfers.length
   const distance = route.distance
-  const lineNames = route.segments.map(s => s.line.name).join(', ')
+  // A change between two REM branches is two segments on one line; name it once.
+  const lineNames = [...new Set(route.segments.map(s => s.line.name))].join(', ')
 
   switch (variant) {
     case 'A':
@@ -94,7 +95,7 @@ function generateTitleFr(route: RouteResult): string {
 }
 
 function generateDescriptionFr(route: RouteResult): string {
-  const lineNames = route.segments.map(s => s.line.nameFr).join(', ')
+  const lineNames = [...new Set(route.segments.map(s => s.line.nameFr))].join(', ')
   const transfers = route.transfers.length
   return `Trajet de métro de ${route.from.name} à ${route.to.name} : ${route.totalTime} minutes, ${route.stops} arrêts, ${transfers} correspondance(s), ${route.distance} km. Tarif ${formatPrice(route.fare.price)}. Horaires, distance et itinéraire étape par étape via ${lineNames}.`
 }
@@ -314,7 +315,10 @@ export function generateFAQSchema(route: RouteResult) {
       question: `How many transfers are needed from ${route.from.name} to ${route.to.name}?`,
       answer: route.transfers.length === 0
         ? `No transfers are needed. This is a direct route on the ${route.segments[0]?.line.name}.`
-        : `${route.transfers.length} transfer(s) needed: ${route.transfers.map(t => `at ${t.stationName} (${t.fromLine} to ${t.toLine})`).join(', ')}.`,
+        : `${route.transfers.length} transfer(s) needed: ${route.transfers.map(t => t.fromLine === t.toLine
+            // Two services of one line, such as the REM branches at Bois-Franc.
+            ? `at ${t.stationName} (between ${route.segments.find((sg) => sg.line.id === t.fromLine)?.line.name ?? t.fromLine} branches)`
+            : `at ${t.stationName} (${t.fromLine} to ${t.toLine})`).join(', ')}.`,
     },
   ]
   // Only when there is a schedule for the train the trip starts on.

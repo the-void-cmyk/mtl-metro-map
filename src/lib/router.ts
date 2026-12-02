@@ -1,5 +1,5 @@
 import { TransitGraph } from './graph'
-import { getStationById, getLineById, getOpenConnections } from './stations'
+import { getStationById, getLineById, getOpenConnections, getAllLines } from './stations'
 import { calculateFare } from './fares'
 import type { RouteResult, RouteComparison, RouteLabel, Segment, Transfer, Station } from './types'
 
@@ -7,7 +7,11 @@ let graph: TransitGraph | null = null
 
 function getGraph(): TransitGraph {
   if (!graph) {
-    graph = new TransitGraph(getOpenConnections())
+    const serviceChange: Record<string, number> = {}
+    for (const line of getAllLines()) {
+      if (line.serviceChangeMinutes !== undefined) serviceChange[line.id] = line.serviceChangeMinutes
+    }
+    graph = new TransitGraph(getOpenConnections(), serviceChange)
   }
   return graph
 }
@@ -15,7 +19,7 @@ function getGraph(): TransitGraph {
 interface DijkstraResult {
   path: string[]
   totalTime: number
-  edges: Array<{ to: string; weight: number; lineId: string; type: 'rail' | 'walk' }>
+  edges: Array<{ to: string; weight: number; lineId: string; routeKey: string; type: 'rail' | 'walk' }>
 }
 
 function buildRouteResult(
@@ -30,12 +34,15 @@ function buildRouteResult(
   const transfers: Transfer[] = []
   const pathStations: Station[] = result.path.map(id => getStationById(id)!).filter(Boolean)
 
+  // A new segment starts whenever the rider changes route: another line, or
+  // another service of the same line (REM branches at Bois-Franc).
   let currentLineId = result.edges[0]?.lineId
+  let currentRouteKey = result.edges[0]?.routeKey
   let segmentStart = 0
 
   for (let i = 1; i < result.edges.length; i++) {
     const edge = result.edges[i]
-    if (edge.lineId !== currentLineId) {
+    if (edge.routeKey !== currentRouteKey) {
       const segStations = pathStations.slice(segmentStart, i + 1)
       const line = getLineById(currentLineId)
       if (line && segStations.length >= 2) {
@@ -63,6 +70,7 @@ function buildRouteResult(
       }
 
       currentLineId = edge.lineId
+      currentRouteKey = edge.routeKey
       segmentStart = i
     }
   }

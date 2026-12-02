@@ -32,6 +32,10 @@ export interface Line {
   // is not joined to the station before it in `stations`. The value is the
   // station the branch leaves from, or null when that is not published yet.
   branchStarts?: Record<string, string | null>
+  // For a line that runs several services over shared track (the REM): the
+  // minutes the route finder charges for changing from one service to another
+  // at a junction, in place of the usual transfer penalty.
+  serviceChangeMinutes?: number
 }
 
 export interface Connection {
@@ -41,6 +45,10 @@ export interface Connection {
   travelTime: number // minutes
   type: 'rail' | 'walk'
   distance?: number // meters, for walking connections
+  // For a line that runs several services over shared track (the REM): the
+  // services that run over this link. The route finder treats each service as
+  // its own route, so a trip that needs two services shows a change of train.
+  services?: string[]
 }
 
 export interface Transfer {

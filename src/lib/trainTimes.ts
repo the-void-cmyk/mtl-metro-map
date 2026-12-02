@@ -35,11 +35,11 @@ export interface TrainRow {
   toward: Toward[]
   days: Record<DayType, DayCell | null>
   /**
-   * exo rows with several destinations only: for each destination, the trains
-   * that get at least that far. Route pages use these to keep only the trains
-   * that reach the end of the leg.
+   * Only when this station's trains follow more than one stop pattern (short
+   * trips, express trains, REM branches): the same times split by pattern.
+   * `p` indexes the row's patterns, `patterns[key]` in the data file.
    */
-  reach?: Array<{ key: string; to: Toward; days: Record<DayType, DayCell | null> }>
+  groups?: Array<{ p: number; days: Record<DayType, DayCell | null> }>
 }
 
 type FeedKey = 'stm' | 'rem' | 'exo'
@@ -60,7 +60,8 @@ interface TrainTimesFile {
   }
   unmatched: string[]
   stations: Record<string, TrainRow[]>
-  patterns: Record<string, string[]>
+  /** Per row key, the distinct stop patterns (station ids in order) of its trains. */
+  patterns: Record<string, string[][]>
 }
 
 const file = data as unknown as TrainTimesFile
@@ -97,28 +98,37 @@ export function toServiceDays(row: TrainRow): ServiceDays {
 /** Every station the operator's data knows on a line, from the row patterns. */
 function knownStationsOfLine(lineId: string): Set<string> {
   const known = new Set<string>()
-  for (const [key, ids] of Object.entries(file.patterns)) {
-    if (key.startsWith(`${lineId}:`)) for (const id of ids) known.add(id)
+  for (const [key, seqs] of Object.entries(file.patterns)) {
+    if (key.startsWith(`${lineId}:`)) for (const seq of seqs) for (const id of seq) known.add(id)
   }
   return known
 }
 
+/** Indexes of the row's stop patterns that call at the start and later at the end. */
+function patternsServing(row: TrainRow, startId: string, endId: string): number[] {
+  return (file.patterns[row.key] ?? []).flatMap((seq, i) => {
+    const a = seq.indexOf(startId)
+    const b = seq.indexOf(endId)
+    return a >= 0 && b > a ? [i] : []
+  })
+}
+
 /**
  * The trains a rider can take for one leg of a route, as a row: the first
- * and last departure from the leg's first station of the trains that reach
- * the leg's last station (the last one the operator's data knows).
+ * and last departure from the leg's first station of the trains whose stop
+ * pattern also calls at the leg's last station (the last one the operator's
+ * data knows).
  *
  * - Metro: one row matches, the direction of travel.
- * - REM: on the trunk, trains to both western branches can serve the leg
- *   (Brossard to McGill), so the matching rows are merged and each time says
- *   which branch that train is going to. A leg to Sunnybrooke matches only the
- *   Deux-Montagnes row.
- * - exo: the direction row is narrowed to the trains that reach the end of
- *   the leg, so a Saturday train that ends at De la Concorde is not offered
- *   for a trip to Vendome.
+ * - REM: the route finder already splits a trip between the two western
+ *   branches at Bois-Franc. On the trunk, trains to both branches serve the
+ *   leg (Brossard to McGill), so the matching rows are merged and each time
+ *   says which branch that train is going to.
+ * - exo: only the stop patterns that serve both ends count, so an express
+ *   train that skips the rider's stop, or a Saturday train that ends at De la
+ *   Concorde before reaching Vendome, is never offered.
  *
- * If no train in the data reaches the end of the leg, the result is null
- * rather than a guess.
+ * If no train in the data makes the leg, the result is null rather than a guess.
  */
 export function getSegmentRow(segment: Segment): TrainRow | null {
   const startId = segment.startStation.id
@@ -127,77 +137,53 @@ export function getSegmentRow(segment: Segment): TrainRow | null {
   const end = [...following].reverse().find((id) => known.has(id))
   if (!end) return null
 
-  const matches = getStationTrainRows(startId).filter((row) => {
-    if (row.line !== segment.line.id) return false
-    const pattern = file.patterns[row.key] ?? []
-    const at = pattern.indexOf(startId)
-    return at >= 0 && pattern.indexOf(end) > at
-  })
-  if (matches.length === 0) return null
-  if (matches.length === 1) {
-    const row = matches[0]
-    return row.reach?.length ? narrowToTrainsReaching(row, startId, end) : row
+  const legRows: TrainRow[] = []
+  for (const row of getStationTrainRows(startId)) {
+    if (row.line !== segment.line.id) continue
+    const serving = patternsServing(row, startId, end)
+    if (!serving.length) continue
+    // Without groups, every train of this row at this station follows the
+    // one pattern, and it serves the leg.
+    legRows.push(row.groups ? keepPatterns(row, serving) : row)
   }
-  return mergeBranches(matches)
+  if (legRows.length === 0) return null
+  return legRows.length === 1 ? legRows[0] : mergeRows(legRows)
 }
 
-/** Several terminus rows serving the same leg: their trains are distinct, so counts add up. */
-function mergeBranches(rows: TrainRow[]): TrainRow {
+function combine(cells: Array<DayCell & { to?: string }>): DayCell | null {
+  if (!cells.length) return null
+  const first = cells.reduce((a, c) => (c.first < a.first ? c : a))
+  const last = cells.reduce((a, c) => (c.last > a.last ? c : a))
+  return {
+    first: first.first,
+    last: last.last,
+    // Each train follows exactly one pattern and goes to one terminus, so
+    // the counts add up.
+    n: cells.reduce((sum, c) => sum + c.n, 0),
+    firstTo: first.firstTo ?? first.to,
+    lastTo: last.lastTo ?? last.to,
+  }
+}
+
+/** The row restricted to the trains of the given stop patterns. */
+function keepPatterns(row: TrainRow, serving: number[]): TrainRow {
+  const groups = (row.groups ?? []).filter((g) => serving.includes(g.p))
+  const days = {} as Record<DayType, DayCell | null>
+  for (const d of DAY_TYPES) days[d] = combine(groups.map((g) => g.days[d]).filter((c): c is DayCell => !!c))
+  // A direction row lists several destinations; keep those the patterns end at.
+  const seqs = file.patterns[row.key] ?? []
+  const ends = new Set(serving.map((i) => seqs[i][seqs[i].length - 1]))
+  const toward = row.toward.length > 1 ? row.toward.filter((t) => t.id && ends.has(t.id)) : row.toward
+  return { key: row.key, line: row.line, toward: toward.length ? toward : row.toward, days }
+}
+
+/** Several terminus rows serving the same leg (REM trunk): merged, each time naming its branch. */
+function mergeRows(rows: TrainRow[]): TrainRow {
   const days = {} as Record<DayType, DayCell | null>
   for (const d of DAY_TYPES) {
-    const cells = rows
-      .map((r) => (r.days[d] ? { ...r.days[d]!, to: r.toward[0]?.name } : null))
-      .filter((c): c is DayCell & { to: string } => !!c)
-    if (!cells.length) {
-      days[d] = null
-      continue
-    }
-    const first = cells.reduce((a, c) => (c.first < a.first ? c : a))
-    const last = cells.reduce((a, c) => (c.last > a.last ? c : a))
-    days[d] = {
-      first: first.first,
-      last: last.last,
-      n: cells.reduce((sum, c) => sum + c.n, 0),
-      firstTo: first.to,
-      lastTo: last.to,
-    }
+    days[d] = combine(rows.flatMap((r) => (r.days[d] ? [{ ...r.days[d]!, to: r.toward[0]?.name }] : [])))
   }
   return { key: rows[0].key, line: rows[0].line, toward: rows.flatMap((r) => r.toward), days }
-}
-
-function narrowToTrainsReaching(row: TrainRow, startId: string, endId: string): TrainRow | null {
-  const variants = (row.reach ?? []).filter((v) => {
-    const p = file.patterns[v.key] ?? []
-    const from = p.indexOf(startId)
-    const to = p.indexOf(endId)
-    const dest = v.to.id ? p.indexOf(v.to.id) : -1
-    return from >= 0 && to > from && dest >= to
-  })
-  if (!variants.length) return null
-  // Every train that reaches the end of the leg ends at one of these
-  // destinations, so the union of their trains is exactly the trains that
-  // reach it. On these lines the sets are nested, so the largest count is
-  // the number of such trains.
-  const days = {} as Record<DayType, DayCell | null>
-  for (const d of DAY_TYPES) {
-    const cells = variants.map((v) => v.days[d]).filter((c): c is DayCell => !!c)
-    if (!cells.length) {
-      days[d] = null
-      continue
-    }
-    const first = cells.reduce((a, c) => (c.first < a.first ? c : a))
-    const last = cells.reduce((a, c) => (c.last > a.last ? c : a))
-    days[d] = {
-      first: first.first,
-      last: last.last,
-      n: Math.max(...cells.map((c) => c.n)),
-      firstTo: first.firstTo,
-      lastTo: last.lastTo,
-    }
-  }
-  // Every destination whose trains get there, in the row's farthest-first order.
-  const kept = new Set(variants.map((v) => v.to.name))
-  return { key: row.key, line: row.line, toward: row.toward.filter((t) => kept.has(t.name)), days }
 }
 
 export interface LegTimes {
