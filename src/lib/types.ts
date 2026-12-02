@@ -11,8 +11,9 @@ export interface Station {
   lat: number
   lng: number
   accessible: boolean
-  firstTrain: string
-  lastTrain: string
+  // First and last train times are not stored here. They are generated per
+  // line and direction from the operators' schedule feeds into
+  // data/train-times.json (see src/lib/trainTimes.ts).
   exoLine?: string // for Exo commuter trains
   // Year the station is expected to enter service. Set only while the station
   // is still closed to riders; remove the field the day it opens.
@@ -77,8 +78,6 @@ export interface RouteResult {
   transfers: Transfer[]
   segments: Segment[]
   fare: FareInfo
-  firstTrain: string
-  lastTrain: string
   distance: number // approximate km
   path: Station[] // ordered list of all stations
   label?: RouteLabel

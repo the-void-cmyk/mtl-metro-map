@@ -11,9 +11,7 @@
     "zone": "A",
     "lat": 45.4462,
     "lng": -73.6039,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "monk",
@@ -27,9 +25,7 @@
     "zone": "A",
     "lat": 45.4513,
     "lng": -73.5932,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "jolicoeur",
@@ -43,9 +39,7 @@
     "zone": "A",
     "lat": 45.4569,
     "lng": -73.5828,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "verdun",
@@ -59,9 +53,7 @@
     "zone": "A",
     "lat": 45.4593,
     "lng": -73.5718,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "de-l-eglise",
@@ -75,9 +67,7 @@
     "zone": "A",
     "lat": 45.4618,
     "lng": -73.5667,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "lasalle",
@@ -91,9 +81,7 @@
     "zone": "A",
     "lat": 45.4703,
     "lng": -73.5664,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "charlevoix",
@@ -107,9 +95,7 @@
     "zone": "A",
     "lat": 45.4777,
     "lng": -73.5695,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "lionel-groulx",
@@ -124,9 +110,7 @@
     "zone": "A",
     "lat": 45.4832,
     "lng": -73.5679,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "atwater",
@@ -140,9 +124,7 @@
     "zone": "A",
     "lat": 45.4896,
     "lng": -73.5885,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "guy-concordia",
@@ -156,9 +138,7 @@
     "zone": "A",
     "lat": 45.4962,
     "lng": -73.5789,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "peel",
@@ -172,9 +152,7 @@
     "zone": "A",
     "lat": 45.5012,
     "lng": -73.5738,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "mcgill",
@@ -188,9 +166,7 @@
     "zone": "A",
     "lat": 45.504,
     "lng": -73.5718,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "place-des-arts",
@@ -204,9 +180,7 @@
     "zone": "A",
     "lat": 45.5083,
     "lng": -73.568,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "saint-laurent",
@@ -220,9 +194,7 @@
     "zone": "A",
     "lat": 45.5115,
     "lng": -73.5645,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "berri-uqam",
@@ -238,9 +210,7 @@
     "zone": "A",
     "lat": 45.5149,
     "lng": -73.556,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "beaudry",
@@ -254,9 +224,7 @@
     "zone": "A",
     "lat": 45.519,
     "lng": -73.5523,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "papineau",
@@ -270,9 +238,7 @@
     "zone": "A",
     "lat": 45.5235,
     "lng": -73.5518,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "frontenac",
@@ -286,9 +252,7 @@
     "zone": "A",
     "lat": 45.5332,
     "lng": -73.5524,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "prefontaine",
@@ -302,9 +266,7 @@
     "zone": "A",
     "lat": 45.5413,
     "lng": -73.5498,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "joliette",
@@ -318,9 +280,7 @@
     "zone": "A",
     "lat": 45.5475,
     "lng": -73.5505,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "pie-ix",
@@ -334,9 +294,7 @@
     "zone": "A",
     "lat": 45.5535,
     "lng": -73.5516,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "viau",
@@ -350,9 +308,7 @@
     "zone": "A",
     "lat": 45.561,
     "lng": -73.5468,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "assomption",
@@ -366,9 +322,7 @@
     "zone": "A",
     "lat": 45.5658,
     "lng": -73.5435,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "cadillac",
@@ -382,9 +336,7 @@
     "zone": "A",
     "lat": 45.5719,
     "lng": -73.5404,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "langelier",
@@ -398,9 +350,7 @@
     "zone": "A",
     "lat": 45.5803,
     "lng": -73.5341,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "radisson",
@@ -414,9 +364,7 @@
     "zone": "A",
     "lat": 45.5893,
     "lng": -73.5302,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "honore-beaugrand",
@@ -430,9 +378,7 @@
     "zone": "A",
     "lat": 45.5964,
     "lng": -73.5172,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "cote-vertu",
@@ -446,9 +392,7 @@
     "zone": "A",
     "lat": 45.5146,
     "lng": -73.6838,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "du-college",
@@ -462,9 +406,7 @@
     "zone": "A",
     "lat": 45.5097,
     "lng": -73.6732,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "de-la-savane",
@@ -478,9 +420,7 @@
     "zone": "A",
     "lat": 45.5003,
     "lng": -73.6622,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "namur",
@@ -494,9 +434,7 @@
     "zone": "A",
     "lat": 45.4948,
     "lng": -73.653,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "plamondon",
@@ -510,9 +448,7 @@
     "zone": "A",
     "lat": 45.4946,
     "lng": -73.638,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "cote-sainte-catherine",
@@ -526,9 +462,7 @@
     "zone": "A",
     "lat": 45.4923,
     "lng": -73.6328,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "snowdon",
@@ -543,9 +477,7 @@
     "zone": "A",
     "lat": 45.4853,
     "lng": -73.6277,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "villa-maria",
@@ -559,9 +491,7 @@
     "zone": "A",
     "lat": 45.48,
     "lng": -73.6195,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "vendome",
@@ -575,9 +505,7 @@
     "zone": "A",
     "lat": 45.4738,
     "lng": -73.6042,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "place-saint-henri",
@@ -591,9 +519,7 @@
     "zone": "A",
     "lat": 45.477,
     "lng": -73.5868,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "georges-vanier",
@@ -607,9 +533,7 @@
     "zone": "A",
     "lat": 45.4887,
     "lng": -73.5716,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "lucien-l-allier",
@@ -623,9 +547,7 @@
     "zone": "A",
     "lat": 45.4943,
     "lng": -73.5713,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "bonaventure",
@@ -639,9 +561,7 @@
     "zone": "A",
     "lat": 45.4981,
     "lng": -73.5674,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "square-victoria-oaci",
@@ -655,9 +575,7 @@
     "zone": "A",
     "lat": 45.5019,
     "lng": -73.5627,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "place-d-armes",
@@ -671,9 +589,7 @@
     "zone": "A",
     "lat": 45.5061,
     "lng": -73.5596,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "champ-de-mars",
@@ -687,9 +603,7 @@
     "zone": "A",
     "lat": 45.5102,
     "lng": -73.5567,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "sherbrooke",
@@ -703,9 +617,7 @@
     "zone": "A",
     "lat": 45.5188,
     "lng": -73.5686,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "mont-royal",
@@ -719,9 +631,7 @@
     "zone": "A",
     "lat": 45.5244,
     "lng": -73.5818,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "laurier",
@@ -735,9 +645,7 @@
     "zone": "A",
     "lat": 45.527,
     "lng": -73.5863,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "rosemont",
@@ -751,9 +659,7 @@
     "zone": "A",
     "lat": 45.5317,
     "lng": -73.5971,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "beaubien",
@@ -767,9 +673,7 @@
     "zone": "A",
     "lat": 45.5361,
     "lng": -73.6042,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "jean-talon",
@@ -784,9 +688,7 @@
     "zone": "A",
     "lat": 45.5393,
     "lng": -73.6134,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "jarry",
@@ -800,9 +702,7 @@
     "zone": "A",
     "lat": 45.5435,
     "lng": -73.6288,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "cremazie",
@@ -816,9 +716,7 @@
     "zone": "A",
     "lat": 45.5464,
     "lng": -73.6372,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "sauve",
@@ -832,9 +730,7 @@
     "zone": "A",
     "lat": 45.5508,
     "lng": -73.6462,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "henri-bourassa",
@@ -848,9 +744,7 @@
     "zone": "A",
     "lat": 45.5569,
     "lng": -73.6528,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "cartier",
@@ -864,9 +758,7 @@
     "zone": "B",
     "lat": 45.5597,
     "lng": -73.681,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "de-la-concorde",
@@ -880,9 +772,7 @@
     "zone": "B",
     "lat": 45.5608,
     "lng": -73.7066,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "montmorency",
@@ -896,9 +786,7 @@
     "zone": "B",
     "lat": 45.5582,
     "lng": -73.7214,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "cote-des-neiges",
@@ -912,9 +800,7 @@
     "zone": "A",
     "lat": 45.4963,
     "lng": -73.6328,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "universite-de-montreal",
@@ -928,9 +814,7 @@
     "zone": "A",
     "lat": 45.5035,
     "lng": -73.6243,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "edouard-montpetit",
@@ -944,9 +828,7 @@
     "zone": "A",
     "lat": 45.5096,
     "lng": -73.6133,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "outremont",
@@ -960,9 +842,7 @@
     "zone": "A",
     "lat": 45.52,
     "lng": -73.6147,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "acadie",
@@ -976,9 +856,7 @@
     "zone": "A",
     "lat": 45.5232,
     "lng": -73.6234,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "parc",
@@ -992,9 +870,7 @@
     "zone": "A",
     "lat": 45.5305,
     "lng": -73.6246,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "de-castelnau",
@@ -1008,9 +884,7 @@
     "zone": "A",
     "lat": 45.535,
     "lng": -73.6201,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "fabre",
@@ -1024,9 +898,7 @@
     "zone": "A",
     "lat": 45.5447,
     "lng": -73.6104,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "d-iberville",
@@ -1040,9 +912,7 @@
     "zone": "A",
     "lat": 45.5499,
     "lng": -73.602,
-    "accessible": false,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": false
   },
   {
     "id": "saint-michel",
@@ -1056,9 +926,7 @@
     "zone": "A",
     "lat": 45.5595,
     "lng": -73.5992,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "jean-drapeau",
@@ -1072,9 +940,7 @@
     "zone": "A",
     "lat": 45.5112,
     "lng": -73.5334,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "longueuil-universite-de-sherbrooke",
@@ -1088,9 +954,7 @@
     "zone": "B",
     "lat": 45.5254,
     "lng": -73.522,
-    "accessible": true,
-    "firstTrain": "05:30",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "gare-centrale-rem",
@@ -1104,9 +968,7 @@
     "zone": "A",
     "lat": 45.5,
     "lng": -73.567,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "ile-des-soeurs",
@@ -1120,9 +982,7 @@
     "zone": "A",
     "lat": 45.4703,
     "lng": -73.5389,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "panama",
@@ -1136,9 +996,7 @@
     "zone": "B",
     "lat": 45.465,
     "lng": -73.4706,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "du-quartier",
@@ -1152,9 +1010,7 @@
     "zone": "B",
     "lat": 45.4469,
     "lng": -73.4335,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "brossard",
@@ -1168,9 +1024,7 @@
     "zone": "B",
     "lat": 45.4381,
     "lng": -73.4306,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "bois-franc",
@@ -1184,9 +1038,7 @@
     "zone": "A",
     "lat": 45.522,
     "lng": -73.7125,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "du-ruisseau",
@@ -1200,9 +1052,7 @@
     "zone": "A",
     "lat": 45.5289,
     "lng": -73.6902,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "montpellier",
@@ -1216,9 +1066,7 @@
     "zone": "A",
     "lat": 45.5249,
     "lng": -73.6727,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "sunnybrooke",
@@ -1232,9 +1080,7 @@
     "zone": "A",
     "lat": 45.5039,
     "lng": -73.7864,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "marie-curie",
@@ -1249,9 +1095,7 @@
     "zone": "A",
     "lat": 45.4712,
     "lng": -73.8141,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "yul-aeroport-de-montreal",
@@ -1266,9 +1110,7 @@
     "zone": "A",
     "lat": 45.4576,
     "lng": -73.7497,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "des-sources",
@@ -1282,9 +1124,7 @@
     "zone": "A",
     "lat": 45.4771,
     "lng": -73.7911,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "fairview-pointe-claire",
@@ -1298,9 +1138,7 @@
     "zone": "A",
     "lat": 45.4599,
     "lng": -73.8353,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "kirkland",
@@ -1314,9 +1152,7 @@
     "zone": "A",
     "lat": 45.4403,
     "lng": -73.8856,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "anse-a-l-orme",
@@ -1330,9 +1166,7 @@
     "zone": "A",
     "lat": 45.4316,
     "lng": -73.9099,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "lucien-l-allier-exo",
@@ -1348,9 +1182,7 @@
     "zone": "A",
     "lat": 45.4948,
     "lng": -73.571,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "vendome-exo",
@@ -1366,9 +1198,7 @@
     "zone": "A",
     "lat": 45.4735,
     "lng": -73.6038,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "montreal-ouest",
@@ -1384,9 +1214,7 @@
     "zone": "A",
     "lat": 45.4533,
     "lng": -73.6491,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "lachine",
@@ -1400,9 +1228,7 @@
     "zone": "A",
     "lat": 45.4379,
     "lng": -73.6843,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "dorval",
@@ -1416,9 +1242,7 @@
     "zone": "A",
     "lat": 45.4444,
     "lng": -73.741,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "pine-beach",
@@ -1432,9 +1256,7 @@
     "zone": "A",
     "lat": 45.436,
     "lng": -73.764,
-    "accessible": false,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": false
   },
   {
     "id": "valois",
@@ -1448,9 +1270,7 @@
     "zone": "A",
     "lat": 45.441,
     "lng": -73.785,
-    "accessible": false,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": false
   },
   {
     "id": "pointe-claire-exo",
@@ -1464,9 +1284,7 @@
     "zone": "A",
     "lat": 45.4499,
     "lng": -73.815,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "cedar-park-exo",
@@ -1480,9 +1298,7 @@
     "zone": "A",
     "lat": 45.4475,
     "lng": -73.854,
-    "accessible": false,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": false
   },
   {
     "id": "beaconsfield",
@@ -1496,9 +1312,7 @@
     "zone": "A",
     "lat": 45.4413,
     "lng": -73.87,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "beaurepaire",
@@ -1512,9 +1326,7 @@
     "zone": "A",
     "lat": 45.437,
     "lng": -73.8984,
-    "accessible": false,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": false
   },
   {
     "id": "baie-d-urfe",
@@ -1528,9 +1340,7 @@
     "zone": "A",
     "lat": 45.4126,
     "lng": -73.9198,
-    "accessible": false,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": false
   },
   {
     "id": "sainte-anne-de-bellevue-exo",
@@ -1544,9 +1354,7 @@
     "zone": "A",
     "lat": 45.406,
     "lng": -73.953,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "ile-perrot",
@@ -1560,9 +1368,7 @@
     "zone": "C",
     "lat": 45.3886,
     "lng": -73.9541,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "terrasse-vaudreuil",
@@ -1576,9 +1382,7 @@
     "zone": "C",
     "lat": 45.3964,
     "lng": -74.0334,
-    "accessible": false,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": false
   },
   {
     "id": "dorion",
@@ -1592,9 +1396,7 @@
     "zone": "C",
     "lat": 45.4466,
     "lng": -74.0551,
-    "accessible": false,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": false
   },
   {
     "id": "vaudreuil",
@@ -1608,9 +1410,7 @@
     "zone": "C",
     "lat": 45.4016,
     "lng": -74.0312,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "hudson",
@@ -1624,9 +1424,7 @@
     "zone": "D",
     "lat": 45.4485,
     "lng": -74.144,
-    "accessible": false,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": false
   },
   {
     "id": "gare-centrale-exo",
@@ -1640,9 +1438,7 @@
     "zone": "A",
     "lat": 45.4985,
     "lng": -73.5668,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "parc-exo",
@@ -1656,9 +1452,7 @@
     "zone": "A",
     "lat": 45.531,
     "lng": -73.625,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "chabanel",
@@ -1672,9 +1466,7 @@
     "zone": "A",
     "lat": 45.538,
     "lng": -73.65,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "sainte-rose",
@@ -1688,9 +1480,7 @@
     "zone": "B",
     "lat": 45.5998,
     "lng": -73.782,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "rosemere",
@@ -1704,9 +1494,7 @@
     "zone": "C",
     "lat": 45.6227,
     "lng": -73.7835,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "sainte-therese",
@@ -1720,9 +1508,7 @@
     "zone": "C",
     "lat": 45.6384,
     "lng": -73.8374,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "blainville",
@@ -1736,9 +1522,7 @@
     "zone": "C",
     "lat": 45.6636,
     "lng": -73.8835,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "saint-jerome",
@@ -1752,9 +1536,7 @@
     "zone": "D",
     "lat": 45.7803,
     "lng": -74.0046,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "saint-lambert",
@@ -1768,9 +1550,7 @@
     "zone": "B",
     "lat": 45.4997,
     "lng": -73.5039,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "saint-hubert",
@@ -1784,9 +1564,7 @@
     "zone": "B",
     "lat": 45.5155,
     "lng": -73.4363,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "saint-bruno",
@@ -1800,9 +1578,7 @@
     "zone": "B",
     "lat": 45.5357,
     "lng": -73.3622,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "saint-basile-le-grand",
@@ -1816,9 +1592,7 @@
     "zone": "C",
     "lat": 45.5366,
     "lng": -73.3114,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "mcmasterville",
@@ -1832,9 +1606,7 @@
     "zone": "C",
     "lat": 45.5505,
     "lng": -73.2394,
-    "accessible": false,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": false
   },
   {
     "id": "mont-saint-hilaire",
@@ -1848,9 +1620,7 @@
     "zone": "C",
     "lat": 45.5588,
     "lng": -73.1843,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "lasalle-exo",
@@ -1864,9 +1634,7 @@
     "zone": "A",
     "lat": 45.428,
     "lng": -73.6262,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "saint-constant",
@@ -1880,9 +1648,7 @@
     "zone": "B",
     "lat": 45.3712,
     "lng": -73.5662,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "sainte-catherine",
@@ -1896,9 +1662,7 @@
     "zone": "B",
     "lat": 45.3912,
     "lng": -73.5805,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "candiac",
@@ -1912,9 +1676,7 @@
     "zone": "B",
     "lat": 45.382,
     "lng": -73.5228,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "anjou",
@@ -1928,9 +1690,7 @@
     "zone": "A",
     "lat": 45.5998,
     "lng": -73.5584,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "pointe-aux-trembles",
@@ -1944,9 +1704,7 @@
     "zone": "A",
     "lat": 45.6434,
     "lng": -73.5062,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "repentigny",
@@ -1960,9 +1718,7 @@
     "zone": "C",
     "lat": 45.7456,
     "lng": -73.4601,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "mascouche",
@@ -1976,9 +1732,7 @@
     "zone": "C",
     "lat": 45.7417,
     "lng": -73.6013,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "vimont",
@@ -1992,9 +1746,7 @@
     "zone": "B",
     "lat": 45.5789,
     "lng": -73.735,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "mirabel",
@@ -2008,9 +1760,7 @@
     "zone": "C",
     "lat": 45.6983,
     "lng": -73.9167,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "du-canal-exo",
@@ -2024,9 +1774,7 @@
     "zone": "A",
     "lat": 45.4379,
     "lng": -73.67,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "delson",
@@ -2040,9 +1788,7 @@
     "zone": "C",
     "lat": 45.3675,
     "lng": -73.551,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "cote-de-liesse-exo",
@@ -2056,9 +1802,7 @@
     "zone": "A",
     "lat": 45.5,
     "lng": -73.685,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "saint-michel-mtl-nord",
@@ -2072,9 +1816,7 @@
     "zone": "A",
     "lat": 45.565,
     "lng": -73.61,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "saint-leonard-mtl-nord",
@@ -2088,9 +1830,7 @@
     "zone": "A",
     "lat": 45.578,
     "lng": -73.59,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "riviere-des-prairies",
@@ -2104,9 +1844,7 @@
     "zone": "A",
     "lat": 45.62,
     "lng": -73.54,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "terrebonne",
@@ -2120,9 +1858,7 @@
     "zone": "C",
     "lat": 45.71,
     "lng": -73.63,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "mcgill-rem",
@@ -2136,9 +1872,7 @@
     "zone": "A",
     "lat": 45.5025,
     "lng": -73.5721,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "edouard-montpetit-rem",
@@ -2152,9 +1886,7 @@
     "zone": "A",
     "lat": 45.51,
     "lng": -73.6122,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "canora",
@@ -2168,9 +1900,7 @@
     "zone": "A",
     "lat": 45.514,
     "lng": -73.6346,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "ville-de-mont-royal",
@@ -2184,9 +1914,7 @@
     "zone": "A",
     "lat": 45.5165,
     "lng": -73.6435,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "cote-de-liesse-rem",
@@ -2200,9 +1928,7 @@
     "zone": "A",
     "lat": 45.5218,
     "lng": -73.6619,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "pierrefonds-roxboro",
@@ -2216,9 +1942,7 @@
     "zone": "A",
     "lat": 45.5097,
     "lng": -73.8119,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "ile-bigras-rem",
@@ -2232,9 +1956,7 @@
     "zone": "B",
     "lat": 45.5198,
     "lng": -73.8528,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "sainte-dorothee-rem",
@@ -2248,9 +1970,7 @@
     "zone": "B",
     "lat": 45.5235,
     "lng": -73.8622,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "grand-moulin",
@@ -2264,9 +1984,7 @@
     "zone": "C",
     "lat": 45.5371,
     "lng": -73.8876,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "deux-montagnes",
@@ -2280,9 +1998,7 @@
     "zone": "C",
     "lat": 45.5457,
     "lng": -73.9124,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
+    "accessible": true
   },
   {
     "id": "de-la-concorde-exo",
@@ -2296,9 +2012,7 @@
     "zone": "B",
     "lat": 45.5612,
     "lng": -73.707,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   },
   {
     "id": "bois-de-boulogne",
@@ -2312,9 +2026,7 @@
     "zone": "A",
     "lat": 45.534,
     "lng": -73.671,
-    "accessible": false,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": false
   },
   {
     "id": "sauve-exo",
@@ -2328,8 +2040,6 @@
     "zone": "A",
     "lat": 45.551,
     "lng": -73.6465,
-    "accessible": true,
-    "firstTrain": "06:00",
-    "lastTrain": "23:30"
+    "accessible": true
   }
 ]

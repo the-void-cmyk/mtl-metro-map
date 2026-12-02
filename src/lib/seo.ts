@@ -1,6 +1,25 @@
 import type { RouteResult, Station, Line } from './types'
 import { formatPrice } from './fares'
 import { getCTRVariant } from './ctr-variants'
+import { formatServiceTime } from './serviceTime'
+import {
+  getRouteTrainTimes,
+  getStationTrainRows,
+  routeTrainsAnswer,
+  rowHoursValue,
+  rowName,
+  stationHoursSentence,
+} from './trainTimes'
+
+// Weekday first and last departure of the train the route starts on, as a
+// sentence, or '' when there is no schedule for it. Same data as the route
+// page's first and last train card.
+function routeWeekdayHours(route: RouteResult): string {
+  const day = getRouteTrainTimes(route).boarding?.row?.days.weekday
+  if (!day) return ''
+  // English times end in "a.m.", so drop the sentence's own period after one.
+  return `On weekdays the first train leaves at ${formatServiceTime(day.first, 'en', true)} and the last at ${formatServiceTime(day.last, 'en', true)}.`.replace(/([ap]\.m\.)\./g, '$1')
+}
 
 // Generate metadata for a route page
 export function generateRouteMetadata(route: RouteResult, locale: 'en' | 'fr' = 'en') {
@@ -59,12 +78,12 @@ function generateDescription(route: RouteResult, variant: string): string {
 
   switch (variant) {
     case 'A':
-      return `Get from ${from} to ${to} in ${time} minutes. ${stops} stops, ${transfers} transfer(s), ${distance} km. Fare: ${fare}. First train ${route.firstTrain}, last train ${route.lastTrain}. Montreal Metro route guide.`
+      return `Get from ${from} to ${to} in ${time} minutes. ${stops} stops, ${transfers} transfer(s), ${distance} km. Fare: ${fare}. ${routeWeekdayHours(route)} Montreal Metro route guide.`.replace(/ {2,}/g, ' ')
     case 'B':
       return `Plan your Montreal Metro trip from ${from} to ${to}. ${time}-minute ride (${distance} km) via ${lineNames}. See schedule, distance, fare (${fare}), and step-by-step directions.`
     case 'C':
     default:
-      return `${from} to ${to} metro route: ${time} min, ${distance} km, ${fare}. ${stops} stops, ${transfers} transfer(s). Includes distance, first/last train times, fare info, and step-by-step directions.`
+      return `${from} to ${to} metro route: ${time} min, ${distance} km, ${fare}. ${stops} stops, ${transfers} transfer(s). Includes distance, ${routeWeekdayHours(route) ? 'first/last train times, ' : ''}fare info, and step-by-step directions.`
   }
 }
 
@@ -102,14 +121,14 @@ export function generateStationMetadata(station: Station, lines: Line[], locale:
     const stationName = station.nameFr || station.name
     return {
       title: `Station ${stationName} (STM) Métro Montréal : ${lineNames}, Horaires`,
-      description: `Station ${stationName}, ${lineNames}. Zone ${station.zone}. Premier train ${station.firstTrain}, dernier train ${station.lastTrain}. Trouvez vos trajets, horaires et destinations populaires.`,
+      description: `Station ${stationName}, ${lineNames}. Zone ${station.zone}. ${stationHoursSentence(getStationTrainRows(station.id), 'fr') ?? ''} Trouvez vos trajets, horaires et destinations populaires.`.replace(/ {2,}/g, ' '),
       canonical: `/station/${station.slug}`,
     }
   }
   const lineNames = lines.map(l => l.name).join(', ')
   return {
     title: `STM ${station.name} Station, Montreal Metro: ${lineNames}, Map & Schedule`,
-    description: `${station.name} station info: ${lineNames}. Zone ${station.zone}. First train ${station.firstTrain}, last train ${station.lastTrain}. Find routes, schedules, and popular destinations.`,
+    description: `${station.name} station info: ${lineNames}. Zone ${station.zone}. ${stationHoursSentence(getStationTrainRows(station.id), 'en') ?? ''} Find routes, schedules, and popular destinations.`.replace(/ {2,}/g, ' '),
     canonical: `/station/${station.slug}`,
   }
 }
@@ -217,18 +236,13 @@ export function generateStationSchema(station: Station, lines: Line[], locale: '
               value: station.opens,
             },
           ]
-        : [
-            {
-              '@type': 'PropertyValue',
-              name: locale === 'fr' ? 'Premier train' : 'First train',
-              value: station.firstTrain,
-            },
-            {
-              '@type': 'PropertyValue',
-              name: locale === 'fr' ? 'Dernier train' : 'Last train',
-              value: station.lastTrain,
-            },
-          ]),
+        : // First and last train per line and direction, from the same
+          // generated schedule data as the station page.
+          getStationTrainRows(station.id).map((row) => ({
+            '@type': 'PropertyValue',
+            name: rowName(row, locale),
+            value: rowHoursValue(row, locale),
+          }))),
     ],
   }
 }
@@ -302,11 +316,15 @@ export function generateFAQSchema(route: RouteResult) {
         ? `No transfers are needed. This is a direct route on the ${route.segments[0]?.line.name}.`
         : `${route.transfers.length} transfer(s) needed: ${route.transfers.map(t => `at ${t.stationName} (${t.fromLine} to ${t.toLine})`).join(', ')}.`,
     },
-    {
-      question: `What is the first and last train from ${route.from.name}?`,
-      answer: `The first train departs at ${route.firstTrain} and the last train departs at ${route.lastTrain}.`,
-    },
   ]
+  // Only when there is a schedule for the train the trip starts on.
+  const trainsAnswer = routeTrainsAnswer(getRouteTrainTimes(route), 'en')
+  if (trainsAnswer) {
+    faqs.push({
+      question: `What is the first and last train from ${route.from.name}?`,
+      answer: trainsAnswer,
+    })
+  }
 
   return {
     '@context': 'https://schema.org',

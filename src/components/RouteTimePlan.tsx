@@ -3,12 +3,18 @@
 import { useSearchParams } from "next/navigation"
 import { getTranslations } from "@/lib/i18n"
 import type { Locale } from "@/lib/i18n"
+import { isOutsideService, montrealWeekday } from "@/lib/serviceTime"
+import type { ServiceDays } from "@/lib/serviceTime"
 
 interface RouteTimePlanProps {
   locale: Locale
   totalTime: number
-  firstTrain: string
-  lastTrain: string
+  /**
+   * First and last departure, per day type, of the train the trip starts on,
+   * in its direction of travel. null when there is no schedule for it, in
+   * which case no service-hours warning is shown.
+   */
+  service: ServiceDays | null
   variant: "banner" | "details"
 }
 
@@ -36,25 +42,19 @@ function formatTime12h(timeStr: string): string {
   return `${h12}:${String(m).padStart(2, "0")} ${period}`
 }
 
-function parseTimeParam(value: string): string {
-  // Strip "tomorrow-" prefix if present, we only need the HH:MM
-  return value.replace("tomorrow-", "")
+function parseTimeParam(value: string): { time: string; tomorrow: boolean } {
+  // "tomorrow-07:30" or "07:30", from the trip planner's time picker.
+  return { time: value.replace("tomorrow-", ""), tomorrow: value.startsWith("tomorrow-") }
 }
 
-function isOutsideServiceHours(time: string, firstTrain: string, lastTrain: string): boolean {
-  const [th, tm] = time.split(":").map(Number)
-  const [fh, fm] = firstTrain.split(":").map(Number)
-  const [lh, lm] = lastTrain.split(":").map(Number)
-  const tMin = th * 60 + tm
-  const fMin = fh * 60 + fm
-  const lMin = lh * 60 + lm
-
-  // Handle overnight service (e.g., first 05:30, last 01:00)
-  if (lMin < fMin) {
-    // Service wraps past midnight: valid from firstTrain to midnight and midnight to lastTrain
-    return tMin > lMin && tMin < fMin
-  }
-  return tMin < fMin || tMin > lMin
+/**
+ * Whether the departure falls outside the hours of the train the trip starts
+ * on, on the right day: today or tomorrow in Montreal, and before 4:00 the
+ * night end of the previous day's service (00:30 on a Sunday is Saturday's).
+ */
+function isOutsideServiceHours(time: string, tomorrow: boolean, service: ServiceDays | null): boolean {
+  if (!service) return false
+  return isOutsideService(time, montrealWeekday(new Date(), tomorrow ? 1 : 0), service)
 }
 
 /**
@@ -66,7 +66,7 @@ function isOutsideServiceHours(time: string, firstTrain: string, lastTrain: stri
  * function render at 0% cache. Only visitors arriving from the trip planner
  * carry these params, so client rendering them costs nothing in practice.
  */
-export default function RouteTimePlan({ locale, totalTime, firstTrain, lastTrain, variant }: RouteTimePlanProps) {
+export default function RouteTimePlan({ locale, totalTime, service, variant }: RouteTimePlanProps) {
   const searchParams = useSearchParams()
   const t = getTranslations(locale)
 
@@ -78,13 +78,18 @@ export default function RouteTimePlan({ locale, totalTime, firstTrain, lastTrain
   let serviceWarning = false
 
   if (departParam) {
-    departTime = parseTimeParam(departParam)
+    const { time, tomorrow } = parseTimeParam(departParam)
+    departTime = time
     arriveTime = addMinutes(departTime, totalTime)
-    serviceWarning = isOutsideServiceHours(departTime, firstTrain, lastTrain)
+    serviceWarning = isOutsideServiceHours(departTime, tomorrow, service)
   } else if (arriveParam) {
-    arriveTime = parseTimeParam(arriveParam)
+    const { time, tomorrow } = parseTimeParam(arriveParam)
+    arriveTime = time
     departTime = subtractMinutes(arriveTime, totalTime)
-    serviceWarning = isOutsideServiceHours(departTime, firstTrain, lastTrain)
+    // An arrival shortly after midnight can mean leaving the evening before.
+    const leavesDayBefore = departTime > arriveTime
+    const dayOffset = (tomorrow ? 1 : 0) - (leavesDayBefore ? 1 : 0)
+    serviceWarning = !!service && isOutsideService(departTime, montrealWeekday(new Date(), dayOffset), service)
   }
 
   if (!departTime || !arriveTime) return null

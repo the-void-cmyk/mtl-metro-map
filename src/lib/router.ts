@@ -92,8 +92,6 @@ function buildRouteResult(
     transfers,
     segments,
     fare,
-    firstTrain: from.firstTrain,
-    lastTrain: from.lastTrain,
     distance: Math.round(distance * 10) / 10,
     path: pathStations,
     label,

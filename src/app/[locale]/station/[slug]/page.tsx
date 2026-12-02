@@ -10,6 +10,7 @@ import SchemaMarkup from "@/components/SchemaMarkup"
 import SearchBar from "@/components/SearchBar"
 import PopularRoutes from "@/components/PopularRoutes"
 import AffiliateLink from "@/components/AffiliateLink"
+import { StationTrainTimes } from "@/components/TrainTimes"
 import type { Station, Landmark } from "@/lib/types"
 import stations from "../../../../../data/stations.json"
 import stationGuidesData from "../../../../../data/station-guides.json"
@@ -179,22 +180,11 @@ export default async function StationPage({ params }: StationPageProps) {
                   <dt className="text-[var(--text-muted)] text-[12px] uppercase tracking-wider font-medium">{t.fareZone}</dt>
                   <dd className="font-medium mt-0.5">Zone {station.zone}</dd>
                 </div>
-                {station.opens ? (
+                {station.opens && (
                   <div className="col-span-2">
                     <dt className="text-[var(--text-muted)] text-[12px] uppercase tracking-wider font-medium">{locale === 'fr' ? 'Ouverture prévue' : 'Expected opening'}</dt>
                     <dd className="font-heading font-medium mt-0.5 tabular-nums">{station.opens}</dd>
                   </div>
-                ) : (
-                  <>
-                    <div>
-                      <dt className="text-[var(--text-muted)] text-[12px] uppercase tracking-wider font-medium">{t.firstTrain}</dt>
-                      <dd className="font-heading font-medium mt-0.5 tabular-nums">{station.firstTrain}</dd>
-                    </div>
-                    <div>
-                      <dt className="text-[var(--text-muted)] text-[12px] uppercase tracking-wider font-medium">{t.lastTrain}</dt>
-                      <dd className="font-heading font-medium mt-0.5 tabular-nums">{station.lastTrain}</dd>
-                    </div>
-                  </>
                 )}
                 <div>
                   <dt className="text-[var(--text-muted)] text-[12px] uppercase tracking-wider font-medium">{t.accessible}</dt>
@@ -229,6 +219,8 @@ export default async function StationPage({ params }: StationPageProps) {
               </dl>
             </div>
           </div>
+
+          {!station.opens && <StationTrainTimes station={station} locale={locale as Locale} />}
 
           {guide && (
             <div className="info-card">

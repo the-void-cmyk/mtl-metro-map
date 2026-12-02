@@ -2,6 +2,7 @@ import type { RouteResult } from "@/lib/types"
 import type { Locale } from "@/lib/i18n"
 import { getTranslations } from "@/lib/i18n"
 import { formatPrice } from "@/lib/fares"
+import { getRouteTrainTimes, routeTrainsAnswer } from "@/lib/trainTimes"
 
 interface FAQProps {
   route: RouteResult
@@ -30,11 +31,11 @@ export default function FAQ({ route, locale = 'en' }: FAQProps) {
         ? t.faqTransfersNone(route.segments[0]?.line.name)
         : t.faqTransfersAnswer(route.transfers.length, route.transfers.map((tr) => tr.stationName).join(", ")),
     },
-    {
-      q: t.faqTrains,
-      a: t.faqTrainsAnswer(route.firstTrain, route.lastTrain),
-    },
   ]
+  // First and last train of the train the trip starts on, from the operators'
+  // schedule data. Left out when there is no schedule for it.
+  const trainsAnswer = routeTrainsAnswer(getRouteTrainTimes(route), locale)
+  if (trainsAnswer) faqs.push({ q: t.faqTrains, a: trainsAnswer })
 
   return (
     <div>

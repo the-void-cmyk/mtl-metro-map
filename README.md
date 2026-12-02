@@ -20,6 +20,16 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## First and last train times
+
+Station and route pages read first and last train times from `data/train-times.json`, which is generated from the STM, REM and exo schedule feeds (GTFS). Do not edit it by hand. When an operator publishes a new feed, download the three archives (the script's header lists where), then run this from the repository root:
+
+```bash
+python3 -I scripts/extract-train-times.py --stm /path/to/GTFS_STM.zip --exo /path/to/exo-trains/google_transit.zip --rem /path/to/rem/gtfs.zip
+```
+
+The script picks an ordinary week inside the feeds' validity, checks it against a second week, rewrites the data file and prints a comparison with the times published on the operators' own pages.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

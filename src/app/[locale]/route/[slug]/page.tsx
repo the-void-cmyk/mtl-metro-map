@@ -17,6 +17,8 @@ import ViewTracker from "@/components/ViewTracker"
 import PopularRoutes from "@/components/PopularRoutes"
 import RouteTimePlan from "@/components/RouteTimePlan"
 import ShareButton from "@/components/ShareButton"
+import { RouteTrainTimesCard } from "@/components/TrainTimes"
+import { getRouteTrainTimes, toServiceDays } from "@/lib/trainTimes"
 import stations from "../../../../../data/stations.json"
 import type { Station } from "@/lib/types"
 
@@ -306,6 +308,12 @@ export default async function RoutePage({ params }: RoutePageProps) {
   const baseUrl = "https://mtlmetromap.com"
   const altLocale = locale === 'en' ? 'fr' : 'en'
 
+  // First and last train of the train the trip starts on, in its direction of
+  // travel, plus the connecting trains. The card, the FAQ, the JSON-LD and the
+  // service-hours warning all read this same data.
+  const trainTimes = getRouteTrainTimes(route)
+  const service = trainTimes.boarding?.row ? toServiceDays(trainTimes.boarding.row) : null
+
   const schemas = [
     generateRouteSchema(route),
     generateFAQSchema(route),
@@ -358,8 +366,7 @@ export default async function RoutePage({ params }: RoutePageProps) {
             <RouteTimePlan
               locale={locale as Locale}
               totalTime={route.totalTime}
-              firstTrain={route.firstTrain}
-              lastTrain={route.lastTrain}
+              service={service}
               variant="banner"
             />
           </Suspense>
@@ -368,6 +375,8 @@ export default async function RoutePage({ params }: RoutePageProps) {
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-6">
           <div className="space-y-6">
             <RouteComparisonTabs comparison={comparison ?? { primary: route, alternatives: [] }} locale={locale as Locale} />
+
+            <RouteTrainTimesCard times={trainTimes} locale={locale as Locale} />
 
             <FAQ route={route} locale={locale as Locale} />
           </div>
@@ -400,21 +409,11 @@ export default async function RoutePage({ params }: RoutePageProps) {
                     <dt className="text-[var(--text-muted)]">{t.ticketValid}</dt>
                     <dd className="font-medium">{route.fare.validityMinutes} min</dd>
                   </div>
-                  <div className="h-px bg-[var(--border)]" />
-                  <div className="flex justify-between items-center">
-                    <dt className="text-[var(--text-muted)]">{t.firstTrain}</dt>
-                    <dd className="font-medium font-heading tabular-nums">{route.firstTrain}</dd>
-                  </div>
-                  <div className="flex justify-between items-center">
-                    <dt className="text-[var(--text-muted)]">{t.lastTrain}</dt>
-                    <dd className="font-medium font-heading tabular-nums">{route.lastTrain}</dd>
-                  </div>
                   <Suspense fallback={null}>
                     <RouteTimePlan
                       locale={locale as Locale}
                       totalTime={route.totalTime}
-                      firstTrain={route.firstTrain}
-                      lastTrain={route.lastTrain}
+                      service={service}
                       variant="details"
                     />
                   </Suspense>
