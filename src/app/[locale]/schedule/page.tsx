@@ -105,7 +105,10 @@ const REM_DEPARTURES: Departure[] = [
   { from: "Brossard", to: "Deux-Montagnes", first: { weekday: "05:37", saturday: "05:30", sunday: "05:30" }, last: { weekday: "00:51", saturday: "01:21", sunday: "00:51" } },
   { from: "Brossard", to: "Anse-à-l'Orme", first: { weekday: "05:30", saturday: "05:37", sunday: "05:37" }, last: { weekday: "00:36", saturday: "01:06", sunday: "00:36" } },
   { from: "Deux-Montagnes", to: "Brossard", first: everyDay("05:30"), last: { weekday: "00:32", saturday: "00:58", sunday: "00:28" } },
-  { from: "Anse-à-l'Orme", to: "Brossard", first: { weekday: "05:36", saturday: "05:37", sunday: "05:37" }, last: { weekday: "00:34", saturday: "01:06", sunday: "00:36" } },
+  // rem.info's hours summary says 5:37, 1:06 and 0:36 on weekends, but REM's
+  // own Anse-à-l'Orme station page and its GTFS feed both give 5:36, 1:03 and
+  // 0:33 (re-read 2026-12-02). The station pages use the feed, so this row does too.
+  { from: "Anse-à-l'Orme", to: "Brossard", first: everyDay("05:36"), last: { weekday: "00:34", saturday: "01:03", sunday: "00:33" } },
 ]
 
 // Planned frequency, in seconds, from the same rem.info page.
