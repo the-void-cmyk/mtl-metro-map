@@ -27,6 +27,10 @@ export interface Line {
   textColor: string // text color for contrast
   network: 'metro' | 'rem' | 'exo'
   stations: string[] // ordered station IDs
+  // For a branched line (the REM): a station listed here starts a branch and
+  // is not joined to the station before it in `stations`. The value is the
+  // station the branch leaves from, or null when that is not published yet.
+  branchStarts?: Record<string, string | null>
 }
 
 export interface Connection {

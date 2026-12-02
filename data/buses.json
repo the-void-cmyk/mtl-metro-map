@@ -1000,14 +1000,6 @@
   ],
   "metroConnections": [
    {
-    "slug": "du-ruisseau",
-    "name": "Du Ruisseau",
-    "lineIds": [
-     "rem-a"
-    ],
-    "network": "rem"
-   },
-   {
     "slug": "cote-vertu",
     "name": "Cote-Vertu",
     "lineIds": [
@@ -3951,8 +3943,8 @@
   ],
   "metroConnections": [
    {
-    "slug": "pointe-claire",
-    "name": "Pointe-Claire",
+    "slug": "fairview-pointe-claire",
+    "name": "Fairview-Pointe-Claire",
     "lineIds": [
      "rem-a"
     ],
@@ -4037,8 +4029,8 @@
   ],
   "metroConnections": [
    {
-    "slug": "pointe-claire",
-    "name": "Pointe-Claire",
+    "slug": "fairview-pointe-claire",
+    "name": "Fairview-Pointe-Claire",
     "lineIds": [
      "rem-a"
     ],
@@ -4053,40 +4045,8 @@
     "network": "rem"
    },
    {
-    "slug": "a-40",
-    "name": "A-40",
-    "lineIds": [
-     "rem-a"
-    ],
-    "network": "rem"
-   },
-   {
-    "slug": "sunnybrooke",
-    "name": "Sunnybrooke",
-    "lineIds": [
-     "rem-a"
-    ],
-    "network": "rem"
-   },
-   {
-    "slug": "montpellier",
-    "name": "Montpellier",
-    "lineIds": [
-     "rem-a"
-    ],
-    "network": "rem"
-   },
-   {
     "slug": "bois-franc",
     "name": "Bois-Franc",
-    "lineIds": [
-     "rem-a"
-    ],
-    "network": "rem"
-   },
-   {
-    "slug": "du-ruisseau",
-    "name": "Du Ruisseau",
     "lineIds": [
      "rem-a"
     ],
@@ -4479,16 +4439,7 @@
    "Station Henri-Bourassa",
    "Station Henri-Bourassa"
   ],
-  "metroConnections": [
-   {
-    "slug": "montpellier",
-    "name": "Montpellier",
-    "lineIds": [
-     "rem-a"
-    ],
-    "network": "rem"
-   }
-  ],
+  "metroConnections": [],
   "trips": 1189
  },
  {
@@ -5181,14 +5132,6 @@
     "network": "metro"
    },
    {
-    "slug": "du-canal",
-    "name": "Du Canal",
-    "lineIds": [
-     "rem-a"
-    ],
-    "network": "rem"
-   },
-   {
     "slug": "charlevoix",
     "name": "Charlevoix",
     "lineIds": [
@@ -5276,14 +5219,6 @@
      "orange"
     ],
     "network": "metro"
-   },
-   {
-    "slug": "du-canal",
-    "name": "Du Canal",
-    "lineIds": [
-     "rem-a"
-    ],
-    "network": "rem"
    },
    {
     "slug": "georges-vanier",

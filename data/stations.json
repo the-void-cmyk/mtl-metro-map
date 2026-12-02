@@ -1102,24 +1102,8 @@
     ],
     "network": "rem",
     "zone": "A",
-    "lat": 45.4988,
-    "lng": -73.5671,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
-  },
-  {
-    "id": "du-canal",
-    "name": "Du Canal",
-    "nameFr": "Du Canal",
-    "slug": "du-canal",
-    "lineIds": [
-      "rem-a"
-    ],
-    "network": "rem",
-    "zone": "A",
-    "lat": 45.4845,
-    "lng": -73.5713,
+    "lat": 45.5,
+    "lng": -73.567,
     "accessible": true,
     "firstTrain": "05:00",
     "lastTrain": "01:00"
@@ -1134,8 +1118,8 @@
     ],
     "network": "rem",
     "zone": "A",
-    "lat": 45.4672,
-    "lng": -73.5553,
+    "lat": 45.4703,
+    "lng": -73.5389,
     "accessible": true,
     "firstTrain": "05:00",
     "lastTrain": "01:00"
@@ -1150,8 +1134,40 @@
     ],
     "network": "rem",
     "zone": "B",
-    "lat": 45.4589,
-    "lng": -73.5316,
+    "lat": 45.465,
+    "lng": -73.4706,
+    "accessible": true,
+    "firstTrain": "05:00",
+    "lastTrain": "01:00"
+  },
+  {
+    "id": "du-quartier",
+    "name": "Du Quartier",
+    "nameFr": "Du Quartier",
+    "slug": "du-quartier",
+    "lineIds": [
+      "rem-a"
+    ],
+    "network": "rem",
+    "zone": "B",
+    "lat": 45.4469,
+    "lng": -73.4335,
+    "accessible": true,
+    "firstTrain": "05:00",
+    "lastTrain": "01:00"
+  },
+  {
+    "id": "brossard",
+    "name": "Brossard",
+    "nameFr": "Brossard",
+    "slug": "brossard",
+    "lineIds": [
+      "rem-a"
+    ],
+    "network": "rem",
+    "zone": "B",
+    "lat": 45.4381,
+    "lng": -73.4306,
     "accessible": true,
     "firstTrain": "05:00",
     "lastTrain": "01:00"
@@ -1166,8 +1182,8 @@
     ],
     "network": "rem",
     "zone": "A",
-    "lat": 45.5183,
-    "lng": -73.7108,
+    "lat": 45.522,
+    "lng": -73.7125,
     "accessible": true,
     "firstTrain": "05:00",
     "lastTrain": "01:00"
@@ -1182,8 +1198,8 @@
     ],
     "network": "rem",
     "zone": "A",
-    "lat": 45.5172,
-    "lng": -73.6934,
+    "lat": 45.5289,
+    "lng": -73.6902,
     "accessible": true,
     "firstTrain": "05:00",
     "lastTrain": "01:00"
@@ -1198,8 +1214,8 @@
     ],
     "network": "rem",
     "zone": "A",
-    "lat": 45.5091,
-    "lng": -73.7353,
+    "lat": 45.5249,
+    "lng": -73.6727,
     "accessible": true,
     "firstTrain": "05:00",
     "lastTrain": "01:00"
@@ -1214,24 +1230,8 @@
     ],
     "network": "rem",
     "zone": "A",
-    "lat": 45.4943,
-    "lng": -73.7621,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
-  },
-  {
-    "id": "a-40",
-    "name": "A-40",
-    "nameFr": "A-40",
-    "slug": "a-40",
-    "lineIds": [
-      "rem-a"
-    ],
-    "network": "rem",
-    "zone": "A",
-    "lat": 45.4825,
-    "lng": -73.7915,
+    "lat": 45.5039,
+    "lng": -73.7864,
     "accessible": true,
     "firstTrain": "05:00",
     "lastTrain": "01:00"
@@ -1280,40 +1280,40 @@
     ],
     "network": "rem",
     "zone": "A",
-    "lat": 45.4642,
-    "lng": -73.8098,
+    "lat": 45.4771,
+    "lng": -73.7911,
     "accessible": true,
     "firstTrain": "05:00",
     "lastTrain": "01:00"
   },
   {
-    "id": "pointe-claire",
-    "name": "Pointe-Claire",
-    "nameFr": "Pointe-Claire",
-    "slug": "pointe-claire",
+    "id": "fairview-pointe-claire",
+    "name": "Fairview-Pointe-Claire",
+    "nameFr": "Fairview-Pointe-Claire",
+    "slug": "fairview-pointe-claire",
     "lineIds": [
       "rem-a"
     ],
     "network": "rem",
     "zone": "A",
-    "lat": 45.4567,
-    "lng": -73.8347,
+    "lat": 45.4599,
+    "lng": -73.8353,
     "accessible": true,
     "firstTrain": "05:00",
     "lastTrain": "01:00"
   },
   {
-    "id": "cedar-park",
-    "name": "Cedar Park",
-    "nameFr": "Cedar Park",
-    "slug": "cedar-park",
+    "id": "kirkland",
+    "name": "Kirkland",
+    "nameFr": "Kirkland",
+    "slug": "kirkland",
     "lineIds": [
       "rem-a"
     ],
     "network": "rem",
     "zone": "A",
-    "lat": 45.447,
-    "lng": -73.8545,
+    "lat": 45.4403,
+    "lng": -73.8856,
     "accessible": true,
     "firstTrain": "05:00",
     "lastTrain": "01:00"
@@ -1328,24 +1328,8 @@
     ],
     "network": "rem",
     "zone": "A",
-    "lat": 45.437,
-    "lng": -73.9392,
-    "accessible": true,
-    "firstTrain": "05:00",
-    "lastTrain": "01:00"
-  },
-  {
-    "id": "sainte-anne-de-bellevue",
-    "name": "Sainte-Anne-de-Bellevue",
-    "nameFr": "Sainte-Anne-de-Bellevue",
-    "slug": "sainte-anne-de-bellevue",
-    "lineIds": [
-      "rem-a"
-    ],
-    "network": "rem",
-    "zone": "A",
-    "lat": 45.4055,
-    "lng": -73.9543,
+    "lat": 45.4316,
+    "lng": -73.9099,
     "accessible": true,
     "firstTrain": "05:00",
     "lastTrain": "01:00"
@@ -2150,8 +2134,8 @@
     ],
     "network": "rem",
     "zone": "A",
-    "lat": 45.504,
-    "lng": -73.5718,
+    "lat": 45.5025,
+    "lng": -73.5721,
     "accessible": true,
     "firstTrain": "05:00",
     "lastTrain": "01:00"
@@ -2166,8 +2150,8 @@
     ],
     "network": "rem",
     "zone": "A",
-    "lat": 45.5096,
-    "lng": -73.6133,
+    "lat": 45.51,
+    "lng": -73.6122,
     "accessible": true,
     "firstTrain": "05:00",
     "lastTrain": "01:00"
@@ -2182,8 +2166,8 @@
     ],
     "network": "rem",
     "zone": "A",
-    "lat": 45.518,
-    "lng": -73.628,
+    "lat": 45.514,
+    "lng": -73.6346,
     "accessible": true,
     "firstTrain": "05:00",
     "lastTrain": "01:00"
@@ -2198,8 +2182,8 @@
     ],
     "network": "rem",
     "zone": "A",
-    "lat": 45.524,
-    "lng": -73.645,
+    "lat": 45.5165,
+    "lng": -73.6435,
     "accessible": true,
     "firstTrain": "05:00",
     "lastTrain": "01:00"
@@ -2214,8 +2198,8 @@
     ],
     "network": "rem",
     "zone": "A",
-    "lat": 45.5,
-    "lng": -73.685,
+    "lat": 45.5218,
+    "lng": -73.6619,
     "accessible": true,
     "firstTrain": "05:00",
     "lastTrain": "01:00"
@@ -2230,8 +2214,8 @@
     ],
     "network": "rem",
     "zone": "A",
-    "lat": 45.5023,
-    "lng": -73.7992,
+    "lat": 45.5097,
+    "lng": -73.8119,
     "accessible": true,
     "firstTrain": "05:00",
     "lastTrain": "01:00"
@@ -2246,8 +2230,8 @@
     ],
     "network": "rem",
     "zone": "B",
-    "lat": 45.5219,
-    "lng": -73.8109,
+    "lat": 45.5198,
+    "lng": -73.8528,
     "accessible": true,
     "firstTrain": "05:00",
     "lastTrain": "01:00"
@@ -2262,8 +2246,8 @@
     ],
     "network": "rem",
     "zone": "B",
-    "lat": 45.5244,
-    "lng": -73.835,
+    "lat": 45.5235,
+    "lng": -73.8622,
     "accessible": true,
     "firstTrain": "05:00",
     "lastTrain": "01:00"
@@ -2277,9 +2261,9 @@
       "rem-a"
     ],
     "network": "rem",
-    "zone": "B",
-    "lat": 45.54,
-    "lng": -73.86,
+    "zone": "C",
+    "lat": 45.5371,
+    "lng": -73.8876,
     "accessible": true,
     "firstTrain": "05:00",
     "lastTrain": "01:00"
@@ -2293,9 +2277,9 @@
       "rem-a"
     ],
     "network": "rem",
-    "zone": "B",
-    "lat": 45.535,
-    "lng": -73.895,
+    "zone": "C",
+    "lat": 45.5457,
+    "lng": -73.9124,
     "accessible": true,
     "firstTrain": "05:00",
     "lastTrain": "01:00"

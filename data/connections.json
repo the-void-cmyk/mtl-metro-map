@@ -483,50 +483,155 @@
     "type": "rail"
   },
   {
-    "from": "du-canal",
-    "to": "ile-des-soeurs",
+    "from": "brossard",
+    "to": "du-quartier",
     "lineId": "rem-a",
-    "travelTime": 3,
+    "travelTime": 2,
     "type": "rail"
   },
   {
-    "from": "ile-des-soeurs",
+    "from": "du-quartier",
     "to": "panama",
-    "lineId": "rem-a",
-    "travelTime": 3,
-    "type": "rail"
-  },
-  {
-    "from": "bois-franc",
-    "to": "du-ruisseau",
-    "lineId": "rem-a",
-    "travelTime": 3,
-    "type": "rail"
-  },
-  {
-    "from": "du-ruisseau",
-    "to": "montpellier",
     "lineId": "rem-a",
     "travelTime": 4,
     "type": "rail"
   },
   {
+    "from": "panama",
+    "to": "ile-des-soeurs",
+    "lineId": "rem-a",
+    "travelTime": 5,
+    "type": "rail"
+  },
+  {
+    "from": "ile-des-soeurs",
+    "to": "gare-centrale-rem",
+    "lineId": "rem-a",
+    "travelTime": 7,
+    "type": "rail"
+  },
+  {
+    "from": "gare-centrale-rem",
+    "to": "mcgill-rem",
+    "lineId": "rem-a",
+    "travelTime": 2,
+    "type": "rail"
+  },
+  {
+    "from": "mcgill-rem",
+    "to": "edouard-montpetit-rem",
+    "lineId": "rem-a",
+    "travelTime": 4,
+    "type": "rail"
+  },
+  {
+    "from": "edouard-montpetit-rem",
+    "to": "canora",
+    "lineId": "rem-a",
+    "travelTime": 2,
+    "type": "rail"
+  },
+  {
+    "from": "canora",
+    "to": "ville-de-mont-royal",
+    "lineId": "rem-a",
+    "travelTime": 2,
+    "type": "rail"
+  },
+  {
+    "from": "ville-de-mont-royal",
+    "to": "cote-de-liesse-rem",
+    "lineId": "rem-a",
+    "travelTime": 2,
+    "type": "rail"
+  },
+  {
+    "from": "cote-de-liesse-rem",
+    "to": "montpellier",
+    "lineId": "rem-a",
+    "travelTime": 2,
+    "type": "rail"
+  },
+  {
     "from": "montpellier",
+    "to": "du-ruisseau",
+    "lineId": "rem-a",
+    "travelTime": 2,
+    "type": "rail"
+  },
+  {
+    "from": "du-ruisseau",
+    "to": "bois-franc",
+    "lineId": "rem-a",
+    "travelTime": 2,
+    "type": "rail"
+  },
+  {
+    "from": "bois-franc",
     "to": "sunnybrooke",
     "lineId": "rem-a",
-    "travelTime": 3,
+    "travelTime": 5,
     "type": "rail"
   },
   {
     "from": "sunnybrooke",
-    "to": "a-40",
+    "to": "pierrefonds-roxboro",
     "lineId": "rem-a",
     "travelTime": 3,
     "type": "rail"
   },
   {
-    "from": "a-40",
-    "to": "marie-curie",
+    "from": "pierrefonds-roxboro",
+    "to": "ile-bigras-rem",
+    "lineId": "rem-a",
+    "travelTime": 4,
+    "type": "rail"
+  },
+  {
+    "from": "ile-bigras-rem",
+    "to": "sainte-dorothee-rem",
+    "lineId": "rem-a",
+    "travelTime": 2,
+    "type": "rail"
+  },
+  {
+    "from": "sainte-dorothee-rem",
+    "to": "grand-moulin",
+    "lineId": "rem-a",
+    "travelTime": 3,
+    "type": "rail"
+  },
+  {
+    "from": "grand-moulin",
+    "to": "deux-montagnes",
+    "lineId": "rem-a",
+    "travelTime": 2,
+    "type": "rail"
+  },
+  {
+    "from": "bois-franc",
+    "to": "des-sources",
+    "lineId": "rem-a",
+    "travelTime": 9,
+    "type": "rail"
+  },
+  {
+    "from": "des-sources",
+    "to": "fairview-pointe-claire",
+    "lineId": "rem-a",
+    "travelTime": 4,
+    "type": "rail"
+  },
+  {
+    "from": "fairview-pointe-claire",
+    "to": "kirkland",
+    "lineId": "rem-a",
+    "travelTime": 4,
+    "type": "rail"
+  },
+  {
+    "from": "kirkland",
+    "to": "anse-a-l-orme",
     "lineId": "rem-a",
     "travelTime": 3,
     "type": "rail"
@@ -534,41 +639,6 @@
   {
     "from": "marie-curie",
     "to": "yul-aeroport-de-montreal",
-    "lineId": "rem-a",
-    "travelTime": 4,
-    "type": "rail"
-  },
-  {
-    "from": "a-40",
-    "to": "des-sources",
-    "lineId": "rem-a",
-    "travelTime": 3,
-    "type": "rail"
-  },
-  {
-    "from": "des-sources",
-    "to": "pointe-claire",
-    "lineId": "rem-a",
-    "travelTime": 3,
-    "type": "rail"
-  },
-  {
-    "from": "pointe-claire",
-    "to": "cedar-park",
-    "lineId": "rem-a",
-    "travelTime": 3,
-    "type": "rail"
-  },
-  {
-    "from": "cedar-park",
-    "to": "anse-a-l-orme",
-    "lineId": "rem-a",
-    "travelTime": 5,
-    "type": "rail"
-  },
-  {
-    "from": "anse-a-l-orme",
-    "to": "sainte-anne-de-bellevue",
     "lineId": "rem-a",
     "travelTime": 4,
     "type": "rail"
@@ -783,14 +853,6 @@
     "distance": 200
   },
   {
-    "from": "longueuil-universite-de-sherbrooke",
-    "to": "panama",
-    "lineId": "walk-transfer",
-    "travelTime": 10,
-    "type": "walk",
-    "distance": 700
-  },
-  {
     "from": "lucien-l-allier-exo",
     "to": "vendome-exo",
     "lineId": "exo2",
@@ -998,83 +1060,6 @@
     "to": "mascouche",
     "lineId": "exo5",
     "travelTime": 15,
-    "type": "rail"
-  },
-  {
-    "from": "gare-centrale-rem",
-    "to": "mcgill-rem",
-    "lineId": "rem-a",
-    "travelTime": 2,
-    "type": "rail"
-  },
-  {
-    "from": "mcgill-rem",
-    "to": "edouard-montpetit-rem",
-    "lineId": "rem-a",
-    "travelTime": 3,
-    "type": "rail"
-  },
-  {
-    "from": "edouard-montpetit-rem",
-    "to": "canora",
-    "lineId": "rem-a",
-    "travelTime": 2,
-    "type": "rail"
-  },
-  {
-    "from": "canora",
-    "to": "ville-de-mont-royal",
-    "lineId": "rem-a",
-    "travelTime": 2,
-    "type": "rail"
-  },
-  {
-    "from": "ville-de-mont-royal",
-    "to": "cote-de-liesse-rem",
-    "lineId": "rem-a",
-    "travelTime": 3,
-    "type": "rail"
-  },
-  {
-    "from": "cote-de-liesse-rem",
-    "to": "du-ruisseau",
-    "lineId": "rem-a",
-    "travelTime": 3,
-    "type": "rail"
-  },
-  {
-    "from": "sunnybrooke",
-    "to": "pierrefonds-roxboro",
-    "lineId": "rem-a",
-    "travelTime": 4,
-    "type": "rail"
-  },
-  {
-    "from": "pierrefonds-roxboro",
-    "to": "ile-bigras-rem",
-    "lineId": "rem-a",
-    "travelTime": 4,
-    "type": "rail"
-  },
-  {
-    "from": "ile-bigras-rem",
-    "to": "sainte-dorothee-rem",
-    "lineId": "rem-a",
-    "travelTime": 3,
-    "type": "rail"
-  },
-  {
-    "from": "sainte-dorothee-rem",
-    "to": "grand-moulin",
-    "lineId": "rem-a",
-    "travelTime": 4,
-    "type": "rail"
-  },
-  {
-    "from": "grand-moulin",
-    "to": "deux-montagnes",
-    "lineId": "rem-a",
-    "travelTime": 3,
     "type": "rail"
   },
   {

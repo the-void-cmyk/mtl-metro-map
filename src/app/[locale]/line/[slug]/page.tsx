@@ -1,3 +1,4 @@
+import { Fragment } from "react"
 import { notFound } from "next/navigation"
 import type { Metadata } from "next"
 import Link from "next/link"
@@ -58,6 +59,12 @@ export default async function LinePage({ params }: LinePageProps) {
   const lineStations = line.stations.map((id) => allStations.find((s) => s.id === id)).filter(Boolean) as Station[]
   const networkLabel = line.network === "metro" ? t.stmLabel : line.network === "rem" ? t.remLabel : t.exoLabel
   const lineName = locale === 'fr' ? line.nameFr : line.name
+  // Where trains end today: the last station of each branch that is open. On
+  // the REM that is Deux-Montagnes and Anse-a-l'Orme, not the airport.
+  const branchEnds = lineStations.filter((s, i) => {
+    const next = lineStations[i + 1]
+    return i > 0 && !s.opens && (!next || line.branchStarts?.[next.id] !== undefined || !!next.opens)
+  })
   // The REM page is our target for the "rem map" / "carte rem" queries, so the
   // heading says so. Metro and Exo keep the plain line name.
   const heading = line.network === 'rem'
@@ -90,13 +97,27 @@ export default async function LinePage({ params }: LinePageProps) {
           <div className="info-card-body py-4">
             <div className="space-y-0">
               {lineStations.map((station, i) => {
-                const isTerminal = i === 0 || i === lineStations.length - 1
+                // A branched line (the REM) lists each branch after the
+                // trunk; a branch start is not joined to the station above it.
+                const startsBranch = (s?: Station) => !!s && line.branchStarts?.[s.id] !== undefined
+                const branchFrom = line.branchStarts?.[station.id]
+                const joinedAbove = i > 0 && !startsBranch(station)
+                const joinedBelow = i < lineStations.length - 1 && !startsBranch(lineStations[i + 1])
+                const isTerminal = !joinedBelow || i === 0
+                const fromName = branchFrom ? allStations.find((s) => s.id === branchFrom)?.name : undefined
+                const branchLabel = locale === 'fr'
+                  ? (fromName ? `Antenne à partir de ${fromName}` : station.opens ? 'Antenne en construction' : 'Antenne distincte')
+                  : (fromName ? `Branch from ${fromName}` : station.opens ? 'Branch under construction' : 'Separate branch')
                 return (
-                  <div key={station.id} className="flex items-stretch">
+                  <Fragment key={station.id}>
+                  {startsBranch(station) && (
+                    <div className="ml-[34px] pt-4 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">{branchLabel}</div>
+                  )}
+                  <div className="flex items-stretch">
                     <div className="flex flex-col items-center w-[18px] flex-shrink-0">
-                      {i > 0 ? <div className="route-line flex-1" style={{ backgroundColor: line.color }} /> : <div className="flex-1" />}
+                      {joinedAbove ? <div className="route-line flex-1" style={{ backgroundColor: line.color }} /> : <div className="flex-1" />}
                       <div className={`route-station-dot ${isTerminal ? "route-station-dot-terminal" : "route-station-dot-intermediate"}`} style={isTerminal ? {} : { backgroundColor: line.color }} />
-                      {i < lineStations.length - 1 ? <div className="route-line flex-1" style={{ backgroundColor: line.color }} /> : <div className="flex-1" />}
+                      {joinedBelow ? <div className="route-line flex-1" style={{ backgroundColor: line.color }} /> : <div className="flex-1" />}
                     </div>
                     <Link href={`/${locale}/station/${station.slug}`} className="flex-1 ml-4 py-2 flex items-center justify-between hover:bg-[var(--surface-inset)] -mx-2 px-2 rounded-md transition-colors">
                       <div>
@@ -118,6 +139,7 @@ export default async function LinePage({ params }: LinePageProps) {
                       <span className="text-[11px] text-[var(--text-muted)] uppercase tracking-wider">Zone {station.zone}</span>
                     </Link>
                   </div>
+                  </Fragment>
                 )
               })}
             </div>
@@ -144,7 +166,7 @@ export default async function LinePage({ params }: LinePageProps) {
                 </div>
                 <div className="flex justify-between items-center">
                   <dt className="text-[var(--text-muted)]">{t.toStation}</dt>
-                  <dd className="font-medium">{lineStations[lineStations.length - 1]?.name}</dd>
+                  <dd className="font-medium text-right">{(branchEnds.length ? branchEnds : lineStations.slice(-1)).map((s) => s.name).join(' / ')}</dd>
                 </div>
               </dl>
             </div>
