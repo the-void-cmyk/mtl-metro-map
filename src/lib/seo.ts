@@ -117,6 +117,40 @@ export function generateStationMetadata(station: Station, lines: Line[], locale:
           canonical: `/station/${station.slug}`,
         }
   }
+  // REM and exo stations are not STM metro stations, so their titles must not
+  // say so. Metro titles are left exactly as they were, because they rank.
+  if (station.network !== 'metro') {
+    const bare = (n: string) => n.replace(/\s*\((REM|Exo|exo)\)$/, '')
+    const hours = stationHoursSentence(getStationTrainRows(station.id), locale) ?? ''
+    if (locale === 'fr') {
+      const lineNames = lines.map(l => l.nameFr).join(', ')
+      const name = bare(station.nameFr || station.name)
+      return station.network === 'rem'
+        ? {
+            title: `Station ${name} du REM : horaires, carte et correspondances`,
+            description: `Station ${name} du REM, zone ${station.zone}. ${hours} Trouvez vos trajets, horaires et correspondances.`.replace(/ {2,}/g, ' '),
+            canonical: `/station/${station.slug}`,
+          }
+        : {
+            title: `Gare ${name} (train ${lineNames}) : horaires et correspondances`,
+            description: `Gare ${name} du train de banlieue ${lineNames}, zone ${station.zone}. ${hours} Trouvez vos trajets, horaires et correspondances.`.replace(/ {2,}/g, ' '),
+            canonical: `/station/${station.slug}`,
+          }
+    }
+    const lineNames = lines.map(l => l.name).join(', ')
+    const name = bare(station.name)
+    return station.network === 'rem'
+      ? {
+          title: `${name} REM Station, Montreal: Schedule, Map & Connections`,
+          description: `${name} station on the REM light rail, zone ${station.zone}. ${hours} Find routes, schedules and connections.`.replace(/ {2,}/g, ' '),
+          canonical: `/station/${station.slug}`,
+        }
+      : {
+          title: `${name} Train Station (${lineNames}): Schedule & Connections`,
+          description: `${name} station on the ${lineNames} commuter train, zone ${station.zone}. ${hours} Find routes, schedules and connections.`.replace(/ {2,}/g, ' '),
+          canonical: `/station/${station.slug}`,
+        }
+  }
   if (locale === 'fr') {
     const lineNames = lines.map(l => l.nameFr).join(', ')
     const stationName = station.nameFr || station.name
